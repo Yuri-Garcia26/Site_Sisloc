@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-700);
+  outline-offset: 2px;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Gradiente mesh do hero: laranja/âmbar/pêssego sobre branco, sem JS para desenhar. */
+.mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+}
+.mesh i {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.6;
+  will-change: transform;
+  animation: mesh-drift 22s ease-in-out infinite alternate;
+}
+.mesh i:nth-child(1) {
+  top: -38vmax;
+  right: -16vmax;
+  background: var(--color-brand-300);
+}
+.mesh i:nth-child(2) {
+  top: -24vmax;
+  right: 24vmax;
+  background: #ffd9a8;
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+.mesh i:nth-child(3) {
+  top: -8vmax;
+  right: -30vmax;
+  background: #ffc9b0;
+  animation-duration: 34s;
+}
+.mesh[data-paused] i {
+  animation-play-state: paused;
+}
+@keyframes mesh-drift {
+  to {
+    transform: translate3d(-9vmax, 6vmax, 0) scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mesh i {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Embed do RD Station: o form é HTML deles, então os ajustes precisam vencer o CSS injetado. */
+.rd-form-slot {
+  min-height: 34rem;
+}
+.rd-form-slot section,
+.rd-form-slot [class*='bricks--section'],
+.rd-form-slot [class*='bricks--column'],
+.rd-form-slot [class*='bricks--row'],
+.rd-form-slot [class*='bricks--component'],
+.rd-form-slot form {
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: var(--font-sans) !important;
+}
+.rd-form-slot label {
+  color: var(--color-ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+}
+.rd-form-slot input:not([type='checkbox'], [type='radio']),
+.rd-form-slot select,
+.rd-form-slot textarea {
+  min-height: var(--spacing-control) !important;
+  width: 100% !important;
+  border: 1px solid #8996a8 !important;
+  border-radius: var(--radius-control) !important;
+  background: #fff !important;
+  color: var(--color-ink) !important;
+  font-size: 1rem !important;
+}
+.rd-form-slot button[type='submit'],
+.rd-form-slot .bricks-form__submit button {
+  min-height: var(--spacing-control) !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: var(--radius-control) !important;
+  background: var(--color-brand-500) !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}

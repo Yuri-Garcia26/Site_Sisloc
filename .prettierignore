@@ -1,0 +1,7 @@
+.next
+out
+dist-chrome
+docs
+public
+playwright-report
+test-results

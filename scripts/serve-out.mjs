@@ -1,0 +1,40 @@
+// Servidor mínimo do out/ para testes: reproduz a barra final e o 404 do servidor real.
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+
+const ROOT = path.resolve('out');
+const PORT = Number(process.env.PORT ?? 4173);
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
+};
+
+http
+  .createServer((req, res) => {
+    const { pathname } = new URL(req.url, 'http://localhost');
+    let file = path.join(ROOT, decodeURIComponent(pathname));
+    if (!file.startsWith(ROOT)) file = path.join(ROOT, '404.html');
+
+    if (existsSync(file) && statSync(file).isDirectory()) {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(301, { Location: `${pathname}/` }).end();
+        return;
+      }
+      file = path.join(file, 'index.html');
+    }
+    const found = existsSync(file);
+    const target = found ? file : path.join(ROOT, '404.html');
+    res.writeHead(found ? 200 : 404, {
+      'Content-Type': TYPES[path.extname(target)] ?? 'application/octet-stream',
+    });
+    createReadStream(target).pipe(res);
+  })
+  .listen(PORT, () => console.log(`out/ em http://localhost:${PORT}`));

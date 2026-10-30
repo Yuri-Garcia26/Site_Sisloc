@@ -1,0 +1,36 @@
+# Colar no .htaccess da raiz atual, ACIMA de "# BEGIN WordPress".
+# O WordPress continua onde está: /blog/, /ead/ e o resto seguem exatamente como hoje.
+# O build de produção fica em /site-next/. Rollback: remover este bloco.
+# Requer Apache 2.4 (flag END).
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# www -> sem www (confirmar versão canônica antes de ativar)
+# RewriteCond %{HTTP_HOST} ^www\.sisloc\.com$ [NC]
+# RewriteRule ^ https://sisloc.com%{REQUEST_URI} [R=301,L]
+
+# HTTP -> HTTPS (atrás do Cloudflare, o protocolo real vem em X-Forwarded-Proto)
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://sisloc.com%{REQUEST_URI} [R=301,L]
+
+# Sem acesso direto à pasta: evita conteúdo duplicado
+RewriteRule ^site-next/ - [R=404,L]
+
+# Barra final nas rotas institucionais
+RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade)$ https://sisloc.com/$1/ [R=301,L]
+
+# Home e rotas institucionais
+RewriteRule ^$ /site-next/index.html [END]
+RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade)/$ /site-next/$1/index.html [END]
+
+# Assets e arquivos de SEO
+RewriteRule ^(_next|images|logos|og|icons)/(.*)$ /site-next/$1/$2 [END]
+RewriteRule ^(robots\.txt|sitemap_index\.xml|sitemap-pages\.xml|llms\.txt|manifest\.webmanifest|favicon\.ico)$ /site-next/$1 [END]
+
+# /sitemap-posts.xml aponta para o sitemap do WordPress: preencher quando a URL for confirmada
+# RewriteRule ^sitemap-posts\.xml$ /URL-DO-SITEMAP-DE-POSTS.xml [L]
+
+# Tabela De/Para (infra/redirects.csv). Ativar só se a URL existir no ar:
+# RewriteRule ^sisloc-sistema-de-gestao/?$ https://sisloc.com/solucoes/sisloc-sistema-de-gestao/ [R=301,L]
+</IfModule>

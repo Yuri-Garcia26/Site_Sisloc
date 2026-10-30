@@ -1,0 +1,15 @@
+# Copiado para out/.htaccess no build de staging (raiz: /public_html/homolog/).
+# A Privacidade de Diretório do cPanel grava nesta mesma pasta: reaplicar a senha após cada envio.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>

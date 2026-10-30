@@ -1,0 +1,127 @@
+import { expect, test } from '@playwright/test';
+import { publishedPages } from '../content/seo';
+
+const SITE = 'https://sisloc.com';
+// Testes não podem gerar hits reais nas propriedades de produção.
+const THIRD_PARTY = /googletagmanager\.com|cloudfront\.net\/js\/loader-scripts/;
+
+test.beforeEach(async ({ page }) => {
+  await page.route(THIRD_PARTY, (route) => route.abort());
+});
+
+for (const page of publishedPages) {
+  test(`paridade SEO ${page.path}`, async ({ page: browser }) => {
+    const response = await browser.goto(page.path);
+    expect(response?.status()).toBe(200);
+    expect(await browser.title()).toBe(page.title);
+    await expect(browser.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      page.description,
+    );
+    await expect(browser.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `${SITE}${page.path}`,
+    );
+    await expect(browser.locator('h1')).toHaveCount(1);
+    await expect(browser.locator('.btn-whatsapp-float')).toHaveCount(1);
+
+    const schemas = await browser.locator('script[type="application/ld+json"]').allTextContents();
+    expect(schemas.length).toBeGreaterThan(0);
+    for (const schema of schemas) expect(() => JSON.parse(schema)).not.toThrow();
+  });
+
+  test(`sem scroll horizontal em 360px ${page.path}`, async ({ page: browser }) => {
+    await browser.setViewportSize({ width: 360, height: 740 });
+    await browser.goto(page.path);
+    const overflow = await browser.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+test('GTM instalado uma única vez', async ({ page }) => {
+  await page.unroute(THIRD_PARTY);
+  const requests: string[] = [];
+  await page.route(/googletagmanager\.com\/gtm\.js/, (route) => {
+    requests.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+  });
+  const html = await (await page.request.get('/')).text();
+  await page.goto('/');
+  await page.waitForFunction(() => window.dataLayer?.some((item) => 'gtm.start' in item));
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toContain('id=GTM-W94NT27');
+  expect(html.match(/<iframe[^>]*ns\.html\?id=GTM-W94NT27/g)).toHaveLength(1);
+});
+
+test('click_contact dispara no WhatsApp com o nome exato', async ({ page, context }) => {
+  await context.route('https://wa.me/**', (route) => route.abort());
+  await page.goto('/');
+  await page.locator('.btn-whatsapp-float').click();
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
+  );
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({ channel: 'whatsapp', page_path: '/' });
+});
+
+test('UTMs ficam salvas e seguem para a LP da ISA sem trocar a origem', async ({ page }) => {
+  await page.route('https://lp.sisloc.com.br/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }),
+  );
+  await page.goto('/?utm_source=google&utm_campaign=teste');
+  await page.locator('#isa-titulo').waitFor();
+  await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
+  await page.getByRole('link', { name: 'Conhecer a ISA' }).click();
+  await page.waitForURL('https://lp.sisloc.com.br/**');
+  const url = new URL(page.url());
+  expect(url.searchParams.get('utm_source')).toBe('google');
+  expect(url.searchParams.get('utm_campaign')).toBe('teste');
+  expect(url.searchParams.get('utm_medium')).toBe('organic');
+});
+
+test('menu mobile: abre, prende foco, fecha com Esc e destrava o scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle').catch(() => {});
+  const opener = page.getByRole('button', { name: 'Abrir menu' });
+  await opener.click();
+  await expect(opener).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('[data-drawer]')).toBeVisible();
+  for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('[data-drawer]'))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-drawer]')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+});
+
+test('CTA do header fica só no desktop; no mobile ele está no menu', async ({ page }) => {
+  const cta = page.locator('#site-header > div').first().getByRole('link', {
+    name: 'Fale com um especialista',
+  });
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await expect(cta).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(cta).toBeVisible();
+});
+
+test('404 personalizado com links de saída', async ({ page }) => {
+  const response = await page.goto('/nao-existe/');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('main a[href="/blog/"]')).toBeVisible();
+});
+
+test('arquivos de infraestrutura respondem', async ({ request }) => {
+  const files = [
+    '/robots.txt',
+    '/sitemap_index.xml',
+    '/sitemap-pages.xml',
+    '/llms.txt',
+    '/manifest.webmanifest',
+    '/favicon.ico',
+  ];
+  for (const file of files) expect((await request.get(file)).status(), file).toBe(200);
+});

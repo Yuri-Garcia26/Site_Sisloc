@@ -1,0 +1,41 @@
+/* CSS do header/footer para o tema do blog: sem preflight, para não afetar o WordPress. */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css' source(none);
+@import '../app/tokens.css';
+
+@source '../components/layout';
+@source '../components/ui/Button.tsx';
+
+.sisloc-chrome,
+.sisloc-chrome * {
+  box-sizing: border-box;
+  border: 0 solid;
+}
+.sisloc-chrome {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.6;
+}
+.sisloc-chrome a {
+  color: inherit;
+  text-decoration: none;
+}
+.sisloc-chrome ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sisloc-chrome button {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.sisloc-chrome summary {
+  cursor: pointer;
+  list-style: none;
+}

@@ -1,0 +1,22 @@
+# Copiado para /site-next/.htaccess pelo build de produção. Vale só para o site novo.
+Options -Indexes
+ErrorDocument 404 /site-next/404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Começar em Report-Only; trocar por Content-Security-Policy após validar. Ver infra/csp.md.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://d335luupugsy2.cloudfront.net https://*.rdstation.com.br https://*.rd.services https://ajax.googleapis.com https://cdnjs.cloudflare.com https://chat.azpost.com.br; style-src 'self' 'unsafe-inline' https://d335luupugsy2.cloudfront.net https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https://www.googletagmanager.com https://*.rdstation.com.br https://chat.azpost.com.br https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'"
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType text/markdown .md
+</IfModule>

@@ -1,0 +1,31 @@
+/* Design tokens da Sisloc. Laranja #FF7E00 extraído do logo; escala gerada a partir dele. */
+@theme {
+  --color-brand-50: #fff5eb;
+  --color-brand-100: #ffe7cf;
+  --color-brand-200: #ffce9f;
+  --color-brand-300: #ffb26a;
+  --color-brand-400: #ff9833;
+  --color-brand-500: #ff7e00;
+  --color-brand-600: #d96b00;
+  --color-brand-700: #bb5c00;
+  --color-brand-800: #8f4600;
+  --color-brand-900: #663200;
+
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-muted: #526076;
+  --color-surface: #f6f8fa;
+  --color-line: #e3e8ee;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 6px 20px -8px rgb(15 23 42 / 0.1);
+  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.06), 0 18px 36px -14px rgb(15 23 42 / 0.2);
+  --shadow-mockup: 0 30px 60px -20px rgb(15 23 42 / 0.28);
+
+  --spacing-section: clamp(4rem, 9vw, 7rem);
+  --spacing-control: 3rem;
+}
