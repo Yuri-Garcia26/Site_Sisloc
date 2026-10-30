@@ -1,5 +1,6 @@
 const PAIRS = [
   ['Botão primário: ink sobre brand-500', '#0f172a', '#ff7e00'],
+  ['Hero: ink sobre brand-600, tom mais escuro da faixa', '#0f172a', '#d96b00'],
   ['Link: brand-800 sobre branco', '#8f4600', '#ffffff'],
   ['Eyebrow: brand-800 sobre branco', '#8f4600', '#ffffff'],
   ['Texto: ink-soft sobre branco', '#334155', '#ffffff'],

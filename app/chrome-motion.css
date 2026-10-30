@@ -1,0 +1,70 @@
+/* Transições do menu. Compartilhado com o dist-chrome, para o blog abrir o menu do mesmo jeito. */
+[data-menu-panel],
+[data-drawer] {
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    display 220ms allow-discrete;
+}
+[data-menu-panel] {
+  transform-origin: top left;
+}
+[data-drawer] {
+  transform-origin: top right;
+}
+[data-menu-panel][hidden],
+[data-drawer][hidden] {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+}
+@starting-style {
+  [data-menu-panel]:not([hidden]),
+  [data-drawer]:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+[data-menu-panel] li,
+[data-drawer] nav > * {
+  transition:
+    opacity 240ms ease,
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@starting-style {
+  [data-menu-panel]:not([hidden]) li,
+  [data-drawer]:not([hidden]) nav > * {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+[data-menu-panel] li:nth-child(2),
+[data-drawer] nav > :nth-child(2) {
+  transition-delay: 30ms;
+}
+[data-menu-panel] li:nth-child(3),
+[data-drawer] nav > :nth-child(3) {
+  transition-delay: 60ms;
+}
+[data-menu-panel] li:nth-child(n + 4) {
+  transition-delay: 90ms;
+}
+
+[data-menu-toggle] svg,
+[data-drawer] details > summary svg {
+  transition: transform 200ms ease;
+}
+[data-menu-toggle][aria-expanded='true'] svg,
+[data-drawer] details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-menu-panel],
+  [data-menu-panel] *,
+  [data-menu-toggle] svg,
+  [data-drawer],
+  [data-drawer] * {
+    transition: none !important;
+  }
+}

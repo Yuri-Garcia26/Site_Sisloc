@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './chrome-motion.css';
 
 html {
   scroll-behavior: smooth;
@@ -29,48 +30,79 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* Gradiente mesh do hero: laranja/âmbar/pêssego sobre branco, sem JS para desenhar. */
-.mesh {
+/* Faixa de listras do hero: duas camadas giram só com transform, sem custo na thread principal. */
+.ribbon {
+  --radius: max(105vw, 640px);
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #fff;
   clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
 }
-.mesh i {
+.ribbon i {
   position: absolute;
-  width: 62vmax;
-  height: 62vmax;
+  top: calc(100% - var(--radius));
+  left: calc(-10% - var(--radius));
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.6;
+  mask: radial-gradient(closest-side, transparent 71%, #000 73%, #000 96%, transparent 100%);
   will-change: transform;
-  animation: mesh-drift 22s ease-in-out infinite alternate;
+  animation: ribbon-spin 90s linear infinite;
 }
-.mesh i:nth-child(1) {
-  top: -38vmax;
-  right: -16vmax;
-  background: var(--color-brand-300);
+.ribbon i:nth-child(1) {
+  background: conic-gradient(
+    var(--color-brand-500),
+    #ffb347,
+    #ffd9a8,
+    #ff9833,
+    var(--color-brand-600),
+    #ffc9b0,
+    var(--color-brand-500),
+    #ffb347,
+    #ffd9a8,
+    #ff9833,
+    var(--color-brand-600),
+    #ffc9b0,
+    var(--color-brand-500)
+  );
 }
-.mesh i:nth-child(2) {
-  top: -24vmax;
-  right: 24vmax;
-  background: #ffd9a8;
-  animation-duration: 28s;
-  animation-direction: alternate-reverse;
+/* Origem fora da faixa: as linhas correm ao longo da curva, como fios, e não atravessadas. */
+.ribbon i:nth-child(2) {
+  background: repeating-conic-gradient(
+    from 0deg at -35% 12%,
+    rgb(255 255 255 / 0.6) 0 0.018deg,
+    transparent 0.018deg 0.06deg,
+    rgb(143 70 0 / 0.16) 0.06deg 0.075deg,
+    transparent 0.075deg 0.12deg
+  );
+  animation: ribbon-sway 16s ease-in-out infinite alternate;
 }
-.mesh i:nth-child(3) {
-  top: -8vmax;
-  right: -30vmax;
-  background: #ffc9b0;
-  animation-duration: 34s;
-}
-.mesh[data-paused] i {
+.ribbon[data-paused] i {
   animation-play-state: paused;
 }
-@keyframes mesh-drift {
+@media (min-width: 1024px) {
+  .ribbon i:nth-child(2) {
+    background: repeating-conic-gradient(
+      from 0deg at -35% 12%,
+      rgb(255 255 255 / 0.6) 0 0.02deg,
+      transparent 0.02deg 0.06deg,
+      rgb(143 70 0 / 0.16) 0.06deg 0.075deg,
+      transparent 0.075deg 0.13deg
+    );
+  }
+}
+@keyframes ribbon-sway {
+  from {
+    transform: rotate(-5deg);
+  }
   to {
-    transform: translate3d(-9vmax, 6vmax, 0) scale(1.14);
+    transform: rotate(5deg);
+  }
+}
+@keyframes ribbon-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -78,7 +110,7 @@ summary::-webkit-details-marker {
   html {
     scroll-behavior: auto;
   }
-  .mesh i {
+  .ribbon i {
     animation: none;
   }
   * {

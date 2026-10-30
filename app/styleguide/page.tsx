@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { HeroRibbon } from '@/components/ui/HeroRibbon';
 import { IsaHighlight } from '@/components/ui/IsaHighlight';
 import { LogoStrip } from '@/components/ui/LogoStrip';
 import { Section } from '@/components/ui/Section';
@@ -36,20 +37,16 @@ export default function StyleguidePage() {
   return (
     <>
       <section aria-labelledby="styleguide-titulo" className="relative px-4 pt-16 pb-28 sm:px-6">
-        <div data-pause-offscreen className="mesh" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
+        <HeroRibbon />
         <div className="relative mx-auto max-w-6xl">
-          <p className="font-bold tracking-widest text-brand-800">FASE 0</p>
+          <p className="font-bold tracking-widest text-ink">FASE 0</p>
           <h1
             id="styleguide-titulo"
             className="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl"
           >
             Styleguide Sisloc
           </h1>
-          <p className="mt-5 max-w-2xl text-xl text-ink-soft">
+          <p className="mt-5 max-w-2xl text-xl text-ink">
             Tokens e componentes para aprovação antes da Home.
           </p>
         </div>

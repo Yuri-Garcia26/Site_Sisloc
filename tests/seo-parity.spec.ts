@@ -107,6 +107,20 @@ test('CTA do header fica só no desktop; no mobile ele está no menu', async ({ 
   await expect(cta).toBeVisible();
 });
 
+test('menu desktop abre com transição e fecha com Esc', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  const panel = page.locator('#menu-solucoes');
+  await page.getByRole('button', { name: 'Soluções' }).click();
+  await expect(panel).toBeVisible();
+  const animating = await panel.evaluate((el) => el.getAnimations().length);
+  expect(animating).toBeGreaterThan(0);
+  await expect(panel.getByRole('link', { name: /ISA/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+});
+
 test('404 personalizado com links de saída', async ({ page }) => {
   const response = await page.goto('/nao-existe/');
   expect(response?.status()).toBe(404);

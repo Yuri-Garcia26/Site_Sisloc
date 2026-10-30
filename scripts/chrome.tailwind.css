@@ -2,6 +2,7 @@
 @import 'tailwindcss/theme.css';
 @import 'tailwindcss/utilities.css' source(none);
 @import '../app/tokens.css';
+@import '../app/chrome-motion.css';
 
 @source '../components/layout';
 @source '../components/ui/Button.tsx';
