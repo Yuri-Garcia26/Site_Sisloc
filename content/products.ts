@@ -1,4 +1,3 @@
-import { externalLinks } from './company';
 import { pages } from './seo';
 
 // Sistemas operacionais do ERP e do Força de Vendas: aguardando confirmação para o schema.
@@ -27,13 +26,12 @@ export const products = [
     summary:
       'Aplicativos para a equipe de campo: Checklist, Rotas, Manutenção, Apontamento Parte Diária e Devolução.',
   },
+  {
+    name: 'ISA',
+    url: pages.isa.path,
+    summary: 'A 1ª Inteligência Artificial para locadoras, assistente de vendas da Sisloc.',
+  },
 ];
-
-export const isa = {
-  name: 'ISA',
-  url: externalLinks.isa,
-  summary: 'A 1ª Inteligência Artificial para locadoras, assistente de vendas da Sisloc.',
-};
 
 export const integrations = ['Autentique', 'Datavalid', 'Power BI', 'Chatloc'];
 

@@ -1,8 +1,12 @@
+'use client';
+
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { externalLinks } from '@/content/company';
 import {
   CONTACT_PATH,
+  ISA_PATH,
   erpMenu,
   isaLink,
   mainLinks,
@@ -64,25 +68,57 @@ function BurgerIcon({ className, path }: { className: string; path: string }) {
 
 // Transparente sobre o hero e com vidro fosco ao rolar (classe aplicada em lib/chrome-behavior.ts).
 export function SiteHeader() {
+  const pathname = `${usePathname()}/`;
+  // Páginas com topo escuro: texto claro até rolar, e o CTA leva ao formulário da própria página.
+  const onDark = pathname.startsWith(ISA_PATH);
+  const contactHref = onDark ? '#contato' : CONTACT_PATH;
+  const active = (href: string) =>
+    pathname.startsWith(href)
+      ? ({ className: 'active', 'aria-current': 'page' } as const)
+      : undefined;
+
   return (
-    <header id="site-header" data-scroll-header className="sisloc-chrome site-header">
+    <header
+      id="site-header"
+      data-scroll-header
+      className={`sisloc-chrome site-header${onDark ? ' on-dark' : ''}`}
+    >
       <div className="wrap">
         <a className="logo" href="/" aria-label="Sisloc, página inicial">
-          <Image src="/logos/sisloc-orange.png" alt="Sisloc" width={123} height={34} priority />
+          <Image
+            className="logo-color"
+            src="/logos/sisloc-orange.png"
+            alt="Sisloc"
+            width={123}
+            height={34}
+            priority
+          />
+          {onDark && (
+            <Image
+              className="logo-light"
+              src="/logos/sisloc-white.png"
+              alt="Sisloc"
+              width={123}
+              height={34}
+              priority
+            />
+          )}
         </a>
         <nav className="nav" aria-label="Principal">
           <ul>
             <MegaMenu id="menu-sistema" label="Sistema de Gestão" links={erpMenu} />
             <MegaMenu id="menu-solucoes" label="Soluções" links={solutionsMenu} />
             <li>
-              <a href={isaLink.href} {...linkProps(isaLink.href)}>
+              <a href={isaLink.href} {...active(isaLink.href)}>
                 {isaLink.label}
                 <span className="badge-ia">{isaLink.badge}</span>
               </a>
             </li>
             {mainLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href} {...active(link.href)}>
+                  {link.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -91,7 +127,7 @@ export function SiteHeader() {
           <a className="h-client" href={externalLinks.customerArea} target="_blank" rel="noopener">
             Área do Cliente
           </a>
-          <a className="btn btn-dark" href={CONTACT_PATH}>
+          <a className="btn btn-dark" href={contactHref}>
             {specialistCta}
           </a>
           <button
@@ -111,7 +147,7 @@ export function SiteHeader() {
         <nav aria-label="Menu móvel">
           <MobileGroup label="Sistema de Gestão" links={erpMenu} />
           <MobileGroup label="Soluções" links={solutionsMenu} />
-          <a href={isaLink.href} {...linkProps(isaLink.href)}>
+          <a href={isaLink.href}>
             {isaLink.label}
             <span className="badge-ia">{isaLink.badge}</span>
           </a>
@@ -123,7 +159,7 @@ export function SiteHeader() {
           <a href={externalLinks.customerArea} target="_blank" rel="noopener">
             Área do Cliente
           </a>
-          <a className="btn btn-primary" href={CONTACT_PATH}>
+          <a className="btn btn-primary" href={contactHref}>
             {specialistCta}
           </a>
         </nav>

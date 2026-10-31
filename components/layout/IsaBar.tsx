@@ -1,7 +1,11 @@
-import { externalLinks } from '@/content/company';
+'use client';
 
-// Barra de anúncio da ISA no topo de todas as páginas.
+import { usePathname } from 'next/navigation';
+import { ISA_PATH } from '@/content/navigation';
+
+// Barra de anúncio da ISA no topo de todas as páginas, exceto a própria página da ISA.
 export function IsaBar() {
+  if (`${usePathname()}/`.startsWith(ISA_PATH)) return null;
   return (
     <div className="isa-bar" role="region" aria-label="Novidade">
       <div className="wrap">
@@ -9,9 +13,7 @@ export function IsaBar() {
         <span>
           Revolucione a sua rotina comercial com a ISA, a 1ª Inteligência Artificial para locadoras.
         </span>
-        <a href={externalLinks.isa} target="_blank" rel="noopener">
-          Conhecer a ISA →
-        </a>
+        <a href={ISA_PATH}>Conhecer a ISA →</a>
       </div>
     </div>
   );

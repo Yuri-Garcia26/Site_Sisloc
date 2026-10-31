@@ -73,21 +73,15 @@ test('click_contact dispara no WhatsApp com o nome exato', async ({ page, contex
   expect(events[0]).toMatchObject({ channel: 'whatsapp', page_path: '/' });
 });
 
-test('UTMs ficam salvas e seguem para a LP da ISA sem trocar a origem', async ({
-  page,
-  context,
-}) => {
-  await context.route('https://lp.sisloc.com.br/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }),
-  );
+test('UTMs da sessão acompanham o link para a página da ISA', async ({ page }) => {
   await page.goto('/?utm_source=google&utm_campaign=teste');
   await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
-  const popup = page.waitForEvent('popup');
   await page.locator('.isa-bar a').click();
-  const url = new URL((await popup).url());
+  await page.waitForURL('**/solucoes/isa/**');
+  const url = new URL(page.url());
+  expect(url.pathname).toBe('/solucoes/isa/');
   expect(url.searchParams.get('utm_source')).toBe('google');
   expect(url.searchParams.get('utm_campaign')).toBe('teste');
-  expect(url.searchParams.get('utm_medium')).toBe('organic');
 });
 
 test('menu mobile: abre, prende foco, fecha com Esc e destrava o scroll', async ({ page }) => {
@@ -198,6 +192,80 @@ test('chip da ISA usa o avatar oficial', async ({ page }) => {
     .poll(() => avatar.evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
   await expect(page.locator('.isa-chip .orb-s')).toHaveCount(0);
+});
+
+test('barra da ISA aparece na Home e some só na página da ISA', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.isa-bar')).toHaveCount(1);
+  await page.goto('/solucoes/isa/');
+  await expect(page.locator('.isa-bar')).toHaveCount(0);
+  const html = await (await page.request.get('/solucoes/isa/')).text();
+  expect(html).not.toContain('class="isa-bar"');
+});
+
+test('header fica claro sobre o hero escuro até rolar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/solucoes/isa/');
+  const header = page.locator('#site-header');
+  await expect(header).toHaveClass(/on-dark/);
+  await expect(header).not.toHaveClass(/scrolled/);
+  await expect(page.locator('.logo-light')).toBeVisible();
+  await expect(page.locator('.logo-color')).toBeHidden();
+  const color = () =>
+    page
+      .locator('.nav button')
+      .first()
+      .evaluate((el) => getComputedStyle(el).color);
+  expect(await color()).toBe('rgb(238, 240, 245)');
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+  await expect(header).toHaveClass(/scrolled/);
+  await expect(page.locator('.logo-color')).toBeVisible();
+  await expect(page.locator('.logo-light')).toBeHidden();
+  await page.goto('/');
+  await expect(page.locator('#site-header')).not.toHaveClass(/on-dark/);
+});
+
+test('ISA: form-isa-01 envia form_submission uma vez', async ({ page }) => {
+  await page.goto('/solucoes/isa/?utm_source=google');
+  await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
+  const form = page.locator('#form-isa-01');
+  await expect(form).toHaveCount(1);
+  for (const field of await form
+    .locator('input:not([type="hidden"]):not([name="website"])')
+    .all()) {
+    const name = await field.getAttribute('name');
+    await field.fill(
+      name === 'email' ? 'teste@empresa.com.br' : name === 'telefone' ? '31999990000' : 'Teste',
+    );
+  }
+  await form.locator('button[type="submit"]').click();
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
+  );
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({ form_id: 'form-isa-01', utm_source: 'google' });
+});
+
+test('ISA: sem barra lateral, WhatsApp rastreado e links internos', async ({
+  page,
+  request,
+  context,
+}) => {
+  await context.route('https://wa.me/**', (route) => route.abort());
+  await page.goto('/solucoes/isa/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await page.locator('.btn-whatsapp-float').click();
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
+  );
+  expect(events[0]).toMatchObject({ channel: 'whatsapp', page_path: '/solucoes/isa/' });
+  expect(await (await request.get('/llms.txt')).text()).toContain(
+    'https://sisloc.com/solucoes/isa/',
+  );
+  const hrefs = await page
+    .locator('main a[href^="/"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href')!.split('#')[0]).filter(Boolean));
+  for (const href of hrefs) expect(href.endsWith('/'), href).toBe(true);
 });
 
 test('configuração aprovada do hero', async ({ page }) => {

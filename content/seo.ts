@@ -50,6 +50,15 @@ export const pages = {
     focusKeyword: 'aplicativo para equipe de campo',
     published: false,
   },
+  isa: {
+    path: '/solucoes/isa/',
+    // Sugestão do documento de pré-requisitos: aguardando confirmação do SEO.
+    title: 'ISA: A 1ª Inteligência Artificial para Locadoras | Sisloc',
+    description:
+      'Revolucione a sua rotina comercial com a ISA. A inteligência artificial da Sisloc que automatiza vendas e otimiza processos na sua locadora.',
+    focusKeyword: 'inteligência artificial para locadoras',
+    published: true,
+  },
   sobreNos: {
     path: '/sobre-nos/',
     title: 'Sobre Nós: Líder em Software para Locadoras | Sisloc',

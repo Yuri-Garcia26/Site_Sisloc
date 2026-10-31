@@ -25,7 +25,6 @@ export const externalLinks = {
   academy: 'https://sislocacademy.com.br/',
   customerArea: 'https://atendimento.sisloc.com.br/hc/pt-br',
   careers: 'https://sisloc.convagas.com.br/',
-  isa: 'https://lp.sisloc.com.br/sisloc-isa-assistente-de-vendas?utm_source=site&utm_medium=organic&utm_campaign=ia',
   reformaTributaria:
     'https://sisloc.com/blog/reforma-tributaria-sisloc-alerta-locadoras-de-maquinas-para-fase-de-testes-em-2026-e-reforca-cuidados-com-nfs-e-nacional/',
 };

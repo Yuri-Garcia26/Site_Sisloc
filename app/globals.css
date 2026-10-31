@@ -12,6 +12,7 @@
 @source '../components';
 /* Classes da Home como ring e grid não podem virar utilitários do Tailwind. */
 @source not '../components/home';
+@source not '../components/isa';
 
 html {
   scroll-padding-top: 96px;

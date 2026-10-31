@@ -1,5 +1,5 @@
 import { company, fullAddress, yearsSinceFounding } from '@/content/company';
-import { integrations, isa, products, stats } from '@/content/products';
+import { integrations, products, stats } from '@/content/products';
 import { SITE_URL } from './env';
 
 export function buildLlmsTxt() {
@@ -19,7 +19,6 @@ export function buildLlmsTxt() {
     '',
     '## Soluções',
     ...products.map((p) => `- [${p.name}](${SITE_URL}${p.url}): ${p.summary}`),
-    `- [${isa.name}](${isa.url}): ${isa.summary}`,
     '',
     '## Integrações',
     ...integrations.map((name) => `- ${name}`),

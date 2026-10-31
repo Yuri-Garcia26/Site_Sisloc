@@ -10,8 +10,12 @@
 }
 .spark small,
 .dcard .sub,
-.tag-illus {
+.tag-illus,
+.chat-status {
   display: block;
+}
+.step .num {
+  vertical-align: top;
 }
 
 #brazil .hq-logo,
@@ -30,6 +34,23 @@
   height: 30px;
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--brand);
+}
+
+/* Header sobre o hero escuro da ISA. */
+.logo .logo-light {
+  display: none;
+}
+.site-header.on-dark:not(.scrolled) .logo .logo-color {
+  display: none;
+}
+.site-header.on-dark:not(.scrolled) .logo .logo-light {
+  display: block;
+}
+.site-header.on-dark:not(.scrolled) .nav button {
+  color: #eef0f5;
+}
+.site-header.on-dark:not(.scrolled) .nav-mega a {
+  color: var(--ink);
 }
 
 .btn-outline {

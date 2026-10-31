@@ -1,6 +1,6 @@
 // Grade "bento" das soluções. Imagens com next/image (arquivos em public/home/).
 import Image from 'next/image';
-import { externalLinks } from '@/content/company';
+import { ISA_PATH } from '@/content/navigation';
 import IsaChat from './IsaChat';
 
 const MODS = [
@@ -143,9 +143,7 @@ export default function Solutions() {
           </a>
           <a
             className="card b-isa rv"
-            href={externalLinks.isa}
-            target="_blank"
-            rel="noopener"
+            href={ISA_PATH}
             style={{ '--d': '.16s' } as React.CSSProperties}
           >
             <span className="kicker">Novidade · Inteligência Artificial</span>

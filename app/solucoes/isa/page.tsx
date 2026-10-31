@@ -1,0 +1,61 @@
+import HomeEffects from '@/components/home/HomeEffects';
+import Advantages from '@/components/isa/Advantages';
+import HowItWorks from '@/components/isa/HowItWorks';
+import IntegrationStrip from '@/components/isa/IntegrationStrip';
+import IsaContact from '@/components/isa/IsaContact';
+import IsaDemo from '@/components/isa/IsaDemo';
+import IsaEffects from '@/components/isa/IsaEffects';
+import IsaHero from '@/components/isa/IsaHero';
+import RoutineSection from '@/components/isa/RoutineSection';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { company } from '@/content/company';
+import { pages } from '@/content/seo';
+import { SITE_URL } from '@/lib/env';
+import { buildMetadata } from '@/lib/metadata';
+import { breadcrumbSchema } from '@/lib/schema';
+import '@/styles/sisloc-isa.css';
+
+export const metadata = buildMetadata(pages.isa);
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ISA — Assistente de Vendas Sisloc',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Artificial Intelligence',
+  operatingSystem: 'WhatsApp (Android, iOS, Web)',
+  description: pages.isa.description,
+  url: `${SITE_URL}${pages.isa.path}`,
+  publisher: { '@type': 'Organization', name: company.name, url: `${SITE_URL}/` },
+  featureList: [
+    'Visão 360º do cliente',
+    'Prospecção por geolocalização (raio de até 10 km)',
+    'Visão computacional: foto vira cadastro',
+    'Propostas em PDF pelo WhatsApp',
+    'Integração com Sisloc ERP e CRM Força de Vendas',
+  ],
+};
+
+export default function IsaPage() {
+  return (
+    <>
+      <JsonLd data={softwareSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { label: 'Início', href: '/' },
+          { label: 'Soluções', href: '/solucoes/' },
+          { label: 'ISA', href: pages.isa.path },
+        ])}
+      />
+      <IsaHero />
+      <IntegrationStrip />
+      <RoutineSection />
+      <IsaDemo />
+      <HowItWorks />
+      <Advantages />
+      <IsaContact />
+      <HomeEffects />
+      <IsaEffects />
+    </>
+  );
+}
