@@ -113,11 +113,7 @@ export default function HomePage() {
         formId="home"
         formName="Home"
         tone="dark"
-        action={
-          <Button href="#formulario" className="mt-6">
-            {contact.cta}
-          </Button>
-        }
+        cta={contact.cta}
       >
         <Paragraphs items={contact.paragraphs} />
       </LeadFormSection>

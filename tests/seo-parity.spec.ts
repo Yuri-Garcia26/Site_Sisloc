@@ -104,12 +104,28 @@ test('CTAs do hero: formulário e WhatsApp com rastreamento', async ({ page, con
   await page.getByRole('link', { name: 'Solicite uma apresentação' }).first().click();
   await expect(page).toHaveURL(/#fale-conosco$/);
   await expect(page.locator('#fale-conosco')).toBeInViewport();
+  await expect(page.locator('#formulario')).toHaveAttribute('open', '');
+  await expect(page.locator('.rd-form-slot form')).toBeVisible({ timeout: 15000 });
   await page.goto('/');
   await page.locator('.sl-ctas a[data-contact-channel="whatsapp"]').click();
   const events = await page.evaluate(() =>
     (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
   );
   expect(events[0]).toMatchObject({ channel: 'whatsapp', location: 'hero' });
+});
+
+test('formulário começa recolhido e expande no clique', async ({ page }) => {
+  await page.goto('/');
+  const form = page.locator('#formulario');
+  await expect(form).not.toHaveAttribute('open', '');
+  await expect(page.locator('.rd-form-slot')).toBeHidden();
+  await form.locator('summary').click();
+  await expect(page.locator('.rd-form-slot')).toBeVisible();
+});
+
+test('link direto para o contato já abre o formulário', async ({ page }) => {
+  await page.goto('/#fale-conosco');
+  await expect(page.locator('#formulario')).toHaveAttribute('open', '');
 });
 
 test('configuração aprovada do hero', async ({ page }) => {

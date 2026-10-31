@@ -41,6 +41,21 @@ summary::-webkit-details-marker {
   }
 }
 
+/* Card do formulário: abre com animação onde o navegador suporta; nos demais, abre direto. */
+details[data-lead-form] {
+  interpolate-size: allow-keywords;
+}
+details[data-lead-form]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 320ms ease,
+    content-visibility 320ms allow-discrete;
+}
+details[data-lead-form][open]::details-content {
+  block-size: auto;
+}
+
 /* Embed do RD Station: o form é HTML deles, então os ajustes precisam vencer o CSS injetado. */
 .rd-form-slot {
   min-height: 34rem;

@@ -54,6 +54,15 @@ function trapFocus(event: KeyboardEvent) {
   }
 }
 
+/** Links para a seção de contato precisam mostrar o formulário, que começa recolhido. */
+function openLeadForm(hash: string) {
+  const target = document.getElementById(hash.slice(1));
+  const form = target?.matches('[data-lead-form]')
+    ? target
+    : target?.querySelector('[data-lead-form]');
+  if (form) (form as HTMLDetailsElement).open = true;
+}
+
 function onClick(event: MouseEvent) {
   const target = event.target as Element;
 
@@ -74,6 +83,7 @@ function onClick(event: MouseEvent) {
   const anchor = target.closest<HTMLAnchorElement>('a[href]');
   if (!anchor) return;
   decorateLink(anchor);
+  if (anchor.hash && anchor.pathname === window.location.pathname) openLeadForm(anchor.hash);
   if (drawerIsOpen() && anchor.closest('[data-drawer]')) setDrawer(false);
   if (anchor.dataset.contactChannel) {
     trackClickContact({
@@ -99,6 +109,7 @@ function onKeydown(event: KeyboardEvent) {
 
 export function initChrome() {
   captureAttribution();
+  if (window.location.hash) openLeadForm(window.location.hash);
 
   document.querySelectorAll('[data-current-year]').forEach((el) => {
     el.textContent = String(new Date().getFullYear());

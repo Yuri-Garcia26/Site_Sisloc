@@ -129,6 +129,7 @@ export default function StyleguidePage() {
         title="Fale com a gente!"
         formId="styleguide"
         formName="Styleguide"
+        cta="Solicite uma apresentação"
       >
         Formulário real do RD Station, carregado ao entrar na tela. Não envie dados de teste aqui.
       </LeadFormSection>
