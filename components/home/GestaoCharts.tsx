@@ -4,6 +4,7 @@
 // DADOS ILUSTRATIVOS — não são números reais da Sisloc.
 // O desenho é imperativo (SVG) para manter a animação fluida entre as abas.
 import { useEffect, useRef } from 'react';
+import { whenIdle } from '@/lib/when-idle';
 
 type Key = 'loc' | 'man' | 'car' | 'fat';
 type Dataset = {
@@ -171,196 +172,205 @@ function smooth(pts: number[][]) {
 export default function GestaoCharts() {
   const root = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const el = root.current!;
-    const $ = <T extends Element>(s: string) => el.querySelector(s) as T;
-    const NS = 'http://www.w3.org/2000/svg';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const gGrid = $<SVGGElement>('.lc-grid'),
-      gPts = $<SVGGElement>('.lc-pts'),
-      gX = $<SVGGElement>('.lc-x');
-    const line = $<SVGPathElement>('.ln'),
-      area = $<SVGPathElement>('.ar'),
-      svg = $<SVGSVGElement>('svg.line-chart');
-    const tip = $<HTMLDivElement>('.tip'),
-      donut = $<SVGSVGElement>('.donut'),
-      legend = $<HTMLUListElement>('.legend'),
-      bars = $<HTMLDivElement>('.bars');
-    let cur = DATA.loc.s.slice(),
-      curKey: Key = 'loc',
-      anim = 0,
-      fromR = niceRange(DATA.loc.s),
-      range = fromR;
+  useEffect(
+    () =>
+      whenIdle(() => {
+        const el = root.current!;
+        const $ = <T extends Element>(s: string) => el.querySelector(s) as T;
+        const NS = 'http://www.w3.org/2000/svg';
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const gGrid = $<SVGGElement>('.lc-grid'),
+          gPts = $<SVGGElement>('.lc-pts'),
+          gX = $<SVGGElement>('.lc-x');
+        const line = $<SVGPathElement>('.ln'),
+          area = $<SVGPathElement>('.ar'),
+          svg = $<SVGSVGElement>('svg.line-chart');
+        const tip = $<HTMLDivElement>('.tip'),
+          donut = $<SVGSVGElement>('.donut'),
+          legend = $<HTMLUListElement>('.legend'),
+          bars = $<HTMLDivElement>('.bars');
+        let cur = DATA.loc.s.slice(),
+          curKey: Key = 'loc',
+          anim = 0,
+          fromR = niceRange(DATA.loc.s),
+          range = fromR;
 
-    gX.innerHTML = M.map(
-      (m, i) => `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${m}</text>`,
-    ).join('');
+        gX.innerHTML = M.map(
+          (m, i) => `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${m}</text>`,
+        ).join('');
 
-    const renderLine = (vals: number[], r: Range) => {
-      // Linhas sempre dentro da área do gráfico; os rótulos acompanham a escala durante a transição.
-      const n = r.ticks.length,
-        ticks: number[] = [];
-      for (let k = 0; k < n; k++) ticks.push(r.lo + (k * (r.hi - r.lo)) / (n - 1));
-      gGrid.innerHTML = ticks
-        .map((t) => {
-          const y = Y(t, r).toFixed(1);
-          const label =
-            curKey === 'car'
-              ? t.toFixed(1).replace('.', ',')
-              : Math.round(t).toLocaleString('pt-BR');
-          return `<line class="gl" x1="${PL}" x2="${W - PR}" y1="${y}" y2="${y}"/><text x="${PL - 8}" y="${+y + 4}" text-anchor="end">${label}</text>`;
-        })
-        .join('');
-      const pts = vals.map((v, i) => [X(i), Y(v, r)]);
-      const d = smooth(pts);
-      line.setAttribute('d', d);
-      area.setAttribute('d', `${d} L${X(11)} ${H - PB} L${X(0)} ${H - PB} Z`);
-      gPts.innerHTML = `<circle class="pt" r="5" cx="${pts[11][0]}" cy="${pts[11][1]}"/>`;
-    };
+        const renderLine = (vals: number[], r: Range) => {
+          // Linhas sempre dentro da área do gráfico; os rótulos acompanham a escala durante a transição.
+          const n = r.ticks.length,
+            ticks: number[] = [];
+          for (let k = 0; k < n; k++) ticks.push(r.lo + (k * (r.hi - r.lo)) / (n - 1));
+          gGrid.innerHTML = ticks
+            .map((t) => {
+              const y = Y(t, r).toFixed(1);
+              const label =
+                curKey === 'car'
+                  ? t.toFixed(1).replace('.', ',')
+                  : Math.round(t).toLocaleString('pt-BR');
+              return `<line class="gl" x1="${PL}" x2="${W - PR}" y1="${y}" y2="${y}"/><text x="${PL - 8}" y="${+y + 4}" text-anchor="end">${label}</text>`;
+            })
+            .join('');
+          const pts = vals.map((v, i) => [X(i), Y(v, r)]);
+          const d = smooth(pts);
+          line.setAttribute('d', d);
+          area.setAttribute('d', `${d} L${X(11)} ${H - PB} L${X(0)} ${H - PB} Z`);
+          gPts.innerHTML = `<circle class="pt" r="5" cx="${pts[11][0]}" cy="${pts[11][1]}"/>`;
+        };
 
-    const setPanel = (key: Key) => {
-      const D = DATA[key];
-      curKey = key;
-      $('.lc-title').textContent = D.title;
-      $('.lc-sub').textContent = D.sub;
-      $('.dn-title').textContent = D.dn;
-      $('.br-title').textContent = D.br;
-      $('.dkpis').innerHTML = D.k
-        .map(
-          (k) =>
-            `<div class="dk"><small>${k[0]}</small><strong>${k[1]}</strong><em>${k[2] || '&nbsp;'}</em></div>`,
-        )
-        .join('');
-      const C = 2 * Math.PI * 46;
-      let off = 0;
-      const segs = donut.querySelectorAll<SVGCircleElement>('circle.seg');
-      D.d.forEach((s, i) => {
-        let c = segs[i];
-        if (!c) {
-          c = document.createElementNS(NS, 'circle');
-          c.setAttribute('cx', '60');
-          c.setAttribute('cy', '60');
-          c.setAttribute('r', '46');
-          c.setAttribute('class', 'seg');
-          c.setAttribute('stroke', COLORS[i]);
-          c.style.strokeDasharray = `0 ${C}`;
-          donut.appendChild(c);
-        }
-        const len = (C * s[1]) / 100,
-          o = off;
-        off += len;
-        requestAnimationFrame(() => {
-          c.style.strokeDasharray = `${Math.max(0, len - 2).toFixed(1)} ${C.toFixed(1)}`;
-          c.style.strokeDashoffset = (-o).toFixed(1);
+        const setPanel = (key: Key) => {
+          const D = DATA[key];
+          curKey = key;
+          $('.lc-title').textContent = D.title;
+          $('.lc-sub').textContent = D.sub;
+          $('.dn-title').textContent = D.dn;
+          $('.br-title').textContent = D.br;
+          $('.dkpis').innerHTML = D.k
+            .map(
+              (k) =>
+                `<div class="dk"><small>${k[0]}</small><strong>${k[1]}</strong><em>${k[2] || '&nbsp;'}</em></div>`,
+            )
+            .join('');
+          const C = 2 * Math.PI * 46;
+          let off = 0;
+          const segs = donut.querySelectorAll<SVGCircleElement>('circle.seg');
+          D.d.forEach((s, i) => {
+            let c = segs[i];
+            if (!c) {
+              c = document.createElementNS(NS, 'circle');
+              c.setAttribute('cx', '60');
+              c.setAttribute('cy', '60');
+              c.setAttribute('r', '46');
+              c.setAttribute('class', 'seg');
+              c.setAttribute('stroke', COLORS[i]);
+              c.style.strokeDasharray = `0 ${C}`;
+              donut.appendChild(c);
+            }
+            const len = (C * s[1]) / 100,
+              o = off;
+            off += len;
+            requestAnimationFrame(() => {
+              c.style.strokeDasharray = `${Math.max(0, len - 2).toFixed(1)} ${C.toFixed(1)}`;
+              c.style.strokeDashoffset = (-o).toFixed(1);
+            });
+          });
+          legend.innerHTML = D.d
+            .map((s, i) => `<li><i style="background:${COLORS[i]}"></i>${s[0]}<b>${s[1]}%</b></li>`)
+            .join('');
+          if (!bars.children.length)
+            bars.innerHTML = D.b
+              .map(
+                () =>
+                  `<div class="bar"><span></span><div class="t"><div class="f" style="--v:0%"></div></div><b></b></div>`,
+              )
+              .join('');
+          D.b.forEach((b, i) => {
+            const row = bars.children[i] as HTMLElement;
+            row.children[0].textContent = b[0];
+            row.children[2].textContent = b[1] + '%';
+            const f = row.querySelector('.f') as HTMLElement;
+            requestAnimationFrame(() => f.style.setProperty('--v', Math.min(100, b[1]) + '%'));
+          });
+          const from = cur.slice(),
+            to = D.s,
+            r0 = fromR,
+            r1 = niceRange(to),
+            t0 = performance.now(),
+            dur = reduced ? 1 : 750;
+          cancelAnimationFrame(anim);
+          const step = (now: number) => {
+            const p = Math.min(1, (now - t0) / dur),
+              e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            cur = from.map((v, i) => v + (to[i] - v) * e);
+            const r =
+              p < 1
+                ? {
+                    lo: r0.lo + (r1.lo - r0.lo) * e,
+                    hi: r0.hi + (r1.hi - r0.hi) * e,
+                    ticks: r1.ticks,
+                  }
+                : r1;
+            renderLine(cur, r);
+            range = r;
+            if (p < 1) anim = requestAnimationFrame(step);
+            else fromR = r1;
+          };
+          anim = requestAnimationFrame(step);
+          $('.dash').setAttribute('aria-labelledby', `tab-${key}`);
+        };
+
+        const tabs = Array.from(el.querySelectorAll<HTMLButtonElement>('.tab'));
+        const ind = $<HTMLSpanElement>('.tab-ind');
+        const moveInd = (t: HTMLElement) => {
+          ind.style.left = t.offsetLeft + 'px';
+          ind.style.width = t.offsetWidth + 'px';
+        };
+        const select = (t: HTMLButtonElement) => {
+          tabs.forEach((x) => {
+            x.setAttribute('aria-selected', 'false');
+            x.tabIndex = -1;
+          });
+          t.setAttribute('aria-selected', 'true');
+          t.tabIndex = 0;
+          moveInd(t);
+          setPanel(t.dataset.k as Key);
+        };
+        const handlers = tabs.map((t, i) => {
+          const click = () => select(t);
+          const key = (e: KeyboardEvent) => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+            n.focus();
+            select(n);
+          };
+          t.addEventListener('click', click);
+          t.addEventListener('keydown', key);
+          return () => {
+            t.removeEventListener('click', click);
+            t.removeEventListener('keydown', key);
+          };
         });
-      });
-      legend.innerHTML = D.d
-        .map((s, i) => `<li><i style="background:${COLORS[i]}"></i>${s[0]}<b>${s[1]}%</b></li>`)
-        .join('');
-      if (!bars.children.length)
-        bars.innerHTML = D.b
-          .map(
-            () =>
-              `<div class="bar"><span></span><div class="t"><div class="f" style="--v:0%"></div></div><b></b></div>`,
-          )
-          .join('');
-      D.b.forEach((b, i) => {
-        const row = bars.children[i] as HTMLElement;
-        row.children[0].textContent = b[0];
-        row.children[2].textContent = b[1] + '%';
-        const f = row.querySelector('.f') as HTMLElement;
-        requestAnimationFrame(() => f.style.setProperty('--v', Math.min(100, b[1]) + '%'));
-      });
-      const from = cur.slice(),
-        to = D.s,
-        r0 = fromR,
-        r1 = niceRange(to),
-        t0 = performance.now(),
-        dur = reduced ? 1 : 750;
-      cancelAnimationFrame(anim);
-      const step = (now: number) => {
-        const p = Math.min(1, (now - t0) / dur),
-          e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        cur = from.map((v, i) => v + (to[i] - v) * e);
-        const r =
-          p < 1
-            ? { lo: r0.lo + (r1.lo - r0.lo) * e, hi: r0.hi + (r1.hi - r0.hi) * e, ticks: r1.ticks }
-            : r1;
-        renderLine(cur, r);
-        range = r;
-        if (p < 1) anim = requestAnimationFrame(step);
-        else fromR = r1;
-      };
-      anim = requestAnimationFrame(step);
-      $('.dash').setAttribute('aria-labelledby', `tab-${key}`);
-    };
+        const onResize = () =>
+          moveInd(el.querySelector('.tab[aria-selected="true"]') as HTMLElement);
+        window.addEventListener('resize', onResize);
+        document.fonts?.ready.then(onResize);
+        moveInd(tabs[0]);
+        setPanel('loc');
 
-    const tabs = Array.from(el.querySelectorAll<HTMLButtonElement>('.tab'));
-    const ind = $<HTMLSpanElement>('.tab-ind');
-    const moveInd = (t: HTMLElement) => {
-      ind.style.left = t.offsetLeft + 'px';
-      ind.style.width = t.offsetWidth + 'px';
-    };
-    const select = (t: HTMLButtonElement) => {
-      tabs.forEach((x) => {
-        x.setAttribute('aria-selected', 'false');
-        x.tabIndex = -1;
-      });
-      t.setAttribute('aria-selected', 'true');
-      t.tabIndex = 0;
-      moveInd(t);
-      setPanel(t.dataset.k as Key);
-    };
-    const handlers = tabs.map((t, i) => {
-      const click = () => select(t);
-      const key = (e: KeyboardEvent) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        n.focus();
-        select(n);
-      };
-      t.addEventListener('click', click);
-      t.addEventListener('keydown', key);
-      return () => {
-        t.removeEventListener('click', click);
-        t.removeEventListener('keydown', key);
-      };
-    });
-    const onResize = () => moveInd(el.querySelector('.tab[aria-selected="true"]') as HTMLElement);
-    window.addEventListener('resize', onResize);
-    document.fonts?.ready.then(onResize);
-    moveInd(tabs[0]);
-    setPanel('loc');
+        const wrap = $<HTMLDivElement>('.chart-wrap');
+        const onMove = (e: MouseEvent) => {
+          const r = svg.getBoundingClientRect(),
+            sx = ((e.clientX - r.left) / r.width) * W;
+          const i = Math.max(0, Math.min(11, Math.round((sx - PL) / ((W - PL - PR) / 11))));
+          const x = X(i),
+            y = Y(cur[i], range);
+          gPts.innerHTML = `<line x1="${x}" x2="${x}" y1="${PT}" y2="${H - PB}" stroke="#e0ddd8" stroke-dasharray="3 4"/><circle class="pt" r="5" cx="${x}" cy="${y}"/>`;
+          tip.style.left = (x / W) * r.width + 'px';
+          tip.style.top = (y / H) * r.height + 'px';
+          tip.textContent = `${M[i]} · ${DATA[curKey].fmt(cur[i])}`;
+          tip.style.opacity = '1';
+        };
+        const onLeave = () => {
+          tip.style.opacity = '0';
+          renderLine(cur, range);
+        };
+        svg.addEventListener('mousemove', onMove);
+        svg.addEventListener('mouseleave', onLeave);
+        void wrap;
 
-    const wrap = $<HTMLDivElement>('.chart-wrap');
-    const onMove = (e: MouseEvent) => {
-      const r = svg.getBoundingClientRect(),
-        sx = ((e.clientX - r.left) / r.width) * W;
-      const i = Math.max(0, Math.min(11, Math.round((sx - PL) / ((W - PL - PR) / 11))));
-      const x = X(i),
-        y = Y(cur[i], range);
-      gPts.innerHTML = `<line x1="${x}" x2="${x}" y1="${PT}" y2="${H - PB}" stroke="#e0ddd8" stroke-dasharray="3 4"/><circle class="pt" r="5" cx="${x}" cy="${y}"/>`;
-      tip.style.left = (x / W) * r.width + 'px';
-      tip.style.top = (y / H) * r.height + 'px';
-      tip.textContent = `${M[i]} · ${DATA[curKey].fmt(cur[i])}`;
-      tip.style.opacity = '1';
-    };
-    const onLeave = () => {
-      tip.style.opacity = '0';
-      renderLine(cur, range);
-    };
-    svg.addEventListener('mousemove', onMove);
-    svg.addEventListener('mouseleave', onLeave);
-    void wrap;
-
-    return () => {
-      cancelAnimationFrame(anim);
-      handlers.forEach((h) => h());
-      window.removeEventListener('resize', onResize);
-      svg.removeEventListener('mousemove', onMove);
-      svg.removeEventListener('mouseleave', onLeave);
-    };
-  }, []);
+        return () => {
+          cancelAnimationFrame(anim);
+          handlers.forEach((h) => h());
+          window.removeEventListener('resize', onResize);
+          svg.removeEventListener('mousemove', onMove);
+          svg.removeEventListener('mouseleave', onLeave);
+        };
+      }),
+    [],
+  );
 
   return (
     <section className="sec charts-sec" id="graficos" aria-labelledby="gr-title">
