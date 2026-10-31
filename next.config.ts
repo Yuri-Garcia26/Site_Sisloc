@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
   poweredByHeader: false,
+  devIndicators: false,
   images: {
     // Export estático não tem otimizador: AVIF/WebP saem de `npm run images`.
     loader: 'custom',
