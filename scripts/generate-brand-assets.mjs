@@ -34,6 +34,17 @@ writeFileSync('public/icons/apple-touch-icon.png', await icon(180));
 writeFileSync('public/icons/android-chrome-192x192.png', await icon(192));
 writeFileSync('public/icons/android-chrome-512x512.png', await icon(512));
 
+// Selo do mapa: símbolo oficial com cantos arredondados.
+const SEAL = 96;
+const corners = Buffer.from(
+  `<svg width="${SEAL}" height="${SEAL}"><rect width="${SEAL}" height="${SEAL}" rx="22"/></svg>`,
+);
+await sharp('docs/logo.png')
+  .resize(SEAL, SEAL)
+  .composite([{ input: corners, blend: 'dest-in' }])
+  .png()
+  .toFile('public/logos/sisloc-s.png');
+
 // ICO com um PNG de 32px embutido.
 const png = await icon(32);
 const header = Buffer.alloc(22);

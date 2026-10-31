@@ -13,6 +13,33 @@ function seeded() {
   };
 }
 
+// Selos do símbolo oficial: na sede e nas capitais, onde surgem quando o arco chega (HomeEffects).
+const HQ_LOGO_SIZE = 24;
+const CITY_LOGO_SIZE = 11;
+
+function MapLogo({
+  x,
+  y,
+  size,
+  className,
+}: {
+  x: number;
+  y: number;
+  size: number;
+  className: string;
+}) {
+  return (
+    <image
+      className={className}
+      href="/logos/sisloc-s.png"
+      x={x - size / 2}
+      y={y - size / 2}
+      width={size}
+      height={size}
+    />
+  );
+}
+
 export default function BrazilMap() {
   const rnd = seeded();
   const hq = data.cities['Belo Horizonte'];
@@ -117,19 +144,21 @@ export default function BrazilMap() {
                       className="ring2"
                       cx={c[0]}
                       cy={c[1]}
-                      r={isHQ ? 4 : 3}
+                      r={isHQ ? 9 : 3}
                       style={{ animationDelay: `${((i * 0.17) % 2.6).toFixed(2)}s` }}
                     />
-                    <circle
-                      className={isHQ ? 'hq' : 'city'}
-                      cx={c[0]}
-                      cy={c[1]}
-                      r={isHQ ? 4.5 : 2.6}
-                    />
+                    {isHQ ? (
+                      <MapLogo x={c[0]} y={c[1]} size={HQ_LOGO_SIZE} className="hq-logo" />
+                    ) : (
+                      <>
+                        <circle className="city" cx={c[0]} cy={c[1]} r={2.6} />
+                        <MapLogo x={c[0]} y={c[1]} size={CITY_LOGO_SIZE} className="city-logo" />
+                      </>
+                    )}
                   </g>
                 );
               })}
-              <text x={hq[0] - 9} y={hq[1] + 3} textAnchor="end">
+              <text x={hq[0] - 16} y={hq[1] + 3} textAnchor="end">
                 BELO HORIZONTE · SEDE
               </text>
             </g>

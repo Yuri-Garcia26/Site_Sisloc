@@ -168,6 +168,23 @@ test('WhatsApp flutuante não cobre o formulário no celular', async ({ page }) 
   await expect(whatsapp).toHaveCount(1);
 });
 
+test('mapa: logo na sede e selos que surgem nas capitais', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#brazil .hq-logo')).toHaveCount(1);
+  const logos = page.locator('#brazil .city-logo');
+  await expect(logos).toHaveCount(await page.locator('#brazil .arc').count());
+  await page.locator('#brazil').scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => logos.first().evaluate((el) => el.getAnimations().length))
+    .toBeGreaterThan(0);
+  await expect.poll(() => logos.last().evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
+  await expect
+    .poll(() => logos.first().evaluate((el) => Number(getComputedStyle(el).opacity)), {
+      timeout: 6000,
+    })
+    .toBe(1);
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

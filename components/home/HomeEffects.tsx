@@ -7,6 +7,12 @@
 // Tudo respeita prefers-reduced-motion. Conteúdo acima da dobra nunca fica escondido.
 import { useEffect } from 'react';
 
+const ARC_DURATION_MS = 4200;
+const ARC_STAGGER_MS = 620;
+const ARC_ARRIVAL = 0.45;
+// A curva de easing faz o arco chegar antes do fim do trecho: o logo acompanha esse ponto.
+const ARC_EASED_ARRIVAL = 0.7;
+
 export default function HomeEffects() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,22 +108,38 @@ export default function HomeEffects() {
       );
     };
     const arcs = () => {
+      const logos = qs<SVGImageElement>('#brazil .city-logo');
       qs<SVGPathElement>('#brazil .arc').forEach((a, k) => {
         const L = a.getTotalLength();
         a.style.strokeDasharray = String(L);
         a.style.strokeDashoffset = reduced ? '0' : String(L);
         if (reduced) return;
+        const delay = k * ARC_STAGGER_MS;
         a.animate(
           [
             { strokeDashoffset: L, opacity: 1 },
-            { strokeDashoffset: 0, opacity: 1, offset: 0.45 },
+            { strokeDashoffset: 0, opacity: 1, offset: ARC_ARRIVAL },
             { strokeDashoffset: 0, opacity: 0.25 },
           ],
           {
-            duration: 4200,
-            delay: k * 260,
+            duration: ARC_DURATION_MS,
+            delay,
             iterations: Infinity,
             easing: 'cubic-bezier(.2,.7,.2,1)',
+          },
+        );
+        // Os arcos seguem a ordem das capitais, depois da sede: o logo da capital k acompanha o arco k.
+        logos[k]?.animate(
+          [
+            { opacity: 0, transform: 'scale(.2)' },
+            { opacity: 1, transform: 'scale(1.5)', offset: 0.6 },
+            { opacity: 1, transform: 'scale(1)' },
+          ],
+          {
+            duration: 560,
+            delay: delay + ARC_DURATION_MS * ARC_ARRIVAL * ARC_EASED_ARRIVAL,
+            fill: 'both',
+            easing: 'ease-out',
           },
         );
       });
