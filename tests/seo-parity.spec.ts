@@ -123,6 +123,18 @@ test('formulário começa recolhido e expande no clique', async ({ page }) => {
   await expect(page.locator('.rd-form-slot')).toBeVisible();
 });
 
+test('WhatsApp flutuante não cobre o formulário aberto no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  const whatsapp = page.locator('.btn-whatsapp-float');
+  await expect(whatsapp).toBeVisible();
+  await page.locator('#formulario summary').click();
+  await expect(whatsapp).toBeHidden();
+  await expect(whatsapp).toHaveCount(1);
+  await page.locator('#formulario summary').click();
+  await expect(whatsapp).toBeVisible();
+});
+
 test('link direto para o contato já abre o formulário', async ({ page }) => {
   await page.goto('/#fale-conosco');
   await expect(page.locator('#formulario')).toHaveAttribute('open', '');

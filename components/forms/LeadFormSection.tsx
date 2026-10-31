@@ -48,16 +48,16 @@ export function LeadFormSection({
           data-lead-form
           className={`group rounded-card border transition-colors ${card}`}
         >
-          <summary className="flex min-h-16 items-center justify-between gap-4 px-6 font-semibold">
+          <summary className="flex min-h-16 items-center justify-between gap-4 px-6 py-3 font-semibold group-open:text-lg group-open:font-bold sm:px-7">
             {cta}
             <ChevronDown
               aria-hidden="true"
               className="size-5 shrink-0 transition-transform group-open:rotate-180"
             />
           </summary>
-          <div className="px-6 pb-6">
+          <div className="px-6 pt-1 pb-6 sm:px-7 sm:pb-7">
             <RdForm formId={formId} formName={formName} />
-            <p className="mt-4 text-sm text-muted">
+            <p className="mt-4 text-center text-sm text-muted">
               Ao enviar, você concorda com a nossa{' '}
               <a href="/politica-de-privacidade/" className="underline">
                 Política de Privacidade
