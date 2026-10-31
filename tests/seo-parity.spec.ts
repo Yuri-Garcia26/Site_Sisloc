@@ -190,6 +190,16 @@ test('logo da Sisloc no núcleo do ecossistema', async ({ page }) => {
   await expect(page.locator('.core img[alt="Sisloc"]')).toHaveCount(1);
 });
 
+test('chip da ISA usa o avatar oficial', async ({ page }) => {
+  await page.goto('/');
+  const avatar = page.locator('.isa-chip .isa-avatar');
+  await expect(avatar).toHaveCount(1);
+  await expect
+    .poll(() => avatar.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(page.locator('.isa-chip .orb-s')).toHaveCount(0);
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

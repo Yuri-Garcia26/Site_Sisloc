@@ -2,6 +2,7 @@
 
 // Painel flutuante do hero (ilustração do Gestão à Vista com dados fictícios):
 // inclina com o mouse, KPIs "ao vivo" e a ISA digitando mensagens.
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 const ISA_MSGS = [
@@ -139,7 +140,7 @@ export default function HeroPanel() {
         </div>
       </div>
       <div className="isa-chip">
-        <span className="orb-s" />
+        <Image className="isa-avatar" src="/home/isa-avatar.webp" alt="" width={30} height={30} />
         <span>
           <b>ISA:</b> <span className="caret">{isa}</span>
         </span>

@@ -45,6 +45,13 @@ await sharp('docs/logo.png')
   .png()
   .toFile('public/logos/sisloc-s.png');
 
+// Avatar da ISA: rosto recortado da ilustração em docs/Isa-logo.png.
+await sharp('docs/Isa-logo.png')
+  .extract({ left: 265, top: 30, width: 420, height: 420 })
+  .resize(120, 120)
+  .webp({ quality: 88 })
+  .toFile('public/home/isa-avatar.webp');
+
 // ICO com um PNG de 32px embutido.
 const png = await icon(32);
 const header = Buffer.alloc(22);
