@@ -22,10 +22,14 @@ export const solutionsMenu: NavLink[] = [
 export const mainLinks: NavLink[] = [
   { label: 'Sobre Nós', href: '/sobre-nos/' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'Área do Cliente', href: externalLinks.customerArea },
 ];
 
-export const specialistCta: NavLink = { label: 'Fale com um especialista', href: ERP_PATH };
+export const isaLink = { label: 'ISA', href: externalLinks.isa, badge: 'IA' };
+
+export const specialistCta = {
+  label: 'Fale com um especialista',
+  message: 'Quero falar com um especialista da Sisloc',
+};
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {

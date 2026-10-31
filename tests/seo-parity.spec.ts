@@ -66,16 +66,18 @@ test('click_contact dispara no WhatsApp com o nome exato', async ({ page, contex
   expect(events[0]).toMatchObject({ channel: 'whatsapp', page_path: '/' });
 });
 
-test('UTMs ficam salvas e seguem para a LP da ISA sem trocar a origem', async ({ page }) => {
-  await page.route('https://lp.sisloc.com.br/**', (route) =>
+test('UTMs ficam salvas e seguem para a LP da ISA sem trocar a origem', async ({
+  page,
+  context,
+}) => {
+  await context.route('https://lp.sisloc.com.br/**', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }),
   );
   await page.goto('/?utm_source=google&utm_campaign=teste');
-  await page.locator('#isa-titulo').waitFor();
   await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
-  await page.getByRole('link', { name: 'Conhecer a ISA' }).click();
-  await page.waitForURL('https://lp.sisloc.com.br/**');
-  const url = new URL(page.url());
+  const popup = page.waitForEvent('popup');
+  await page.locator('.sl-isa-bar a').click();
+  const url = new URL((await popup).url());
   expect(url.searchParams.get('utm_source')).toBe('google');
   expect(url.searchParams.get('utm_campaign')).toBe('teste');
   expect(url.searchParams.get('utm_medium')).toBe('organic');
@@ -85,7 +87,7 @@ test('menu mobile: abre, prende foco, fecha com Esc e destrava o scroll', async 
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');
   await page.waitForLoadState('networkidle').catch(() => {});
-  const opener = page.getByRole('button', { name: 'Abrir menu' });
+  const opener = page.locator('[data-drawer-open]');
   await opener.click();
   await expect(opener).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('[data-drawer]')).toBeVisible();
@@ -96,15 +98,25 @@ test('menu mobile: abre, prende foco, fecha com Esc e destrava o scroll', async 
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
 
-test('CTA do header fica só no desktop; no mobile ele está no menu', async ({ page }) => {
-  const cta = page.locator('#site-header > div').first().getByRole('link', {
-    name: 'Fale com um especialista',
-  });
-  await page.setViewportSize({ width: 390, height: 800 });
+test('CTAs do hero: formulário e WhatsApp com rastreamento', async ({ page, context }) => {
+  await context.route('https://wa.me/**', (route) => route.abort());
   await page.goto('/');
-  await expect(cta).toBeHidden();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(cta).toBeVisible();
+  await page.getByRole('link', { name: 'Solicite uma apresentação' }).first().click();
+  await expect(page).toHaveURL(/#fale-conosco$/);
+  await expect(page.locator('#fale-conosco')).toBeInViewport();
+  await page.goto('/');
+  await page.locator('.sl-ctas a[data-contact-channel="whatsapp"]').click();
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
+  );
+  expect(events[0]).toMatchObject({ channel: 'whatsapp', location: 'hero' });
+});
+
+test('configuração aprovada do hero', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.sl-hero__bg canvas')).toHaveCount(1);
+  await expect(page.locator('.sl-beam')).toHaveCount(3);
+  await expect(page.locator('.sl-grid')).toHaveCount(0);
 });
 
 test('menu desktop abre com transição e fecha com Esc', async ({ page }) => {

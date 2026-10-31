@@ -26,6 +26,7 @@ function setDrawer(open: boolean) {
   if (!drawer || !opener) return;
   drawer.toggleAttribute('hidden', !open);
   opener.setAttribute('aria-expanded', String(open));
+  opener.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   document.documentElement.style.overflow = open ? 'hidden' : '';
   if (open) drawer.querySelector<HTMLElement>(FOCUSABLE)?.focus();
   else opener.focus();
@@ -68,12 +69,12 @@ function onClick(event: MouseEvent) {
     closeMenus();
   }
 
-  if (target.closest('[data-drawer-open]')) setDrawer(true);
-  if (target.closest('[data-drawer-close]')) setDrawer(false);
+  if (target.closest('[data-drawer-open]')) setDrawer(!drawerIsOpen());
 
   const anchor = target.closest<HTMLAnchorElement>('a[href]');
   if (!anchor) return;
   decorateLink(anchor);
+  if (drawerIsOpen() && anchor.closest('[data-drawer]')) setDrawer(false);
   if (anchor.dataset.contactChannel) {
     trackClickContact({
       channel: anchor.dataset.contactChannel as ContactChannel,

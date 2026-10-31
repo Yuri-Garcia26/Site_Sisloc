@@ -1,0 +1,104 @@
+/* Encaixe do pacote do hero no projeto: reset do Tailwind, mega-menu e formulário. */
+
+/* O pacote foi aprovado sem reset: estas regras devolvem as medidas originais. */
+.sl-wrap {
+  box-sizing: content-box;
+}
+.sl-header,
+.sl-isa-bar,
+.sl-hero,
+.sl-stats {
+  line-height: normal;
+}
+
+.sl-btn--outline {
+  background: #fff;
+  border: 1px solid var(--sl-line);
+  color: var(--sl-ink);
+}
+.sl-btn--outline:hover {
+  border-color: var(--sl-ink);
+}
+
+.sl-nav ul {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sl-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.sl-nav button:hover,
+.sl-nav button[aria-expanded='true'] {
+  color: var(--sl-ink);
+}
+.sl-mega {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  z-index: 50;
+  padding-top: 6px;
+}
+.sl-mega ul {
+  display: block;
+  width: 320px;
+  padding: 8px;
+  border: 1px solid var(--sl-line);
+  border-radius: var(--sl-radius);
+  background: #fff;
+  box-shadow: 0 24px 48px -16px rgba(20, 24, 36, 0.25);
+}
+.sl-mega a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--sl-ink);
+  font-weight: 600;
+}
+.sl-mega a:hover {
+  background: var(--sl-surface);
+}
+
+.sl-burger[aria-expanded='true'] .sl-burger__open,
+.sl-burger[aria-expanded='false'] .sl-burger__close {
+  display: none;
+}
+.sl-mobile-menu[hidden] {
+  display: none;
+}
+.sl-mobile-menu details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--sl-ink);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.sl-mobile-menu details > summary::-webkit-details-marker {
+  display: none;
+}
+.sl-mobile-menu details a {
+  padding-left: 26px;
+  font-weight: 500;
+}

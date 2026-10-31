@@ -8,11 +8,11 @@ export function SiteFooter() {
   return (
     <footer
       id="site-footer"
-      className="sisloc-chrome bg-ink px-4 pt-14 pb-24 text-slate-200 sm:px-6 lg:pb-10"
+      className="sisloc-chrome bg-navy px-4 pt-14 pb-24 text-slate-200 sm:px-6 lg:pb-10"
     >
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Image src="/logos/sisloc-white.png" alt="Sisloc" width={126} height={36} />
+          <Image src="/logos/sisloc-white.png" alt="Sisloc" width={123} height={34} />
           <p className="mt-5 font-semibold text-white">Fale com nossa equipe</p>
           <a
             href={`tel:${company.phone.e164}`}

@@ -1,12 +1,14 @@
 const PAIRS = [
-  ['Botão primário: ink sobre brand-500', '#0f172a', '#ff7e00'],
-  ['Hero: ink sobre brand-600, tom mais escuro da faixa', '#0f172a', '#d96b00'],
-  ['Link: brand-800 sobre branco', '#8f4600', '#ffffff'],
-  ['Eyebrow: brand-800 sobre branco', '#8f4600', '#ffffff'],
-  ['Texto: ink-soft sobre branco', '#334155', '#ffffff'],
-  ['Texto: ink-soft sobre surface', '#334155', '#f6f8fa'],
-  ['Auxiliar: muted sobre surface', '#526076', '#f6f8fa'],
-  ['Footer: slate-200 sobre ink', '#e2e8f0', '#0f172a'],
+  ['Botão primário: branco sobre brand-strong', '#ffffff', '#c2410c'],
+  ['Botão escuro: branco sobre navy', '#ffffff', '#141824'],
+  ['Eyebrow: brand-strong sobre branco', '#c2410c', '#ffffff'],
+  ['Texto: ink-soft sobre branco', '#4b5160', '#ffffff'],
+  ['Texto: ink-soft sobre surface', '#4b5160', '#f7f6f4'],
+  ['Título: ink sobre âmbar do hero', '#1a1d26', '#ff9a3c'],
+  ['Texto do hero: ink-soft sobre pêssego', '#4b5160', '#ffe0b8'],
+  ['Footer: slate-200 sobre navy', '#e2e8f0', '#141824'],
+  ['Barra ISA: âmbar sobre navy', '#ffb27a', '#141824'],
+  ['Selo NOVIDADE: branco sobre brand-strong', '#ffffff', '#c2410c'],
   ['WhatsApp: branco sobre verde', '#ffffff', '#0f7a40'],
 ];
 

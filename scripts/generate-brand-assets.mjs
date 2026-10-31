@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const SOURCE = 'docs/logo Sisloc com nome.png';
-const ORANGE = { r: 255, g: 126, b: 0 };
+const ORANGE = { r: 236, g: 102, b: 7 }; // #EC6607, tom de docs/logo.png
 const WHITE = { r: 255, g: 255, b: 255 };
 
 const { data, info } = await sharp(SOURCE)
@@ -27,26 +27,8 @@ writeFileSync('public/logos/sisloc-orange.png', await tinted(ORANGE));
 const white = await tinted(WHITE);
 writeFileSync('public/logos/sisloc-white.png', white);
 
-const size = await sharp(white).metadata();
-const mark = await sharp(white)
-  .extract({ left: 0, top: 0, width: Math.round(size.height * 1.02), height: size.height })
-  .trim()
-  .png()
-  .toBuffer();
-
-async function icon(px) {
-  const inner = await sharp(mark)
-    .resize(Math.round(px * 0.68), Math.round(px * 0.68), {
-      fit: 'contain',
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png()
-    .toBuffer();
-  return sharp({ create: { width: px, height: px, channels: 4, background: ORANGE } })
-    .composite([{ input: inner }])
-    .png()
-    .toBuffer();
-}
+// Símbolo oficial em docs/logo.png, já com fundo laranja.
+const icon = (px) => sharp('docs/logo.png').resize(px, px).png().toBuffer();
 
 writeFileSync('public/icons/apple-touch-icon.png', await icon(180));
 writeFileSync('public/icons/android-chrome-192x192.png', await icon(192));

@@ -6,8 +6,6 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
-import { HeroRibbon } from '@/components/ui/HeroRibbon';
-import { IsaHighlight } from '@/components/ui/IsaHighlight';
 import { LogoStrip } from '@/components/ui/LogoStrip';
 import { Section } from '@/components/ui/Section';
 import { StatCounter } from '@/components/ui/StatCounter';
@@ -37,7 +35,6 @@ export default function StyleguidePage() {
   return (
     <>
       <section aria-labelledby="styleguide-titulo" className="relative px-4 pt-16 pb-28 sm:px-6">
-        <HeroRibbon />
         <div className="relative mx-auto max-w-6xl">
           <p className="font-bold tracking-widest text-ink">FASE 0</p>
           <h1
@@ -114,10 +111,6 @@ export default function StyleguidePage() {
           ]}
         />
       </Section>
-
-      <div className="py-section">
-        <IsaHighlight />
-      </div>
 
       <Section id="depoimentos" title="O que dizem nossos clientes" tone="surface">
         <TestimonialsCarousel items={testimonials} />

@@ -38,6 +38,5 @@
   "exclude": [
     "node_modules",
     "out",
-    "dist-chrome"
-  ]
+    "dist-chrome", "docs"]
 }

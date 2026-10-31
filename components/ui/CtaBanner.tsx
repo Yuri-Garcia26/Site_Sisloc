@@ -8,7 +8,7 @@ export function CtaBanner({ id, title, children, action }: CtaBannerProps) {
     <section
       id={id}
       aria-labelledby={headingId}
-      className="bg-ink px-4 py-section text-white sm:px-6"
+      className="bg-navy px-4 py-section text-white sm:px-6"
     >
       <div className="mx-auto max-w-6xl">
         <h2 id={headingId} className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">

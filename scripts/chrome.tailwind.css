@@ -3,9 +3,14 @@
 @import 'tailwindcss/utilities.css' source(none);
 @import '../app/tokens.css';
 @import '../app/chrome-motion.css';
+@import '../styles/sisloc-hero.css';
+@import '../styles/sisloc-site.css';
 
 @source '../components/layout';
-@source '../components/ui/Button.tsx';
+:root {
+  --font-jakarta: ui-sans-serif;
+  --font-mono: ui-monospace;
+}
 
 .sisloc-chrome,
 .sisloc-chrome * {

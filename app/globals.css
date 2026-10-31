@@ -1,10 +1,12 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import '../styles/sisloc-hero.css';
+@import '../styles/sisloc-site.css';
 @import './chrome-motion.css';
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 1.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -30,100 +32,9 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* Faixa de listras do hero: duas camadas giram só com transform, sem custo na thread principal. */
-.ribbon {
-  --radius: max(105vw, 640px);
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: #fff;
-  clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
-}
-.ribbon i {
-  position: absolute;
-  top: calc(100% - var(--radius));
-  left: calc(-10% - var(--radius));
-  width: calc(var(--radius) * 2);
-  height: calc(var(--radius) * 2);
-  border-radius: 50%;
-  mask: radial-gradient(closest-side, transparent 71%, #000 73%, #000 96%, transparent 100%);
-  will-change: transform;
-  animation: ribbon-spin 90s linear infinite;
-}
-.ribbon i:nth-child(1) {
-  background: conic-gradient(
-    var(--color-brand-500),
-    #ffb347,
-    #ffd9a8,
-    #ff9833,
-    var(--color-brand-600),
-    #ffc9b0,
-    var(--color-brand-500),
-    #ffb347,
-    #ffd9a8,
-    #ff9833,
-    var(--color-brand-600),
-    #ffc9b0,
-    var(--color-brand-500)
-  );
-}
-/* Origem fora da faixa: as linhas correm ao longo da curva, como fios, e não atravessadas. */
-.ribbon i:nth-child(2) {
-  background: repeating-conic-gradient(
-    from 0deg at -35% 12%,
-    rgb(255 255 255 / 0.6) 0 0.018deg,
-    transparent 0.018deg 0.06deg,
-    rgb(143 70 0 / 0.16) 0.06deg 0.075deg,
-    transparent 0.075deg 0.12deg
-  );
-  animation: ribbon-sway 16s ease-in-out infinite alternate;
-}
-/* Em telas pequenas as linhas finas geram moiré: densidade menor. */
-@media (max-width: 640px) {
-  .ribbon i:nth-child(2) {
-    background: repeating-conic-gradient(
-      from 0deg at -35% 12%,
-      rgb(255 255 255 / 0.55) 0 0.09deg,
-      transparent 0.09deg 0.3deg,
-      rgb(143 70 0 / 0.14) 0.3deg 0.36deg,
-      transparent 0.36deg 0.6deg
-    );
-  }
-}
-.ribbon[data-paused] i {
-  animation-play-state: paused;
-}
-@media (min-width: 1024px) {
-  .ribbon i:nth-child(2) {
-    background: repeating-conic-gradient(
-      from 0deg at -35% 12%,
-      rgb(255 255 255 / 0.6) 0 0.02deg,
-      transparent 0.02deg 0.06deg,
-      rgb(143 70 0 / 0.16) 0.06deg 0.075deg,
-      transparent 0.075deg 0.13deg
-    );
-  }
-}
-@keyframes ribbon-sway {
-  from {
-    transform: rotate(-5deg);
-  }
-  to {
-    transform: rotate(5deg);
-  }
-}
-@keyframes ribbon-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .ribbon i {
-    animation: none;
   }
   * {
     transition-duration: 0.01ms !important;
@@ -170,8 +81,8 @@ summary::-webkit-details-marker {
   width: 100% !important;
   border: 0 !important;
   border-radius: var(--radius-control) !important;
-  background: var(--color-brand-500) !important;
-  color: var(--color-ink) !important;
+  background: var(--sl-brand-strong) !important;
+  color: #fff !important;
   font-family: var(--font-sans) !important;
   font-size: 1rem !important;
   font-weight: 700 !important;
