@@ -268,6 +268,15 @@ test('ISA: sem barra lateral, WhatsApp rastreado e links internos', async ({
   for (const href of hrefs) expect(href.endsWith('/'), href).toBe(true);
 });
 
+test('mapa mantém todos os pontos em um traço único', async ({ page }) => {
+  await page.goto('/');
+  const path = await page.locator('#brazil .d-base').getAttribute('d');
+  const fixed = path!.match(/M/g)!.length;
+  const hot = await page.locator('#brazil .d.hot').count();
+  expect(fixed + hot).toBe(973);
+  expect(hot).toBeGreaterThan(50);
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

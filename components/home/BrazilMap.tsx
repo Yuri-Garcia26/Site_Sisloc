@@ -44,6 +44,15 @@ export default function BrazilMap() {
   const rnd = seeded();
   const hq = data.cities['Belo Horizonte'];
   const cities = Object.entries(data.cities);
+
+  // Um traço único para os pontos parados: 973 elementos pesavam no HTML e no layout da Home.
+  let staticDots = '';
+  const hotDots: { x: number; y: number; delay: string }[] = [];
+  for (const [x, y] of data.dots) {
+    if (rnd() < 0.09) hotDots.push({ x, y, delay: `${(rnd() * 3).toFixed(2)}s` });
+    else staticDots += `M${x} ${y}h0`;
+  }
+
   return (
     <section className="dark slant grid-bg" id="mapa" aria-labelledby="map-title">
       <div className="wrap map-grid">
@@ -104,21 +113,17 @@ export default function BrazilMap() {
               </linearGradient>
             </defs>
             <g>
-              {data.dots.map(([x, y], i) => {
-                const hot = rnd() < 0.09;
-                return hot ? (
-                  <circle
-                    key={i}
-                    className="d hot"
-                    cx={x}
-                    cy={y}
-                    r={2.1}
-                    style={{ animationDelay: `${(rnd() * 3).toFixed(2)}s` }}
-                  />
-                ) : (
-                  <circle key={i} className="d" cx={x} cy={y} r={1.6} />
-                );
-              })}
+              <path className="d-base" d={staticDots} />
+              {hotDots.map((dot) => (
+                <circle
+                  key={`${dot.x}-${dot.y}`}
+                  className="d hot"
+                  cx={dot.x}
+                  cy={dot.y}
+                  r={2.1}
+                  style={{ animationDelay: dot.delay }}
+                />
+              ))}
             </g>
             <g className="arcs">
               {cities

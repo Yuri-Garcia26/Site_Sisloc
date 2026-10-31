@@ -18,6 +18,12 @@
   vertical-align: top;
 }
 
+#brazil .d-base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-linecap: round;
+  stroke-width: 3.2;
+}
 #brazil .hq-logo,
 #brazil .city-logo {
   transform-box: fill-box;

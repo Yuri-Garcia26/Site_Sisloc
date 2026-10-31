@@ -15,7 +15,6 @@ export type Attribution = Touch & { first_touch?: Touch };
 const FIRST_TOUCH_COOKIE = 'sisloc_ft';
 const LAST_TOUCH_COOKIE = 'sisloc_lt';
 const FIRST_TOUCH_MAX_AGE = 60 * 60 * 24 * 90;
-const DECORATED_HOSTS = ['lp.sisloc.com.br'];
 
 function readCookie(name: string): Touch | null {
   try {
@@ -56,8 +55,7 @@ export function getAttribution(): Attribution {
 export function decorateLink(anchor: HTMLAnchorElement) {
   const session = readCookie(LAST_TOUCH_COOKIE);
   if (!session) return;
-  const sameSite = anchor.host === window.location.host;
-  if (!sameSite && !DECORATED_HOSTS.includes(anchor.host)) return;
+  if (anchor.host !== window.location.host) return;
   const url = new URL(anchor.href);
   for (const [key, value] of Object.entries(session)) url.searchParams.set(key, value);
   anchor.href = url.toString();

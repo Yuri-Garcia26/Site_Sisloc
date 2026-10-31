@@ -2,6 +2,7 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const ROOT = path.resolve('out');
 const PORT = Number(process.env.PORT ?? 4173);
@@ -32,9 +33,13 @@ http
     }
     const found = existsSync(file);
     const target = found ? file : path.join(ROOT, '404.html');
+    const type = TYPES[path.extname(target)] ?? 'application/octet-stream';
+    const compress = /text|javascript|xml|json/.test(type);
     res.writeHead(found ? 200 : 404, {
-      'Content-Type': TYPES[path.extname(target)] ?? 'application/octet-stream',
+      'Content-Type': type,
+      ...(compress ? { 'Content-Encoding': 'gzip' } : {}),
     });
-    createReadStream(target).pipe(res);
+    const stream = createReadStream(target);
+    (compress ? stream.pipe(createGzip()) : stream).pipe(res);
   })
   .listen(PORT, () => console.log(`out/ em http://localhost:${PORT}`));
