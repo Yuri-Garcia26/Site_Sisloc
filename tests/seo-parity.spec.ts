@@ -185,6 +185,11 @@ test('mapa: logo na sede e selos que surgem nas capitais', async ({ page }) => {
     .toBe(1);
 });
 
+test('logo da Sisloc no núcleo do ecossistema', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.core img[alt="Sisloc"]')).toHaveCount(1);
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

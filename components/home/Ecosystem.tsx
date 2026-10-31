@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 // Ecossistema: núcleo ERP no centro, módulos e soluções em volta, com "dados fluindo" pelas linhas.
 // No celular vira duas listas de chips. O destaque que passa de nó em nó é feito em HomeEffects.
 const INNER = [
@@ -99,8 +101,8 @@ export default function Ecosystem() {
           <div className="ring r2" />
           <div className="core">
             <div>
-              <small>NÚCLEO</small>Sisloc
-              <br />
+              <small>NÚCLEO</small>
+              <Image src="/logos/sisloc-white.png" alt="Sisloc" width={94} height={26} />
               ERP
             </div>
           </div>
