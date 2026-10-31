@@ -30,7 +30,14 @@ for (const page of publishedPages) {
     for (const schema of schemas) expect(() => JSON.parse(schema)).not.toThrow();
   });
 
-  test(`sem scroll horizontal em 360px ${page.path}`, async ({ page: browser }) => {
+  test(`sem scroll horizontal em 360 e 390px ${page.path}`, async ({ page: browser }) => {
+    await browser.setViewportSize({ width: 390, height: 800 });
+    await browser.goto(page.path);
+    expect(
+      await browser.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(0);
     await browser.setViewportSize({ width: 360, height: 740 });
     await browser.goto(page.path);
     const overflow = await browser.evaluate(
@@ -76,7 +83,7 @@ test('UTMs ficam salvas e seguem para a LP da ISA sem trocar a origem', async ({
   await page.goto('/?utm_source=google&utm_campaign=teste');
   await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
   const popup = page.waitForEvent('popup');
-  await page.locator('.sl-isa-bar a').click();
+  await page.locator('.isa-bar a').click();
   const url = new URL((await popup).url());
   expect(url.searchParams.get('utm_source')).toBe('google');
   expect(url.searchParams.get('utm_campaign')).toBe('teste');
@@ -98,53 +105,75 @@ test('menu mobile: abre, prende foco, fecha com Esc e destrava o scroll', async 
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
 
-test('CTAs do hero: formulário e WhatsApp com rastreamento', async ({ page, context }) => {
+test('CTA do hero leva ao formulário e o WhatsApp do contato é rastreado', async ({
+  page,
+  context,
+}) => {
   await context.route('https://wa.me/**', (route) => route.abort());
   await page.goto('/');
   await page.getByRole('link', { name: 'Solicite uma apresentação' }).first().click();
-  await expect(page).toHaveURL(/#fale-conosco$/);
-  await expect(page.locator('#fale-conosco')).toBeInViewport();
-  await expect(page.locator('#formulario')).toHaveAttribute('open', '');
-  await expect(page.locator('.rd-form-slot form')).toBeVisible({ timeout: 15000 });
-  await page.goto('/');
-  await page.locator('.sl-ctas a[data-contact-channel="whatsapp"]').click();
+  await expect(page).toHaveURL(/#contato$/);
+  await expect(page.locator('#form-home-apresentacao')).toBeInViewport();
+  await page.locator('.wa-row a').click();
   const events = await page.evaluate(() =>
     (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
   );
-  expect(events[0]).toMatchObject({ channel: 'whatsapp', location: 'hero' });
+  expect(events[0]).toMatchObject({ channel: 'whatsapp', location: 'cta_home' });
 });
 
-test('formulário começa recolhido e expande no clique', async ({ page }) => {
+test('formulário valida, envia form_submission uma vez e guarda UTMs', async ({ page }) => {
+  await page.goto('/?utm_source=google&utm_medium=cpc');
+  await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
+  const form = page.locator('#form-home-apresentacao');
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('#e-nome')).toHaveText('Informe seu nome.');
+  const before = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
+  );
+  expect(before).toHaveLength(0);
+  await page.fill('#f-nome', 'Teste');
+  await page.fill('#f-email', 'teste@empresa.com.br');
+  await page.fill('#f-tel', '31999990000');
+  await page.fill('#f-emp', 'Locadora Teste');
+  await form.locator('button[type="submit"]').click();
+  await expect(page.getByRole('status')).toContainText('Recebemos seu pedido');
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
+  );
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({
+    form_id: 'form-home-apresentacao',
+    page_path: '/',
+    utm_source: 'google',
+    utm_medium: 'cpc',
+  });
+});
+
+test('WhatsApp à esquerda e espaço livre para o chat à direita', async ({ page }) => {
   await page.goto('/');
-  const form = page.locator('#formulario');
-  await expect(form).not.toHaveAttribute('open', '');
-  await expect(page.locator('.rd-form-slot')).toBeHidden();
-  await form.locator('summary').click();
-  await expect(page.locator('.rd-form-slot')).toBeVisible();
+  expect(
+    await page.evaluate(() => (window as unknown as { chatwootSettings: object }).chatwootSettings),
+  ).toMatchObject({ position: 'right' });
+  const box = await page.locator('.btn-whatsapp-float').boundingBox();
+  expect(box!.x).toBeLessThan(40);
 });
 
-test('WhatsApp flutuante não cobre o formulário aberto no celular', async ({ page }) => {
+test('WhatsApp flutuante não cobre o formulário no celular', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');
   const whatsapp = page.locator('.btn-whatsapp-float');
   await expect(whatsapp).toBeVisible();
-  await page.locator('#formulario summary').click();
+  await page.locator('#f-nome').focus();
   await expect(whatsapp).toBeHidden();
   await expect(whatsapp).toHaveCount(1);
-  await page.locator('#formulario summary').click();
-  await expect(whatsapp).toBeVisible();
-});
-
-test('link direto para o contato já abre o formulário', async ({ page }) => {
-  await page.goto('/#fale-conosco');
-  await expect(page.locator('#formulario')).toHaveAttribute('open', '');
 });
 
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.sl-hero__bg canvas')).toHaveCount(1);
-  await expect(page.locator('.sl-beam')).toHaveCount(3);
-  await expect(page.locator('.sl-grid')).toHaveCount(0);
+  await expect(page.locator('.hero-bg canvas')).toHaveCount(1);
+  await expect(page.locator('.cta-bg canvas')).toHaveCount(1);
+  await expect(page.locator('.beam')).toHaveCount(3);
+  await expect(page.locator('.grid-dots')).toHaveCount(0);
 });
 
 test('menu desktop abre com transição e fecha com Esc', async ({ page }) => {

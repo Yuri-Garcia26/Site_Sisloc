@@ -99,6 +99,10 @@ function onAuxClick(event: MouseEvent) {
   if (anchor) decorateLink(anchor);
 }
 
+function onScroll() {
+  document.querySelector('[data-scroll-header]')?.classList.toggle('scrolled', window.scrollY > 40);
+}
+
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
     closeMenus();
@@ -125,11 +129,14 @@ export function initChrome() {
   document.addEventListener('click', onClick);
   document.addEventListener('auxclick', onAuxClick);
   document.addEventListener('keydown', onKeydown);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   return () => {
     observer.disconnect();
     document.removeEventListener('click', onClick);
     document.removeEventListener('auxclick', onAuxClick);
     document.removeEventListener('keydown', onKeydown);
+    window.removeEventListener('scroll', onScroll);
   };
 }

@@ -26,10 +26,10 @@ export const mainLinks: NavLink[] = [
 
 export const isaLink = { label: 'ISA', href: externalLinks.isa, badge: 'IA' };
 
-export const specialistCta = {
-  label: 'Fale com um especialista',
-  message: 'Quero falar com um especialista da Sisloc',
-};
+export const specialistCta = 'Fale com um especialista';
+
+// Formulário da Home, acessível de qualquer página.
+export const CONTACT_PATH = '/#contato';
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {

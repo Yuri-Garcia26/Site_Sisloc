@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { IsaBar } from '@/components/layout/IsaBar';
+import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ChromeRuntime } from '@/components/tracking/ChromeRuntime';
 import { GtmBootstrap, GtmLoader, GtmNoScript } from '@/components/tracking/GoogleTagManager';
 import { WhatsAppButton } from '@/components/tracking/WhatsAppButton';
+import { DEFAULT_WHATSAPP_MESSAGE } from '@/content/company';
 import { bingVerification, isProduction, SITE_URL } from '@/lib/env';
 import './globals.css';
 
@@ -45,6 +47,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: '#f26b1d',
 };
 
@@ -56,11 +59,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <GtmNoScript />
+        <ScrollProgress />
         <IsaBar />
         <SiteHeader />
-        <main>{children}</main>
+        <main id="top">{children}</main>
         <SiteFooter />
-        <WhatsAppButton message="Quero saber mais sobre o Sisloc" />
+        <WhatsAppButton message={DEFAULT_WHATSAPP_MESSAGE} />
         <ChromeRuntime />
         <GtmLoader />
         <Script src={RD_COOKIE_LOADER} strategy="afterInteractive" />

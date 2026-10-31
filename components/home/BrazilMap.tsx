@@ -1,38 +1,141 @@
-import { brazilOutline, stateCapitals } from '@/content/brazil';
+// Mapa do Brasil em pontos (contorno real, Natural Earth) com a sede em BH e arcos para as capitais.
+// Renderizado no servidor; a animação dos arcos é feita em HomeEffects.
+import BR from '@/content/brazil.json';
 
-// Projeção simples de longitude/latitude para o viewBox. O contorno é simplificado.
-const project = ([lon, lat]: readonly [number, number]) =>
-  [((lon + 75) * 10).toFixed(1), ((6 - lat) * 10).toFixed(1)].join(',');
+type BrazilData = { dots: number[][]; cities: Record<string, number[]> };
+const data = BR as BrazilData;
 
-export function BrazilMap() {
+function seeded() {
+  let seed = 7;
+  return () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+}
+
+export default function BrazilMap() {
+  const rnd = seeded();
+  const hq = data.cities['Belo Horizonte'];
+  const cities = Object.entries(data.cities);
   return (
-    <svg
-      viewBox="0 0 420 410"
-      role="img"
-      aria-label="Mapa do Brasil com um marcador em cada estado, mostrando a presença da Sisloc em todo o país"
-      className="mx-auto w-full max-w-md"
-    >
-      <polygon
-        points={brazilOutline.map(project).join(' ')}
-        fill="var(--color-brand-50)"
-        stroke="var(--color-brand-300)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {stateCapitals.map((point) => {
-        const [x, y] = project(point).split(',');
-        return (
-          <circle
-            key={point.join()}
-            cx={x}
-            cy={y}
-            r="5"
-            fill="var(--color-brand-500)"
-            stroke="#fff"
-            strokeWidth="1.5"
-          />
-        );
-      })}
-    </svg>
+    <section className="dark slant grid-bg" id="mapa" aria-labelledby="map-title">
+      <div className="wrap map-grid">
+        <div className="rv">
+          <span className="eyebrow" data-scramble>
+            Presença nacional
+          </span>
+          <h2 id="map-title">
+            Estamos presentes em <em>todo o Brasil</em>
+          </h2>
+          <p className="lead">
+            São mais de 390 cidades atendidas em todos os estados do país, e mais de 25 categorias
+            de equipamentos.
+          </p>
+          <div className="map-stats">
+            <div>
+              <strong>
+                <span className="cnt" data-to="390">
+                  390
+                </span>
+                +
+              </strong>
+              <span>cidades atendidas</span>
+            </div>
+            <div>
+              <strong>
+                <span className="cnt" data-to="27">
+                  27
+                </span>
+              </strong>
+              <span>estados e DF</span>
+            </div>
+            <div>
+              <strong>
+                <span className="cnt" data-to="25">
+                  25
+                </span>
+                +
+              </strong>
+              <span>categorias de equipamentos</span>
+            </div>
+          </div>
+          <a className="btn btn-primary mag" href="#contato">
+            Solicite uma apresentação
+          </a>
+        </div>
+        <div className="rv" style={{ '--d': '.15s' } as React.CSSProperties}>
+          <svg
+            id="brazil"
+            viewBox="-10 -10 414 414"
+            role="img"
+            aria-label="Mapa do Brasil com cidades atendidas pela Sisloc e a sede em Belo Horizonte"
+          >
+            <defs>
+              <linearGradient id="arcGrad" x1="0" x2="1">
+                <stop offset="0" stopColor="#fff" stopOpacity=".9" />
+                <stop offset="1" stopColor="#ff9a3c" stopOpacity=".9" />
+              </linearGradient>
+            </defs>
+            <g>
+              {data.dots.map(([x, y], i) => {
+                const hot = rnd() < 0.09;
+                return hot ? (
+                  <circle
+                    key={i}
+                    className="d hot"
+                    cx={x}
+                    cy={y}
+                    r={2.1}
+                    style={{ animationDelay: `${(rnd() * 3).toFixed(2)}s` }}
+                  />
+                ) : (
+                  <circle key={i} className="d" cx={x} cy={y} r={1.6} />
+                );
+              })}
+            </g>
+            <g className="arcs">
+              {cities
+                .filter(([n]) => n !== 'Belo Horizonte')
+                .map(([name, c]) => {
+                  const mx = (hq[0] + c[0]) / 2,
+                    my = Math.min(hq[1], c[1]) - Math.hypot(c[0] - hq[0], c[1] - hq[1]) * 0.28;
+                  return (
+                    <path
+                      key={name}
+                      className="arc"
+                      d={`M${hq[0]} ${hq[1]} Q${mx} ${my} ${c[0]} ${c[1]}`}
+                    />
+                  );
+                })}
+            </g>
+            <g>
+              {cities.map(([name, c], i) => {
+                const isHQ = name === 'Belo Horizonte';
+                return (
+                  <g key={name}>
+                    <circle
+                      className="ring2"
+                      cx={c[0]}
+                      cy={c[1]}
+                      r={isHQ ? 4 : 3}
+                      style={{ animationDelay: `${((i * 0.17) % 2.6).toFixed(2)}s` }}
+                    />
+                    <circle
+                      className={isHQ ? 'hq' : 'city'}
+                      cx={c[0]}
+                      cy={c[1]}
+                      r={isHQ ? 4.5 : 2.6}
+                    />
+                  </g>
+                );
+              })}
+              <text x={hq[0] - 9} y={hq[1] + 3} textAnchor="end">
+                BELO HORIZONTE · SEDE
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
   );
 }

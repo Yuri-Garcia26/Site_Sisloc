@@ -43,27 +43,3 @@ export const stats = [
   { value: '390+', label: 'Funções que facilitam o dia a dia dos profissionais de locação' },
   { value: '35+', label: 'Anos de experiência em gestão para locadoras de equipamentos' },
 ];
-
-export const homeSolutions = [
-  {
-    title: 'Sistema de Gestão - ERP',
-    href: pages.erp.path,
-    text: 'Na Sisloc, você tem um ERP especializado em gestão para locadoras.',
-  },
-  {
-    title: 'Força de Vendas',
-    href: pages.forcaDeVendas.path,
-    text: 'Otimize sua gestão comercial e o desempenho de seus vendedores',
-  },
-  {
-    title: 'Gestão estratégica',
-    href: pages.gestaoEstrategica.path,
-    text: 'Acompanhe os resultados na palma da mão e faça aprovações de qualquer lugar',
-  },
-  {
-    title: 'Serviços',
-    href: pages.services.path,
-    text: 'Aplicativos para facilitar sua operação: Checklist, Gestão de Rotas, Controle de Parte Diária, Manutenção e Devolução.',
-  },
-  { title: 'ISA', href: isa.url, text: isa.summary },
-];

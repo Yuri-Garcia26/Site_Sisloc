@@ -1,15 +1,16 @@
 import { externalLinks } from '@/content/company';
-import { isaBar } from '@/content/home';
 
-// Barra de anúncio da ISA (topo de todas as páginas).
+// Barra de anúncio da ISA no topo de todas as páginas.
 export function IsaBar() {
   return (
-    <div className="sl-isa-bar" role="region" aria-label="Novidade">
-      <div className="sl-wrap">
-        <span className="sl-isa-bar__tag">{isaBar.tag}</span>
-        <span>{isaBar.text}</span>
+    <div className="isa-bar" role="region" aria-label="Novidade">
+      <div className="wrap">
+        <span className="chip-new">NOVIDADE</span>
+        <span>
+          Revolucione a sua rotina comercial com a ISA, a 1ª Inteligência Artificial para locadoras.
+        </span>
         <a href={externalLinks.isa} target="_blank" rel="noopener">
-          {isaBar.cta} →
+          Conhecer a ISA →
         </a>
       </div>
     </div>

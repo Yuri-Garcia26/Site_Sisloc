@@ -3,19 +3,18 @@
 @import 'tailwindcss/utilities.css' source(none);
 @import '../app/tokens.css';
 @import '../app/chrome-motion.css';
-@import '../styles/sisloc-hero.css';
-@import '../styles/sisloc-site.css';
+@import '../styles/site-nav.css';
 
-@source '../components/layout';
 :root {
   --font-jakarta: ui-sans-serif;
   --font-mono: ui-monospace;
 }
 
+@source '../components/layout';
+
 .sisloc-chrome,
 .sisloc-chrome * {
   box-sizing: border-box;
-  border: 0 solid;
 }
 .sisloc-chrome {
   font-family:
@@ -35,13 +34,9 @@
   padding: 0;
   list-style: none;
 }
-.sisloc-chrome button {
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-}
-.sisloc-chrome summary {
-  cursor: pointer;
-  list-style: none;
+.sisloc-chrome .wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-right: 16px;
+  padding-left: 16px;
 }

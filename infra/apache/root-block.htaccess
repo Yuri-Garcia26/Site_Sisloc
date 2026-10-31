@@ -25,7 +25,7 @@ RewriteRule ^$ /site-next/index.html [END]
 RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade)/$ /site-next/$1/index.html [END]
 
 # Assets e arquivos de SEO
-RewriteRule ^(_next|images|logos|og|icons)/(.*)$ /site-next/$1/$2 [END]
+RewriteRule ^(_next|images|home|logos|og|icons)/(.*)$ /site-next/$1/$2 [END]
 RewriteRule ^(robots\.txt|sitemap_index\.xml|sitemap-pages\.xml|llms\.txt|manifest\.webmanifest|favicon\.ico)$ /site-next/$1 [END]
 
 # /sitemap-posts.xml aponta para o sitemap do WordPress: preencher quando a URL for confirmada

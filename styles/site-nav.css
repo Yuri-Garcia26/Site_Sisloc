@@ -1,0 +1,121 @@
+/* Ajustes do projeto sobre o CSS aprovado: mega-menu, logos e botões flutuantes. */
+.logo img {
+  display: block;
+}
+
+/* O HTML aprovado roda em quirks mode, sem a altura extra na linha de elementos inline pequenos. */
+.eyebrow {
+  display: flex;
+  width: fit-content;
+}
+.spark small,
+.dcard .sub,
+.tag-illus {
+  display: block;
+}
+
+.btn-outline {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+.nav ul {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.nav button:hover,
+.nav button[aria-expanded='true'] {
+  color: var(--ink);
+}
+.nav-mega {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  z-index: 50;
+  padding-top: 6px;
+}
+.nav-mega ul {
+  display: block;
+  width: 320px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: 0 24px 48px -16px rgba(20, 24, 36, 0.25);
+}
+.nav-mega a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.nav-mega a::after {
+  display: none;
+}
+.nav-mega a:hover {
+  background: var(--surface);
+}
+
+.burger[aria-expanded='true'] .burger-open,
+.burger[aria-expanded='false'] .burger-close {
+  display: none;
+}
+.mmenu nav {
+  display: grid;
+}
+.mmenu details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.mmenu details > summary::-webkit-details-marker {
+  display: none;
+}
+.mmenu details a:not(.btn) {
+  padding-left: 26px;
+  font-weight: 500;
+}
+
+/* WhatsApp à esquerda: o chat AZpost ocupa o canto direito. */
+.btn-whatsapp-float {
+  right: auto;
+  left: max(18px, calc(env(safe-area-inset-left, 0px) + 18px));
+}
+/* No celular, o botão flutuante cobriria os campos enquanto o visitante preenche. */
+@media (max-width: 1023px) {
+  body:has(#form-home-apresentacao:focus-within) .btn-whatsapp-float,
+  body:has(details[data-lead-form][open]) .btn-whatsapp-float {
+    visibility: hidden;
+  }
+}

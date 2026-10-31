@@ -1,26 +1,26 @@
-/* Tokens do tema aprovado. A origem das cores é styles/sisloc-hero.css (--sl-*). */
+/* Tokens para as classes do Tailwind. A origem das cores é styles/sisloc-home.css. */
 @theme {
   --color-brand-50: #fff4ec;
   --color-brand-100: #ffe6d5;
   --color-brand-200: #ffc9a8;
   --color-brand-300: #ffa873;
   --color-brand-400: #ff8a47;
-  --color-brand-500: var(--sl-brand);
+  --color-brand-500: var(--brand);
   --color-brand-600: #dd5a10;
-  --color-brand-700: var(--sl-brand-strong);
+  --color-brand-700: var(--brand-strong);
   --color-brand-800: #9a3412;
   --color-brand-900: #7c2d12;
 
-  --color-ink: var(--sl-ink);
-  --color-ink-soft: var(--sl-ink-soft);
-  --color-muted: var(--sl-ink-soft);
-  --color-surface: var(--sl-surface);
-  --color-line: var(--sl-line);
-  --color-navy: var(--sl-navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--ink-soft);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-navy: var(--navy);
 
-  --font-sans: var(--sl-font);
+  --font-sans: var(--font);
 
-  --radius-card: var(--sl-radius);
+  --radius-card: var(--r);
   --radius-control: 99px;
 
   --shadow-card: 0 1px 2px rgb(20 24 36 / 0.05), 0 6px 20px -8px rgb(20 24 36 / 0.1);

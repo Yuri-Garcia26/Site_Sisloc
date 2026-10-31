@@ -30,6 +30,8 @@ export const externalLinks = {
     'https://sisloc.com/blog/reforma-tributaria-sisloc-alerta-locadoras-de-maquinas-para-fase-de-testes-em-2026-e-reforca-cuidados-com-nfs-e-nacional/',
 };
 
+export const DEFAULT_WHATSAPP_MESSAGE = 'Quero conhecer o Sisloc';
+
 export const fullAddress = `${company.address.street}, ${company.address.neighborhood}, ${company.address.city}, ${company.address.state}, ${company.address.postalCode}`;
 
 export function whatsappUrl(message: string) {

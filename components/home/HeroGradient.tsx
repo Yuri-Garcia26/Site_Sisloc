@@ -8,27 +8,19 @@
  * - Inicia depois do load: até lá, aparece o fundo CSS da mesma paleta.
  * - Pausa fora da tela / com a aba oculta.
  * - prefers-reduced-motion: desenha um quadro parado.
- * - Sem WebGL: o gradiente CSS de .sl-hero__bg (styles/sisloc-hero.css) continua visível.
+ * - Sem WebGL: o gradiente CSS de .hero-bg (styles/sisloc-home.css) continua visível.
  */
 
 import { useEffect, useRef } from 'react';
+import { PALETTE_AMBAR_SUAVE, type Palette } from './palettes';
 
 type Props = {
   /** 5 cores em hex: base, e 4 camadas que se misturam por cima. */
-  colors?: [string, string, string, string, string];
+  colors?: Palette;
   /** 1 = lenta; 3 = configuração aprovada. */
   speed?: number;
   className?: string;
 };
-
-// Paleta "Âmbar suave" (aprovada). Ajuste os hex quando tiver o laranja oficial da marca.
-export const PALETTE_AMBAR_SUAVE: [string, string, string, string, string] = [
-  '#FFF8EF', // base (quase branco)
-  '#FFC27A', // âmbar
-  '#FF9A3C', // laranja claro
-  '#FFE0B8', // pêssego
-  '#F26B1D', // laranja Sisloc (trocar pelo hex oficial)
-];
 
 const VERT = `
 attribute vec2 p;

@@ -1,0 +1,235 @@
+/* Card do formulário: abre com animação onde o navegador suporta; nos demais, abre direto. */
+details[data-lead-form] {
+  interpolate-size: allow-keywords;
+}
+details[data-lead-form]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 320ms ease,
+    content-visibility 320ms allow-discrete;
+}
+details[data-lead-form][open]::details-content {
+  block-size: auto;
+}
+
+/* Card aberto: a lista de países do telefone não pode ser cortada depois da animação. */
+details[data-lead-form][open]::details-content {
+  overflow: visible;
+}
+details[data-lead-form][open] {
+  border-color: transparent;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 32px 64px -24px rgb(242 107 29 / 0.35);
+}
+
+/* Embed do RD Station: o HTML é deles, então os ajustes precisam vencer o CSS injetado. */
+.rd-form-slot {
+  --rd-field: 3rem;
+  min-height: 22rem;
+  container-type: inline-size;
+  font-family: var(--font-sans);
+}
+.rd-form-slot section,
+.rd-form-slot [class*='bricks--section'],
+.rd-form-slot [class*='bricks--row'],
+.rd-form-slot [class*='bricks--column'],
+.rd-form-slot [class*='bricks--column'] > div,
+.rd-form-slot [class*='bricks--component'],
+.rd-form-slot .bricks-form,
+.rd-form-slot form {
+  width: 100% !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.rd-form-slot .bricks-form__fieldset {
+  display: grid !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@container (min-width: 30rem) {
+  .rd-form-slot .bricks-form__fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rd-form-slot .bricks-form__field:has(select),
+  .rd-form-slot .bricks-form__field.bricks-form__privacy,
+  .rd-form-slot .bricks-form__field.bricks-form__terms {
+    grid-column: 1 / -1;
+  }
+}
+.rd-form-slot .bricks-form__field {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.rd-form-slot .bricks-form__label {
+  display: block !important;
+  margin: 0 0 0.375rem !important;
+  color: var(--color-ink-soft) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+}
+.rd-form-slot .bricks-form__input:not(.select2-container) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: var(--rd-field) !important;
+  margin: 0 !important;
+  padding: 0 0.875rem !important;
+  border: 1px solid var(--color-line) !important;
+  border-radius: 10px !important;
+  outline: 0 !important;
+  background-color: var(--color-surface) !important;
+  box-shadow: none !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 1rem !important;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.rd-form-slot .bricks-form__input::placeholder {
+  color: transparent !important;
+}
+.rd-form-slot .bricks-form__input:not(.select2-container):hover {
+  border-color: #cfc9c1 !important;
+}
+.rd-form-slot .bricks-form__input:not(.select2-container):focus {
+  border-color: var(--brand-strong) !important;
+  background-color: #fff !important;
+  box-shadow: 0 0 0 3px rgb(242 107 29 / 0.18) !important;
+}
+.rd-form-slot select.bricks-form__input {
+  padding-right: 2.5rem !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234b5160' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-position: right 0.875rem center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Bandeira dentro do campo de telefone. */
+.rd-form-slot .phone-input-group {
+  position: relative;
+  display: block !important;
+}
+.rd-form-slot .phone-input-group .select2-container {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex !important;
+  align-items: center;
+  width: 3.25rem !important;
+  height: var(--rd-field) !important;
+  margin: 0 !important;
+  padding: 0 0 0 0.875rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.rd-form-slot .phone-input-group .select2-choice {
+  display: flex !important;
+  align-items: center;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  line-height: 1 !important;
+}
+.rd-form-slot .phone-input-group .select2-chosen {
+  display: flex !important;
+  margin: 0 !important;
+}
+.rd-form-slot .phone-input-group .select2-chosen .flag {
+  width: 1.5rem !important;
+  height: auto;
+  border-radius: 3px;
+}
+.rd-form-slot .phone-input-group .bricks-form__input.phone {
+  float: none !important;
+  padding-left: 3.25rem !important;
+}
+
+#formulario .rd-form-slot .phone-input-group input.phone {
+  border-radius: 10px !important;
+}
+
+/* Lista de países: o select2 a move para o body ao abrir, fora de .rd-form-slot. */
+.phone-select2-dropdown {
+  overflow: hidden;
+  border: 1px solid var(--color-line) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 32px -12px rgb(20 24 36 / 0.25) !important;
+  font-family: var(--font-sans);
+}
+.phone-select2-dropdown .select2-search {
+  padding: 0.5rem !important;
+}
+.phone-select2-dropdown .select2-search input {
+  height: 2.5rem !important;
+  border: 1px solid var(--color-line) !important;
+  border-radius: 8px !important;
+  font-family: var(--font-sans) !important;
+}
+.phone-select2-dropdown .select2-result-label {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  color: var(--color-ink) !important;
+  font-size: 0.9375rem;
+}
+.phone-select2-dropdown .select2-result-label img {
+  flex: none;
+  width: 1.25rem !important;
+  margin: 0 !important;
+  border-radius: 2px;
+}
+.phone-select2-dropdown .select2-results .select2-highlighted {
+  background: var(--color-brand-50) !important;
+  color: var(--color-ink) !important;
+}
+
+.rd-form-slot label.error {
+  display: block;
+  margin-top: 0.25rem;
+  color: #b42318 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.8125rem !important;
+}
+.rd-form-slot .bricks-form__submit {
+  margin-top: 1.25rem !important;
+}
+.rd-form-slot button[type='submit'],
+.rd-form-slot .bricks-form__submit button {
+  width: 100% !important;
+  height: 3.25rem !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--brand-strong) !important;
+  box-shadow: 0 10px 24px -10px rgb(194 65 12 / 0.7) !important;
+  color: #fff !important;
+  cursor: pointer;
+  font-family: var(--font-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease !important;
+}
+.rd-form-slot button[type='submit']:hover,
+.rd-form-slot .bricks-form__submit button:hover {
+  background: #a8380a !important;
+  transform: translateY(-1px);
+}

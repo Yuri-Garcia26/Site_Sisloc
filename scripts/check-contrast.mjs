@@ -6,10 +6,10 @@ const PAIRS = [
   ['Texto: ink-soft sobre surface', '#4b5160', '#f7f6f4'],
   ['Título: ink sobre âmbar do hero', '#1a1d26', '#ff9a3c'],
   ['Texto do hero: ink-soft sobre pêssego', '#4b5160', '#ffe0b8'],
+  ['Texto do CTA: on-dark sobre navy', '#eef0f5', '#141824'],
   ['Footer: slate-200 sobre navy', '#e2e8f0', '#141824'],
   ['Barra ISA: âmbar sobre navy', '#ffb27a', '#141824'],
   ['Selo NOVIDADE: branco sobre brand-strong', '#ffffff', '#c2410c'],
-  ['WhatsApp: branco sobre verde', '#ffffff', '#0f7a40'],
 ];
 
 const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
