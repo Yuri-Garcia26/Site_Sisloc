@@ -143,13 +143,16 @@ test('formulário valida, envia form_submission uma vez e guarda UTMs', async ({
   });
 });
 
-test('WhatsApp à esquerda e espaço livre para o chat à direita', async ({ page }) => {
+test('WhatsApp à direita, acima do balão do chat', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   expect(
     await page.evaluate(() => (window as unknown as { chatwootSettings: object }).chatwootSettings),
   ).toMatchObject({ position: 'right' });
   const box = await page.locator('.btn-whatsapp-float').boundingBox();
-  expect(box!.x).toBeLessThan(40);
+  // Centro alinhado ao balão do Chatwoot (centro a 52px da borda) e acima dele (topo do balão a 84px do fundo).
+  expect(Math.round(1440 - (box!.x + box!.width / 2))).toBe(52);
+  expect(900 - (box!.y + box!.height)).toBeGreaterThanOrEqual(84 + 8);
 });
 
 test('WhatsApp flutuante não cobre o formulário no celular', async ({ page }) => {
