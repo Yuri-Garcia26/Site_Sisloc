@@ -67,8 +67,8 @@
 
 /* Conversa da ISA no card da Home, com o visual do WhatsApp (mesmas cores do celular da página da ISA). */
 .b-isa .chat {
-  gap: 6px;
-  min-height: 236px;
+  gap: 0;
+  min-height: 0;
   overflow: hidden;
   padding-bottom: 12px;
   border-radius: 14px;
@@ -80,6 +80,23 @@
     0 0,
     9px 9px;
   background-size: 18px 18px;
+}
+.chat-stage {
+  display: grid;
+}
+.chat-stage > * {
+  grid-area: 1 / 1;
+}
+.chat-log {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.chat-ghost {
+  visibility: hidden;
+}
+.chat-ghost .bubble {
+  animation: none;
 }
 .chat-wa-head {
   display: flex;

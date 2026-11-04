@@ -344,7 +344,9 @@ test('conversa da ISA na Home com o visual do WhatsApp', async ({ page }) => {
   const card = page.locator('.b-isa');
   await card.scrollIntoViewIfNeeded();
   await expect(card.locator('.chat-wa-head')).toContainText('ISA · Sisloc');
-  await expect(card.locator('.bubble.isa').first()).toBeVisible({ timeout: 8000 });
+  await expect(card.locator('.chat-log:not(.chat-ghost) .bubble.isa').first()).toBeVisible({
+    timeout: 8000,
+  });
   expect(
     await card
       .locator('.bubble.me')
@@ -357,6 +359,20 @@ test('conversa da ISA na Home com o visual do WhatsApp', async ({ page }) => {
       .first()
       .evaluate((el) => getComputedStyle(el).backgroundColor),
   ).toBe('rgb(255, 255, 255)');
+});
+
+test('card da ISA na Home não muda de altura durante a conversa', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const card = page.locator('.b-isa');
+    await card.scrollIntoViewIfNeeded();
+    const before = (await card.boundingBox())!.height;
+    await expect(card.locator('.chat-log:not(.chat-ghost) .bubble')).toHaveCount(4, {
+      timeout: 9000,
+    });
+    expect((await card.boundingBox())!.height, `largura ${width}`).toBe(before);
+  }
 });
 
 test('configuração aprovada do hero', async ({ page }) => {

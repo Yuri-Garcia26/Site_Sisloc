@@ -78,18 +78,30 @@ export default function IsaChat() {
           <small>online</small>
         </span>
       </div>
-      {shown.map((m, i) => (
-        <div key={i} className={`bubble ${m.who}`}>
-          {m.text}
+      {/* A conversa completa, invisível, reserva a altura final: o card não muda de tamanho. */}
+      <div className="chat-stage">
+        <div className="chat-log chat-ghost">
+          {CONVO.map((m) => (
+            <div key={m.text} className={`bubble ${m.who}`}>
+              {m.text}
+            </div>
+          ))}
         </div>
-      ))}
-      {typing && (
-        <div className="typing">
-          <i />
-          <i />
-          <i />
+        <div className="chat-log">
+          {shown.map((m, i) => (
+            <div key={i} className={`bubble ${m.who}`}>
+              {m.text}
+            </div>
+          ))}
+          {typing && (
+            <div className="typing">
+              <i />
+              <i />
+              <i />
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
