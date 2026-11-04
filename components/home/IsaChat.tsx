@@ -1,6 +1,7 @@
 'use client';
 
 // Conversa da ISA que se digita sozinha (começa quando o card entra na tela).
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 type Msg = { who: 'me' | 'isa'; text: string };
@@ -70,6 +71,13 @@ export default function IsaChat() {
 
   return (
     <div className="chat" ref={ref} aria-hidden="true">
+      <div className="chat-wa-head">
+        <Image src="/isa/isa-face.webp" width={48} height={48} alt="" />
+        <span>
+          <b>ISA · Sisloc</b>
+          <small>online</small>
+        </span>
+      </div>
       {shown.map((m, i) => (
         <div key={i} className={`bubble ${m.who}`}>
           {m.text}

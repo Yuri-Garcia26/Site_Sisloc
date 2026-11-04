@@ -339,6 +339,26 @@ test('FAQ começa com todas as perguntas fechadas', async ({ page }) => {
   await expect(page.locator('#faq details[open]')).toHaveCount(1);
 });
 
+test('conversa da ISA na Home com o visual do WhatsApp', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.b-isa');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('.chat-wa-head')).toContainText('ISA · Sisloc');
+  await expect(card.locator('.bubble.isa').first()).toBeVisible({ timeout: 8000 });
+  expect(
+    await card
+      .locator('.bubble.me')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+  ).toBe('rgb(217, 253, 211)');
+  expect(
+    await card
+      .locator('.bubble.isa')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+  ).toBe('rgb(255, 255, 255)');
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

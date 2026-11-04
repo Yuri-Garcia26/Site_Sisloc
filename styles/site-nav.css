@@ -65,6 +65,68 @@
   color: var(--ink);
 }
 
+/* Conversa da ISA no card da Home, com o visual do WhatsApp (mesmas cores do celular da página da ISA). */
+.b-isa .chat {
+  gap: 6px;
+  min-height: 236px;
+  overflow: hidden;
+  padding-bottom: 12px;
+  border-radius: 14px;
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(rgba(84, 101, 111, 0.09) 1px, transparent 1.4px),
+    radial-gradient(rgba(84, 101, 111, 0.06) 1px, transparent 1.4px);
+  background-position:
+    0 0,
+    9px 9px;
+  background-size: 18px 18px;
+}
+.chat-wa-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 8px 12px;
+  background: #008069;
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.chat-wa-head img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.chat-wa-head b,
+.chat-wa-head small {
+  display: block;
+}
+.chat-wa-head small {
+  opacity: 0.85;
+  font-size: 11px;
+}
+.b-isa .bubble,
+.b-isa .typing {
+  margin-inline: 10px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  color: #111b21;
+}
+.b-isa .bubble.me {
+  border-radius: 8px 0 8px 8px;
+  background: #d9fdd3;
+}
+.b-isa .bubble.isa {
+  border-radius: 0 8px 8px 8px;
+  background: #fff;
+}
+.b-isa .typing {
+  border-radius: 0 8px 8px 8px;
+  background: #fff;
+}
+.b-isa .typing i {
+  background: #8696a0;
+}
+
 .btn-outline {
   background: #fff;
   border: 1px solid var(--line);
