@@ -1,5 +1,5 @@
 // "A rotina do vendedor": tarefas antigas riscadas e substituídas pela ISA (animação em IsaEffects).
-import Image from 'next/image';
+import { PhotoShowcase } from '@/components/ui/PhotoShowcase';
 
 const SWAPS = [
   [
@@ -47,28 +47,15 @@ export default function RoutineSection() {
             ))}
           </div>
         </div>
-        <div className="photo-wrap">
-          <div className="photo-glow" aria-hidden="true" />
-          {/* TROCAR por uma foto em alta resolução (ex.: vendedor de capacete digitando no celular, licença livre). */}
-          <div className="photo pre" data-photo>
-            <Image
-              src="/home/mobile.webp"
-              width={956}
-              height={580}
-              alt="Vendedor de locadora usando o celular em campo"
-              data-par="0.05"
-              sizes="(min-width: 980px) 540px, 100vw"
-            />
-            <span className="sweep" />
-          </div>
-          <div className="hud h1" aria-hidden="true">
-            <i />
-            <b>ISA</b> Construtora Alfa está em dia
-          </div>
-          <div className="hud h3" aria-hidden="true">
-            <b>PROPOSTA #2341</b> Enviada em PDF
-          </div>
-        </div>
+        <PhotoShowcase
+          src="/images/isa-vendedora.jpg"
+          alt="Profissional de locadora com capacete e protetor auricular usando o notebook em campo"
+          focus="60% 0%"
+          notes={[
+            { tag: 'ISA', text: 'Construtora Alfa está em dia' },
+            { tag: 'Proposta #2341', text: 'Enviada em PDF' },
+          ]}
+        />
       </div>
     </section>
   );

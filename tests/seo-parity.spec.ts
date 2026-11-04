@@ -277,6 +277,60 @@ test('mapa mantém todos os pontos em um traço único', async ({ page }) => {
   expect(hot).toBeGreaterThan(50);
 });
 
+test('gráficos ficam dentro do quadro ao trocar de aba no meio da animação', async ({ page }) => {
+  await page.goto('/');
+  const charts = page.locator('#graficos');
+  await charts.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator('#graficos .lc-grid line').count()).toBeGreaterThan(0);
+  for (const name of ['Faturamento', 'CAR', 'Locação', 'Manutenção', 'Faturamento', 'CAR']) {
+    await page.getByRole('tab', { name }).click();
+    await page.waitForTimeout(120);
+  }
+  for (let k = 0; k < 8; k++) {
+    const box = await page.evaluate(() => {
+      const ys = (document.querySelector('#graficos .ln')!.getAttribute('d') ?? '')
+        .match(/-?\d+(\.\d+)?/g)!
+        .map(Number)
+        .filter((_, i) => i % 2 === 1);
+      return { min: Math.min(...ys), max: Math.max(...ys) };
+    });
+    expect(box.min).toBeGreaterThanOrEqual(0);
+    expect(box.max).toBeLessThanOrEqual(270);
+    await page.waitForTimeout(110);
+  }
+});
+
+test('demo da ISA não duplica mensagens ao trocar de situação', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto('/solucoes/isa/');
+  await page.locator('#demo').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1200);
+  for (const step of [1, 2, 1, 3, 1]) {
+    await page.locator(`#st-${step}`).click();
+    await page.waitForTimeout(500);
+  }
+  await page.waitForTimeout(1800);
+  await expect(page.locator('.chat-body .msg-u')).toHaveCount(1);
+  await expect(page.locator('.chat-body .msg-i')).toHaveCount(1);
+});
+
+test('menu suspenso legível sobre o hero escuro da ISA', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/solucoes/isa/');
+  await page.getByRole('button', { name: 'Sistema de Gestão' }).click();
+  const link = page.locator('#menu-sistema a').first();
+  await expect(link).toBeVisible();
+  expect(await link.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(26, 29, 38)');
+});
+
+test('fotos novas com o layout de destaque', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#necessidade .showcase')).toHaveCount(2);
+  await expect(page.locator('#necessidade .hud')).toHaveCount(0);
+  await page.goto('/solucoes/isa/');
+  await expect(page.locator('.routine .showcase img')).toHaveAttribute('alt', /notebook/);
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

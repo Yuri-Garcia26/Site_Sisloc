@@ -1,0 +1,226 @@
+/* Foto em destaque: revelação circular, zoom lento, placa laranja e cartão que alterna mensagens. */
+.showcase-wrap {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+@media (min-width: 980px) {
+  .split.flip .showcase-wrap {
+    order: 2;
+  }
+}
+
+.showcase-plate {
+  position: absolute;
+  inset: 18px -14px -18px 14px;
+  z-index: -1;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ffc27a, var(--brand) 55%, var(--brand-strong));
+  transform: rotate(2.5deg);
+  transition:
+    transform 1.3s var(--ease) 0.2s,
+    opacity 1.3s var(--ease) 0.2s;
+}
+.split.flip .showcase-plate {
+  inset: 18px 14px -18px -14px;
+  transform: rotate(-2.5deg);
+}
+.showcase-wrap:has(.showcase.pre) .showcase-plate {
+  opacity: 0;
+  transform: rotate(0deg) scale(0.92);
+}
+
+.showcase {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border-radius: 28px;
+  background: #e9e6e2;
+  box-shadow: 0 40px 80px -40px rgba(20, 24, 36, 0.55);
+}
+.showcase.pre {
+  clip-path: circle(0% at 30% 40%);
+}
+.showcase.in {
+  clip-path: circle(150% at 30% 40%);
+  transition: clip-path 1.4s var(--ease);
+}
+
+.showcase-zoom {
+  position: absolute;
+  inset: 0;
+  scale: 1.14;
+  transition: scale 1.8s var(--ease);
+  animation: showcase-drift 18s ease-in-out infinite alternate;
+}
+.showcase.in .showcase-zoom {
+  scale: 1;
+}
+@keyframes showcase-drift {
+  to {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+}
+.showcase-zoom img {
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.showcase-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(20, 24, 36, 0.6));
+  pointer-events: none;
+}
+
+.showcase-notes {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2;
+  width: min(320px, calc(100% - 36px));
+  height: 66px;
+  transition: opacity 0.6s var(--ease) 0.9s;
+}
+.showcase.pre .showcase-notes {
+  opacity: 0;
+}
+.showcase-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  column-gap: 10px;
+  padding: 10px 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(20, 24, 36, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  color: #fff;
+  opacity: 0;
+}
+.showcase-note i {
+  grid-row: span 2;
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+.showcase-note b {
+  color: #ffb27a;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.showcase-note span {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.showcase-timer {
+  position: absolute;
+  right: 14px;
+  bottom: 5px;
+  left: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand), #ffc27a);
+  transform-origin: left;
+  animation: showcase-timer 3.5s linear infinite;
+}
+@keyframes showcase-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Cada mensagem fica 3,5s na tela. */
+.n3 .showcase-note {
+  animation: showcase-note-3 10.5s infinite;
+  animation-delay: calc(var(--i) * 3.5s);
+}
+.n2 .showcase-note {
+  animation: showcase-note-2 7s infinite;
+  animation-delay: calc(var(--i) * 3.5s);
+}
+@keyframes showcase-note-3 {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  3%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  33.3%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes showcase-note-2 {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  5%,
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 520px) {
+  .showcase-notes {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase.pre {
+    clip-path: none;
+  }
+  .showcase-wrap:has(.showcase.pre) .showcase-plate {
+    opacity: 1;
+    transform: rotate(2.5deg);
+  }
+  .showcase.pre .showcase-notes {
+    opacity: 1;
+  }
+  .showcase-zoom,
+  .showcase-note,
+  .showcase-timer {
+    animation: none;
+  }
+  .showcase-zoom {
+    scale: 1;
+  }
+  .showcase-note:first-child {
+    opacity: 1;
+  }
+  .showcase-timer {
+    display: none;
+  }
+}

@@ -239,25 +239,34 @@ export function createIsaDemo(root: HTMLElement) {
     }
     step(0);
   }
+  const listeners = new AbortController();
   steps.forEach(function (b, i) {
-    b.addEventListener('click', function () {
-      play(i, true);
-    });
-    b.addEventListener('keydown', function (e) {
-      if (
-        e.key === 'ArrowDown' ||
-        e.key === 'ArrowRight' ||
-        e.key === 'ArrowUp' ||
-        e.key === 'ArrowLeft'
-      ) {
-        e.preventDefault();
-        const n =
-          (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : steps.length - 1)) %
-          steps.length;
-        steps[n].focus();
-        play(n, true);
-      }
-    });
+    b.addEventListener(
+      'click',
+      function () {
+        play(i, true);
+      },
+      { signal: listeners.signal },
+    );
+    b.addEventListener(
+      'keydown',
+      function (e) {
+        if (
+          e.key === 'ArrowDown' ||
+          e.key === 'ArrowRight' ||
+          e.key === 'ArrowUp' ||
+          e.key === 'ArrowLeft'
+        ) {
+          e.preventDefault();
+          const n =
+            (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : steps.length - 1)) %
+            steps.length;
+          steps[n].focus();
+          play(n, true);
+        }
+      },
+      { signal: listeners.signal },
+    );
   });
   function demoStart() {
     if (demoStarted) return;
@@ -278,6 +287,7 @@ export function createIsaDemo(root: HTMLElement) {
   io.observe(root);
   return function destroy() {
     runId++;
+    listeners.abort();
     io.disconnect();
     timers.forEach(clearTimeout);
   };

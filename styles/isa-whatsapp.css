@@ -1,0 +1,154 @@
+/* Celular da demonstração da ISA com o visual do WhatsApp (tema claro). Sobrescreve sisloc-isa.css. */
+.phone .screen {
+  --wa-header: #008069;
+  --wa-bg: #efeae2;
+  --wa-out: #d9fdd3;
+  --wa-in: #ffffff;
+  --wa-text: #111b21;
+  --wa-meta: #667781;
+  --wa-soft: #54656f;
+  --wa-line: #e9edef;
+  --wa-green: #00a884;
+  --wa-link: #027eb5;
+  background: var(--wa-bg);
+}
+
+.phone .chat-head {
+  background: var(--wa-header);
+  border-bottom: 0;
+}
+.phone .chat-head img {
+  box-shadow: none;
+}
+.phone .chat-head small {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font);
+}
+.phone .chat-head .lock {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+/* Fundo com padrão sutil de pontos, como o papel de parede padrão do WhatsApp. */
+.phone .chat-body {
+  background-color: var(--wa-bg);
+  background-image:
+    radial-gradient(rgba(84, 101, 111, 0.09) 1px, transparent 1.4px),
+    radial-gradient(rgba(84, 101, 111, 0.06) 1px, transparent 1.4px);
+  background-position:
+    0 0,
+    9px 9px;
+  background-size: 18px 18px;
+}
+
+.phone .msg-u,
+.phone .msg-i,
+.phone .typing2 {
+  border: 0;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  color: var(--wa-text);
+}
+.phone .msg-u {
+  border-radius: 8px 0 8px 8px;
+  background: var(--wa-out);
+}
+.phone .msg-i,
+.phone .typing2 {
+  border-radius: 0 8px 8px 8px;
+  background: var(--wa-in);
+}
+.phone .msg-time {
+  color: var(--wa-meta);
+  font-family: var(--font);
+  opacity: 1;
+}
+.phone .typing2 i {
+  background: #8696a0;
+}
+.phone .msg-u svg[stroke] {
+  stroke: var(--wa-soft);
+}
+
+.phone .audio .play {
+  background: var(--wa-green);
+}
+.phone .wave span {
+  background: var(--wa-soft);
+}
+.phone .transcript {
+  color: var(--wa-soft);
+}
+
+.phone .c-head {
+  background: #f0f2f5;
+  color: var(--wa-text);
+}
+.phone .c-head small {
+  color: var(--header-accent, #008069);
+}
+.phone .c-grid {
+  background: var(--wa-line);
+}
+.phone .c-grid div {
+  background: #fff;
+}
+.phone .c-grid small,
+.phone .fields span,
+.phone .pdf small {
+  color: var(--wa-meta);
+}
+.phone .c-grid strong,
+.phone .pdf b {
+  color: var(--wa-text);
+}
+.phone .c-grid .okc {
+  color: var(--wa-green);
+}
+.phone .c-foot {
+  border-top-color: var(--wa-line);
+  color: var(--wa-soft);
+}
+.phone .c-foot b,
+.phone .list-m span:last-child {
+  color: #008069;
+}
+.phone .c-btn {
+  border-top-color: var(--wa-line);
+  color: var(--wa-link);
+}
+
+.phone .minimap {
+  background: #e8ecef;
+}
+.phone .minimap svg g {
+  stroke: #fff;
+}
+.phone .mpin {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.phone .me-dot {
+  background: var(--wa-link);
+  box-shadow: 0 0 0 4px rgba(2, 126, 181, 0.25);
+}
+.phone .legend-m,
+.phone .prog div {
+  color: var(--wa-soft);
+}
+.phone .pdf {
+  background: #f0f2f5;
+}
+.phone .pdf .ic {
+  box-shadow: 0 0 0 1px var(--wa-line);
+}
+
+.phone .chat-input {
+  border-top: 0;
+  background: #f0f2f5;
+}
+.phone .chat-input .fake {
+  background: #fff;
+  color: #8696a0;
+}
+.phone .chat-input .mic {
+  background: var(--wa-green);
+}

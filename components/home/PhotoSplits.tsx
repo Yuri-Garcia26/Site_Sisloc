@@ -1,38 +1,21 @@
-// Duas seções foto + texto. As fotos se revelam de cima para baixo e têm leve paralaxe (HomeEffects).
-// TROCAR pelas fotos originais em alta resolução quando disponíveis (public/home/engineer.webp e mobile.webp).
-import Image from 'next/image';
+// Duas seções foto + texto. As fotos se revelam em círculo e têm leve paralaxe (HomeEffects).
+import { PhotoShowcase } from '@/components/ui/PhotoShowcase';
 
 export default function PhotoSplits() {
   return (
     <section className="sec" id="necessidade" aria-labelledby="nec-title">
       <div className="wrap">
         <div className="split">
-          <div className="photo-wrap">
-            <div className="photo-glow" aria-hidden="true" />
-            <div className="photo pre" data-photo>
-              <Image
-                src="/home/engineer.webp"
-                width={1124}
-                height={656}
-                alt="Gestor de locadora com capacete de segurança fazendo anotações em um galpão de equipamentos"
-                data-par="0.05"
-                sizes="(min-width: 980px) 540px, 100vw"
-              />
-              <span className="sweep" />
-              <span className="corner br" />
-            </div>
-            <div className="hud h1" aria-hidden="true">
-              <i />
-              <b>REMESSA #10482</b> Escavadeira 320 · entregue
-            </div>
-            <div className="hud h2" aria-hidden="true">
-              <b>O.M. 2291</b> Preventiva concluída
-            </div>
-            <div className="hud h3" aria-hidden="true">
-              <i />
-              <b>FICHA DE LOCAÇÃO</b> Renovada por 30 dias
-            </div>
-          </div>
+          <PhotoShowcase
+            src="/images/home-necessidade.jpg"
+            alt="Profissional de locadora com capacete e colete laranja usando o celular no galpão de equipamentos"
+            focus="50% 12%"
+            notes={[
+              { tag: 'Remessa #10482', text: 'Escavadeira 320 · entregue' },
+              { tag: 'O.M. 2291', text: 'Preventiva concluída' },
+              { tag: 'Ficha de locação', text: 'Renovada por 30 dias' },
+            ]}
+          />
           <div className="rv">
             <span className="eyebrow" data-scramble>
               35+ anos de rental
@@ -73,34 +56,16 @@ export default function PhotoSplits() {
           </div>
         </div>
         <div className="split flip">
-          <div className="photo-wrap">
-            <div className="photo-glow" aria-hidden="true" />
-            <div className="photo pre" data-photo>
-              <Image
-                src="/home/mobile.webp"
-                width={956}
-                height={580}
-                alt="Cliente da Sisloc sorrindo enquanto resolve uma solicitação pelo celular"
-                data-par="0.05"
-                sizes="(min-width: 980px) 540px, 100vw"
-              />
-              <span className="sweep" />
-            </div>
-            <div className="hud h1" aria-hidden="true">
-              <i />
-              <b>CHAMADO #8841</b> Resolvido em 12 min
-            </div>
-            <div className="support-card" aria-hidden="true">
-              <div className="sc-head">
-                <span className="av" />
-                Central de Atendimentos<small>online</small>
-              </div>
-              <div className="msg me">Preciso emitir a NF da remessa de hoje.</div>
-              <div className="msg">
-                Pronto! Já está liberado no seu Sisloc. Posso ajudar em algo mais?
-              </div>
-            </div>
-          </div>
+          <PhotoShowcase
+            src="/images/home-atendimento.jpg"
+            alt="Cliente e profissional da Sisloc se cumprimentando com aperto de mão em um galpão"
+            focus="65% 40%"
+            notes={[
+              { tag: 'Chamado #8841', text: 'Resolvido em 12 min' },
+              { tag: 'Central de Atendimentos', text: 'Chamados ilimitados' },
+              { tag: 'Suporte Sisloc', text: 'Atendimento humano e ágil' },
+            ]}
+          />
           <div className="rv">
             <span className="eyebrow" data-scramble>
               Suporte humano e ágil

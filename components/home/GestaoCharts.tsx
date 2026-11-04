@@ -192,8 +192,7 @@ export default function GestaoCharts() {
         let cur = DATA.loc.s.slice(),
           curKey: Key = 'loc',
           anim = 0,
-          fromR = niceRange(DATA.loc.s),
-          range = fromR;
+          range = niceRange(DATA.loc.s);
 
         gX.innerHTML = M.map(
           (m, i) => `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${m}</text>`,
@@ -276,7 +275,8 @@ export default function GestaoCharts() {
           });
           const from = cur.slice(),
             to = D.s,
-            r0 = fromR,
+            // Parte da escala em uso agora: com a aba anterior ainda animando, ela não é a final.
+            r0 = range,
             r1 = niceRange(to),
             t0 = performance.now(),
             dur = reduced ? 1 : 750;
@@ -296,7 +296,6 @@ export default function GestaoCharts() {
             renderLine(cur, r);
             range = r;
             if (p < 1) anim = requestAnimationFrame(step);
-            else fromR = r1;
           };
           anim = requestAnimationFrame(step);
           $('.dash').setAttribute('aria-labelledby', `tab-${key}`);
@@ -426,10 +425,13 @@ export default function GestaoCharts() {
                     <stop offset="0" stopColor="#f26b1d" stopOpacity=".25" />
                     <stop offset="1" stopColor="#f26b1d" stopOpacity="0" />
                   </linearGradient>
+                  <clipPath id="lcClip">
+                    <rect x="44" y="16" width="582" height="224" />
+                  </clipPath>
                 </defs>
                 <g className="lc-grid" />
-                <path className="ar" />
-                <path className="ln" />
+                <path className="ar" clipPath="url(#lcClip)" />
+                <path className="ln" clipPath="url(#lcClip)" />
                 <g className="lc-pts" />
                 <g className="lc-x" />
               </svg>

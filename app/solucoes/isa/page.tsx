@@ -14,6 +14,7 @@ import { SITE_URL } from '@/lib/env';
 import { buildMetadata } from '@/lib/metadata';
 import { breadcrumbSchema } from '@/lib/schema';
 import '@/styles/sisloc-isa.css';
+import '@/styles/isa-whatsapp.css';
 
 export const metadata = buildMetadata(pages.isa);
 

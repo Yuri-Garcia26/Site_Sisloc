@@ -55,7 +55,9 @@
 .site-header.on-dark:not(.scrolled) .nav button {
   color: #eef0f5;
 }
-.site-header.on-dark:not(.scrolled) .nav-mega a {
+/* Mais específico que ".site-header.on-dark:not(.scrolled) .nav a" do CSS da ISA, carregado depois. */
+.site-header.on-dark:not(.scrolled) .nav .nav-mega a,
+.site-header.on-dark:not(.scrolled) .nav .nav-mega a:hover {
   color: var(--ink);
 }
 
