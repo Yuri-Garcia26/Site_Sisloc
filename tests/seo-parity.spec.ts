@@ -331,6 +331,14 @@ test('fotos novas com o layout de destaque', async ({ page }) => {
   await expect(page.locator('.routine .showcase img')).toHaveAttribute('alt', /notebook/);
 });
 
+test('FAQ começa com todas as perguntas fechadas', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#faq details')).toHaveCount(2);
+  await expect(page.locator('#faq details[open]')).toHaveCount(0);
+  await page.locator('#faq summary').first().click();
+  await expect(page.locator('#faq details[open]')).toHaveCount(1);
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

@@ -44,8 +44,8 @@ export default function Faq() {
           <h2 id="faq-title">FAQ</h2>
         </div>
         <div className="faq rv">
-          {FAQ.map((f, i) => (
-            <details key={f.q} open={i === 0}>
+          {FAQ.map((f) => (
+            <details key={f.q}>
               <summary>
                 {f.q}
                 <Plus />

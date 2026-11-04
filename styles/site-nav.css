@@ -7,6 +7,10 @@
 .eyebrow {
   display: flex;
   width: fit-content;
+  font-size: 15px;
+}
+.eyebrow::before {
+  width: 24px;
 }
 .spark small,
 .dcard .sub,
