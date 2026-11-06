@@ -378,6 +378,47 @@ test('card da ISA na Home não muda de altura durante a conversa', async ({ page
   }
 });
 
+test('ISA v2: três ISAs no destaque, sincronizadas com o WhatsApp do hero', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/solucoes/isa/');
+  const bars = page.getByRole('tablist', { name: 'Escolha uma ISA' }).getByRole('tab');
+  await expect(bars).toHaveCount(3);
+  const names = ['ISA Assistente de Vendas', 'ISA Analista de Dados', 'ISA AVISA'];
+  for (const [i, name] of names.entries()) {
+    await page.getByRole('tab', { name }).click();
+    await expect(bars.nth(i)).toHaveAttribute('aria-selected', 'true');
+  }
+  await expect(page.locator('.ihero .wa')).toHaveCount(1);
+  await expect(page.locator('#familia .fam')).toHaveCount(3);
+  await expect(page.locator('#avisa')).toHaveCount(1);
+});
+
+test('ISA v2: grafite só na ISA; a Home mantém o azul-marinho', async ({ page }) => {
+  const navy = () =>
+    page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--navy').trim(),
+    );
+  await page.goto('/');
+  expect(await navy()).toBe('#141824');
+  await page.goto('/solucoes/isa/');
+  expect(await navy()).toBe('#1c1d20');
+});
+
+test('ISA v2: demonstração continua no estilo WhatsApp', async ({ page }) => {
+  await page.goto('/solucoes/isa/');
+  const head = page.locator('#demo .chat-head');
+  expect(await head.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+    'rgb(0, 128, 105)',
+  );
+  await page.locator('#demo').scrollIntoViewIfNeeded();
+  await expect(page.locator('#demo .chat-body .msg-u')).toHaveCount(1, { timeout: 6000 });
+  expect(
+    await page
+      .locator('#demo .chat-body .msg-u')
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+  ).toBe('rgb(217, 253, 211)');
+});
+
 test('configuração aprovada do hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-bg canvas')).toHaveCount(1);

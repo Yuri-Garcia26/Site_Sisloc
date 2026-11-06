@@ -2,6 +2,8 @@ import HomeEffects from '@/components/home/HomeEffects';
 import Advantages from '@/components/isa/Advantages';
 import HowItWorks from '@/components/isa/HowItWorks';
 import IntegrationStrip from '@/components/isa/IntegrationStrip';
+import IsaAvisa from '@/components/isa/IsaAvisa';
+import IsaFamily from '@/components/isa/IsaFamily';
 import IsaContact from '@/components/isa/IsaContact';
 import IsaDemo from '@/components/isa/IsaDemo';
 import IsaEffects from '@/components/isa/IsaEffects';
@@ -21,7 +23,7 @@ export const metadata = buildMetadata(pages.isa);
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'ISA — Assistente de Vendas Sisloc',
+  name: 'ISA — Inteligência Artificial da Sisloc',
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Artificial Intelligence',
   operatingSystem: 'WhatsApp (Android, iOS, Web)',
@@ -29,6 +31,9 @@ const softwareSchema = {
   url: `${SITE_URL}${pages.isa.path}`,
   publisher: { '@type': 'Organization', name: company.name, url: `${SITE_URL}/` },
   featureList: [
+    'ISA Assistente de Vendas',
+    'ISA Analista de Dados',
+    'ISA AVISA: alertas proativos (exclusivo para usuários da ISA Analista de Dados)',
     'Visão 360º do cliente',
     'Prospecção por geolocalização (raio de até 10 km)',
     'Visão computacional: foto vira cadastro',
@@ -50,8 +55,10 @@ export default function IsaPage() {
       />
       <IsaHero />
       <IntegrationStrip />
+      <IsaFamily />
       <RoutineSection />
       <IsaDemo />
+      <IsaAvisa />
       <HowItWorks />
       <Advantages />
       <IsaContact />

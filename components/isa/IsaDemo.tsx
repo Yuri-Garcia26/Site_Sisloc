@@ -38,7 +38,7 @@ export default function IsaDemo() {
       <div className="wrap" ref={root}>
         <div className="sec-head rv" style={{ marginBottom: 0 }}>
           <span className="eyebrow" data-scramble style={{ color: '#ffb27a' }}>
-            Veja a ISA em ação
+            ISA Assistente de Vendas em ação
           </span>
           <h2 id="demo-title" style={{ color: '#fff' }}>
             Uma consultora comercial <em style={{ color: '#ff9a3c' }}>dentro do seu WhatsApp</em>

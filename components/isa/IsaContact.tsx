@@ -17,7 +17,7 @@ export default function IsaContact() {
             Ative sua assistente
           </span>
           <h2 id="cta-title">
-            Coloque a <em>ISA</em> para trabalhar com o seu time
+            Coloque as <em>ISAs</em> para trabalhar com o seu time
           </h2>
           <p>
             Fale com o nosso time comercial, agende uma demonstração sem compromisso e veja a ISA
