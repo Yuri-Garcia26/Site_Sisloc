@@ -178,10 +178,12 @@ export default function HomeEffects() {
               }),
             { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
           );
-          targets.forEach((el) => {
-            if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
-              if (el.classList.contains('rv')) el.classList.add('pre');
-            }
+          // Lê todas as posições antes de mudar classes: intercalar leitura e escrita força um layout
+          // completo a cada elemento.
+          const fold = window.innerHeight * 0.92;
+          const below = targets.map((el) => el.getBoundingClientRect().top > fold);
+          targets.forEach((el, i) => {
+            if (below[i] && el.classList.contains('rv')) el.classList.add('pre');
             io.observe(el);
           });
           cleanups.push(() => io.disconnect());
