@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 
 type P = { x: number; y: number; vx: number; vy: number; r: number; hot: boolean };
 
-export default function NeuralCanvas() {
+export default function NeuralCanvas({ id = 'neural' }: { id?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -138,5 +138,5 @@ export default function NeuralCanvas() {
     };
   }, []);
 
-  return <canvas id="neural" ref={ref} aria-hidden="true" />;
+  return <canvas id={id} className="neural-canvas" ref={ref} aria-hidden="true" />;
 }

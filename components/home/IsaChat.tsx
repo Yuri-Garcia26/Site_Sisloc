@@ -9,7 +9,7 @@ const CONVO: Msg[] = [
   { who: 'me', text: 'ISA, quais clientes devo priorizar hoje?' },
   { who: 'isa', text: 'Construtora Alfa abriu sua proposta 3 vezes. Sugiro ligar agora.' },
   { who: 'me', text: 'E os contratos que vencem?' },
-  { who: 'isa', text: '12 vencem esta semana. Já preparei as renovações para você revisar.' },
+  { who: 'isa', text: '12 vencem esta semana. Quer a lista com os contatos de cada cliente?' },
 ];
 
 export default function IsaChat() {

@@ -13,7 +13,10 @@ export default function IsaHero() {
   let k = 0;
   const word = (w: string) => (
     <span key={`${w}-${k}`}>
-      <span className="w" style={{ animationDelay: `${(k++ * 0.06).toFixed(2)}s` }}>
+      <span
+        className={w === 'IA' ? 'w w-ia' : 'w'}
+        style={{ animationDelay: `${(k++ * 0.06).toFixed(2)}s` }}
+      >
         {w}
       </span>{' '}
     </span>
@@ -26,13 +29,6 @@ export default function IsaHero() {
       <PersonaProvider>
         <div className="wrap ihero-body">
           <div>
-            <nav className="breadcrumb" aria-label="Você está em">
-              <a href="/">Início</a>
-              <span aria-hidden="true">/</span>
-              <a href="/solucoes/">Soluções</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">ISA</span>
-            </nav>
             <span className="chip-ai">
               <b>FAMÍLIA ISA</b>3 inteligências artificiais da Sisloc
             </span>

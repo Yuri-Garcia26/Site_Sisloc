@@ -38,7 +38,7 @@ export const PERSONAS: Persona[] = [
         bold: '14 contratos ativos',
         text: 'Construtora Alfa: {b}, situação financeira em dia. 6 plataformas vencem em 9 dias.',
       },
-      { from: 'isa', text: 'Quer que eu monte a proposta de renovação em PDF?' },
+      { from: 'isa', text: 'Quer o relatório Visão 360º completo em PDF?' },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const PERSONAS: Persona[] = [
         bold: 'Nota fiscal pendente:',
         text: '{b} a remessa #10482 foi entregue ontem e ainda está sem NF.',
       },
-      { from: 'user', text: 'Avisa o faturamento, por favor.' },
+      { from: 'isa', text: 'Tudo sob controle para começarmos bem a quarta-feira.' },
     ],
   },
 ];

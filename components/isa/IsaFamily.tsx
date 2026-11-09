@@ -1,37 +1,54 @@
-// "Família ISA": as 3 ISAs lado a lado (textos fornecidos pela Sisloc).
-import Image from 'next/image';
+'use client';
 
-const FAM = [
+// "Família ISA": as 3 ISAs como seletor. Clicar em uma abre os exemplos dela no WhatsApp, logo abaixo.
+// A Assistente de Vendas vem aberta por padrão.
+import Image from 'next/image';
+import { useState, type CSSProperties, type KeyboardEvent } from 'react';
+import IsaDemo from './IsaDemo';
+import { DEMO_PERSONAS } from './demoScenarios';
+import NeuralCanvas from './NeuralCanvas';
+
+const CARDS = [
   {
     num: 'ISA 01 · VENDAS',
-    t: 'ISA Assistente de Vendas',
     p: 'Sua parceira para impulsionar oportunidades, acompanhar negociações e fechar mais contratos com confiança.',
-    img: '/isa/isa-vendas.webp',
-    href: '#demo',
-    more: 'Ver em ação',
   },
   {
     num: 'ISA 02 · DADOS',
-    t: 'ISA Analista de Dados',
     p: 'Transforma dados em insights valiosos para apoiar decisões, otimizar recursos e gerar resultados.',
-    img: '/isa/isa-analista.webp',
-    href: '#demo-dados',
-    more: 'Ver em ação',
   },
   {
     num: 'ISA 03 · AVISA',
-    t: 'ISA AVISA',
-    p: 'O seu Assessor Executivo Pessoal de Alta Performance: alertas proativos sobre os indicadores vitais da sua operação.',
-    img: '/isa/isa-avisa.webp',
-    href: '#avisa',
-    more: 'Conhecer a ISA AVISA',
-    exclusive: true,
+    p: 'Alertas proativos sobre os indicadores vitais da sua operação, antes de você perguntar.',
   },
 ];
 
 export default function IsaFamily() {
+  const [active, setActive] = useState(0);
+  const persona = DEMO_PERSONAS[active];
+
+  // No celular os cartões ficam empilhados: rola até os exemplos se eles estiverem fora da tela.
+  const choose = (i: number) => {
+    setActive(i);
+    requestAnimationFrame(() => {
+      const panel = document.getElementById('demo');
+      if (panel && panel.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = (i + (e.key === 'ArrowRight' ? 1 : DEMO_PERSONAS.length - 1)) % DEMO_PERSONAS.length;
+    setActive(n);
+    document.getElementById(`fam-${n}`)?.focus();
+  };
+
   return (
-    <section className="sec" id="familia" aria-labelledby="fam-title" style={{ paddingTop: 40 }}>
+    <section className="fam-sec grid-bg" id="familia" aria-labelledby="fam-title">
+      <NeuralCanvas id="neural-fam" />
+      <div className="fam-glow" aria-hidden="true" />
       <div className="wrap">
         <div className="sec-head rv">
           <span className="eyebrow" data-scramble>
@@ -41,32 +58,42 @@ export default function IsaFamily() {
             Três inteligências, <em>um time completo</em> para a sua locadora
           </h2>
           <p className="lead">
-            Cada ISA cuida de uma parte da operação. Juntas, elas cobrem a venda, a análise e o
-            acompanhamento do que não pode passar despercebido.
+            Escolha uma ISA e veja exemplos de como ela conversa com você no WhatsApp.
           </p>
         </div>
-        <div className="family">
-          {FAM.map((f, i) => (
-            <a
-              key={f.t}
+        <div className="family" role="tablist" aria-label="Ver exemplos de cada ISA">
+          {DEMO_PERSONAS.map((f, i) => (
+            <button
+              key={f.key}
+              id={`fam-${i}`}
               className="fam rv"
-              href={f.href}
-              style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-controls="demo"
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => choose(i)}
+              onKeyDown={(e) => onKey(e, i)}
+              style={{ '--d': `${i * 0.08}s` } as CSSProperties}
             >
-              <div className="fam-art" aria-hidden="true">
-                <Image src={f.img} width={822} height={1069} alt="" sizes="250px" />
-              </div>
-              <span className="num">{f.num}</span>
-              <h3>{f.t}</h3>
-              <p>{f.p}</p>
-              {f.exclusive && (
-                <span className="excl">EXCLUSIVO · USUÁRIOS DA ISA ANALISTA DE DADOS</span>
-              )}
-              <span className="more">
-                {f.more} <span aria-hidden="true">→</span>
+              <span className="fam-art" aria-hidden="true">
+                <Image src={f.img} width={822} height={1069} alt="" sizes="200px" />
               </span>
-            </a>
+              <span className="fam-txt">
+                <span className="num">{CARDS[i].num}</span>
+                <span className="fam-t">{f.name}</span>
+                <span className="fam-p">{CARDS[i].p}</span>
+                {f.exclusive && <span className="excl">EXCLUSIVO · ANALISTA DE DADOS</span>}
+                <span className="more">
+                  {i === active ? 'Exibindo exemplos' : 'Ver exemplos'}{' '}
+                  <span aria-hidden="true">{i === active ? '↓' : '→'}</span>
+                </span>
+              </span>
+            </button>
           ))}
+        </div>
+        <div id="demo" className="demo-stage" role="tabpanel" aria-labelledby={`fam-${active}`}>
+          <IsaDemo key={persona.key} persona={persona} />
         </div>
       </div>
     </section>

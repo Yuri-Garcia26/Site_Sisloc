@@ -22,7 +22,7 @@ const ADV = [
   },
   {
     t: 'Negociações mais ágeis',
-    p: 'Dados do cliente e proposta na mão no meio da conversa com ele.',
+    p: 'Histórico, estoque e último preço na mão no meio da conversa com o cliente.',
     icon: (
       <>
         <circle cx="12" cy="13" r="8" />

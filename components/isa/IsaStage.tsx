@@ -149,7 +149,6 @@ export default function IsaStage() {
           ))}
         </div>
         <div className="np-txt" key={`np-${run}`}>
-          <span className="np-k">{p.kicker}</span>
           <span className="np-n">{p.name}</span>
           <span className="np-d">{p.short}</span>
           {p.exclusive && <span className="np-x">EXCLUSIVO · ANALISTA DE DADOS</span>}

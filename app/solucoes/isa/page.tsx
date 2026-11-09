@@ -4,7 +4,6 @@ import HowItWorks from '@/components/isa/HowItWorks';
 import IntegrationStrip from '@/components/isa/IntegrationStrip';
 import IsaFamily from '@/components/isa/IsaFamily';
 import IsaContact from '@/components/isa/IsaContact';
-import { IsaDemoAnalista, IsaDemoAvisa, IsaDemoVendas } from '@/components/isa/IsaDemos';
 import IsaEffects from '@/components/isa/IsaEffects';
 import IsaHero from '@/components/isa/IsaHero';
 import RoutineSection from '@/components/isa/RoutineSection';
@@ -16,6 +15,7 @@ import { buildMetadata } from '@/lib/metadata';
 import { breadcrumbSchema } from '@/lib/schema';
 import '@/styles/sisloc-isa.css';
 import '@/styles/isa-whatsapp.css';
+import '@/styles/isa-family.css';
 
 export const metadata = buildMetadata(pages.isa);
 
@@ -35,8 +35,9 @@ const softwareSchema = {
     'ISA AVISA: alertas proativos (exclusivo para usuários da ISA Analista de Dados)',
     'Visão 360º do cliente',
     'Prospecção por geolocalização (raio de até 10 km)',
-    'Visão computacional: foto vira cadastro',
-    'Propostas em PDF pelo WhatsApp',
+    'Visão computacional: foto da placa ou do cartão consulta o Sisloc',
+    'Relatório Visão 360º do cliente em PDF',
+    'Exportação de dados em CSV',
     'Integração com Sisloc ERP e CRM Força de Vendas',
   ],
 };
@@ -55,11 +56,8 @@ export default function IsaPage() {
       <IsaHero />
       <IntegrationStrip />
       <IsaFamily />
-      <IsaDemoVendas />
       <RoutineSection />
-      <IsaDemoAnalista />
       <HowItWorks />
-      <IsaDemoAvisa />
       <Advantages />
       <IsaContact />
       <HomeEffects />

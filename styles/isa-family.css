@@ -1,0 +1,235 @@
+/* Família ISA: seletor das 3 ISAs com os exemplos no WhatsApp, sobre fundo escuro animado. */
+.fam-sec {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: calc(5vw + 72px);
+  clip-path: polygon(0 5vw, 100% 0, 100% calc(100% - 5vw), 0 100%);
+  background: var(--navy);
+  color: var(--on-dark);
+}
+.fam-sec .neural-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+}
+.fam-glow {
+  position: absolute;
+  z-index: -2;
+  top: 18%;
+  left: calc(50% - 360px);
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 114, 0, 0.16), transparent 65%);
+  filter: blur(40px);
+  animation: blob 16s ease-in-out infinite;
+}
+.fam-sec .eyebrow,
+.fam-sec h2 em {
+  color: var(--brand);
+}
+.fam-sec h2 {
+  color: #fff;
+}
+.fam-sec .lead {
+  color: var(--on-dark-soft);
+}
+
+/* Cartões das ISAs como botões. */
+.fam-sec .fam {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--on-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fam-sec .fam:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.fam-sec .fam[aria-selected='true'] {
+  border-color: transparent;
+  background: rgba(255, 114, 0, 0.12);
+  box-shadow: 0 24px 50px -28px rgba(255, 114, 0, 0.6);
+}
+.fam-sec .fam[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--a, 0deg),
+    transparent 0 60%,
+    #ff7200 75%,
+    #ffc27a 82%,
+    transparent 92%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: border-rot 5s linear infinite;
+  pointer-events: none;
+}
+.fam-sec .fam-art {
+  height: auto;
+  min-height: 150px;
+  margin: 0;
+}
+.fam-sec .fam-art img {
+  top: 10px;
+  width: 190px;
+}
+.fam-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 16px 16px 14px;
+}
+.fam-sec .fam .num {
+  color: var(--brand);
+}
+.fam-t {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.fam-p {
+  color: var(--on-dark-soft);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.fam-sec .fam .more {
+  padding-top: 8px;
+  color: var(--brand);
+  font-size: 14px;
+}
+.fam-sec .excl {
+  margin-top: 6px;
+  font-size: 9.5px;
+}
+@media (max-width: 899px) {
+  .fam-sec .fam {
+    grid-template-columns: 92px 1fr;
+  }
+  .fam-sec .fam-art {
+    min-height: 120px;
+  }
+  .fam-sec .fam-art img {
+    width: 150px;
+  }
+}
+
+/* Painel com os exemplos: troca com animação ao escolher outra ISA. */
+.demo-stage {
+  margin-top: 28px;
+}
+.demo-panel {
+  position: relative;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  animation: panel-in 0.75s var(--ease) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    filter: blur(6px);
+  }
+}
+.demo-panel .phone {
+  animation: phone-in 0.9s 0.15s var(--ease) both;
+}
+@keyframes phone-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotate(2deg);
+  }
+}
+.demo-intro h3 {
+  max-width: 44ch;
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: -0.015em;
+}
+.demo-intro p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--on-dark-soft);
+}
+.demo-panel .demo {
+  margin-top: 26px;
+}
+.step h4 {
+  margin: 6px 0 4px;
+  color: #fff;
+  font-size: 18px;
+}
+@media (max-width: 979px) {
+  .step h4 {
+    margin-bottom: 0;
+    font-size: 15px;
+  }
+}
+.demo-slogan {
+  margin: 18px 0 0;
+  color: var(--brand);
+  font-weight: 700;
+}
+.fam-sec .tag-illus {
+  color: var(--on-dark-soft);
+}
+
+/* "IA" do título em destaque, com brilho correndo. */
+.ihero h1 .w-ia {
+  background: linear-gradient(
+    110deg,
+    #ffd9a8 0%,
+    #fff 20%,
+    #ff7200 42%,
+    #ffc27a 62%,
+    #fff 82%,
+    #ffd9a8 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 114, 0, 0.5));
+  animation:
+    wordIn 0.8s var(--ease) both,
+    ia-shine 4.5s linear infinite;
+}
+@keyframes ia-shine {
+  to {
+    background-position: -260% 0;
+  }
+}
+
+/* Cartões novos dos exemplos. */
+.phone .pdf .ic.csv::after {
+  content: 'CSV';
+  background: #16a34a;
+}
+.phone .alert-head.urgent {
+  background: #fdecec;
+}
+.phone .alert-head.urgent .alert-ic {
+  background: #dc2626;
+}

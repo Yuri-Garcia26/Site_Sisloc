@@ -6,8 +6,11 @@ const SWAPS = [
     'Ligar para o escritório para saber se o cliente está em dia',
     'Visão 360º do cliente em segundos',
   ],
-  ['Voltar à base para montar a proposta', 'Proposta em PDF direto no WhatsApp'],
-  ['Digitar placas de obra e cartões de visita', 'Uma foto vira cadastro no Sisloc'],
+  ['Ligar para a base para saber estoque e preço', 'Disponibilidade e último preço na hora'],
+  [
+    'Digitar placas de obra e cartões de visita',
+    'Uma foto da placa ou do cartão consulta o Sisloc',
+  ],
   ['Procurar obras novas sem saber por onde começar', 'Prospects em até 10 km, com rota no GPS'],
 ];
 
@@ -24,8 +27,8 @@ export default function RoutineSection() {
           </h2>
           <p className="lead">
             Entre uma visita e outra, o vendedor perde tempo ligando para o escritório, voltando à
-            base para montar proposta e digitando contatos. A ISA leva os dados do Sisloc para o
-            celular e resolve essas tarefas na conversa.
+            base para consultar estoque e preço e digitando contatos. A ISA leva os dados do Sisloc
+            para o celular e resolve essas tarefas na conversa.
           </p>
           <div className="swaps" id="swaps">
             {SWAPS.map(([old, neu], i) => (
@@ -53,7 +56,7 @@ export default function RoutineSection() {
           focus="60% 0%"
           notes={[
             { tag: 'ISA', text: 'Construtora Alfa está em dia' },
-            { tag: 'Proposta #2341', text: 'Enviada em PDF' },
+            { tag: 'Visão 360º', text: 'Relatório do cliente em PDF' },
           ]}
         />
       </div>

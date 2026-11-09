@@ -390,7 +390,7 @@ test('ISA v2: três ISAs no destaque, sincronizadas com o WhatsApp do hero', asy
   }
   await expect(page.locator('.ihero .wa')).toHaveCount(1);
   await expect(page.locator('#familia .fam')).toHaveCount(3);
-  await expect(page.locator('#avisa')).toHaveCount(1);
+  await expect(page.locator('#demo .phone')).toHaveCount(1);
 });
 
 test('cinza da marca como fundo escuro na Home e na ISA', async ({ page }) => {
@@ -419,22 +419,23 @@ test('ISA v2: demonstração continua no estilo WhatsApp', async ({ page }) => {
   ).toBe('rgb(217, 253, 211)');
 });
 
-test('ISA: uma demonstração no WhatsApp para cada uma das 3 ISAs', async ({ page }) => {
+test('ISA: clicar em cada ISA abre os exemplos dela no WhatsApp', async ({ page }) => {
   await page.goto('/solucoes/isa/');
-  const demos = [
-    ['#demo', 'ISA · Assistente de Vendas'],
-    ['#demo-dados', 'ISA · Analista de Dados'],
-    ['#avisa', 'ISA AVISA'],
-  ];
-  for (const [id, name] of demos) {
-    const section = page.locator(id);
-    await expect(section.locator('.step')).toHaveCount(4);
-    await expect(section.locator('.chat-head b')).toHaveText(name);
-    await section.scrollIntoViewIfNeeded();
-    await expect(section.locator('.chat-body > *').first()).toBeVisible({ timeout: 6000 });
-    await section.locator('.step').nth(1).click();
-    await expect(section.locator('.step').nth(1)).toHaveAttribute('aria-selected', 'true');
+  const names = ['ISA · Assistente de Vendas', 'ISA · Analista de Dados', 'ISA AVISA'];
+  await expect(page.locator('#fam-0')).toHaveAttribute('aria-selected', 'true');
+  for (const [i, name] of names.entries()) {
+    await page.locator(`#fam-${i}`).click();
+    await expect(page.locator(`#fam-${i}`)).toHaveAttribute('aria-selected', 'true');
+    const demo = page.locator('#demo');
+    await expect(demo.locator('.phone')).toHaveCount(1);
+    await expect(demo.locator('.chat-head b')).toHaveText(name);
+    await expect(demo.locator('.step')).toHaveCount(4);
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo.locator('.chat-body > *').first()).toBeVisible({ timeout: 6000 });
   }
+  await expect(page.locator('.ihero .breadcrumb')).toHaveCount(0);
+  await expect(page.locator('.ihero h1 .w-ia')).toHaveText('IA');
+  await expect(page.locator('.nameplate .np-k')).toHaveCount(0);
 });
 
 test('logos oficiais em SVG no header e no footer', async ({ page }) => {

@@ -36,7 +36,7 @@ const NODES = [
   },
   {
     t: 'Entrega pronto',
-    p: 'Relatório, rota, cadastro ou proposta, de volta na conversa.',
+    p: 'Relatório, rota, consulta ou arquivo, de volta na conversa.',
     tags: ['relatório', 'rota GPS', 'PDF'],
     core: false,
     stroke: '#ff7200',
