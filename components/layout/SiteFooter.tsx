@@ -1,6 +1,15 @@
 import Image from 'next/image';
 import { company, externalLinks, fullAddress } from '@/content/company';
 import { footerColumns } from '@/content/navigation';
+import { BrandIcon } from '@/components/ui/BrandIcon';
+
+const SOCIAL_LABEL = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  linkedin: 'LinkedIn',
+  youtube: 'YouTube',
+  tiktok: 'TikTok',
+} as const;
 
 // Rodapé: mantém todos os links do site atual (malha de links internos) e o NAP do Google Meu Negócio.
 export function SiteFooter() {
@@ -22,6 +31,22 @@ export function SiteFooter() {
               {company.phone.display}
             </a>
             <span>{fullAddress}</span>
+            {company.social.length > 0 && (
+              <ul className="f-social" aria-label="Redes sociais da Sisloc">
+                {company.social.map((s) => (
+                  <li key={s.network}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Sisloc no ${SOCIAL_LABEL[s.network]}`}
+                    >
+                      <BrandIcon name={s.network} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           {footerColumns.map((column) => (
             <div key={column.title}>

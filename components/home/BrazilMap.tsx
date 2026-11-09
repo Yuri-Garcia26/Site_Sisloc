@@ -1,4 +1,5 @@
-// Mapa do Brasil em pontos (contorno real, Natural Earth) com a sede em BH e arcos para as capitais.
+// Mapa do Brasil em pontos (contorno real, Natural Earth) com a sede em BH e arcos para as 26
+// outras capitais e o DF: um selo por estado.
 // Renderizado no servidor; a animação dos arcos é feita em HomeEffects.
 import BR from '@/content/brazil.json';
 
@@ -64,14 +65,22 @@ export default function BrazilMap() {
             Estamos presentes em <em>todo o Brasil</em>
           </h2>
           <p className="lead">
-            São mais de 390 cidades atendidas em todos os estados do país, e mais de 25 categorias
-            de equipamentos.
+            São mais de 1.600 empresas, em mais de 420 cidades e em todos os estados do Brasil.
           </p>
           <div className="map-stats">
             <div>
               <strong>
-                <span className="cnt" data-to="390">
-                  390
+                <span className="cnt" data-to="1600">
+                  1600
+                </span>
+                +
+              </strong>
+              <span>empresas clientes</span>
+            </div>
+            <div>
+              <strong>
+                <span className="cnt" data-to="420">
+                  420
                 </span>
                 +
               </strong>
@@ -84,15 +93,6 @@ export default function BrazilMap() {
                 </span>
               </strong>
               <span>estados e DF</span>
-            </div>
-            <div>
-              <strong>
-                <span className="cnt" data-to="25">
-                  25
-                </span>
-                +
-              </strong>
-              <span>categorias de equipamentos</span>
             </div>
           </div>
           <a className="btn btn-primary mag" href="#contato">
@@ -163,7 +163,16 @@ export default function BrazilMap() {
                   </g>
                 );
               })}
-              <text x={hq[0] - 16} y={hq[1] + 3} textAnchor="end">
+              {/* Abaixo e à esquerda da sede, com fundo, para não ficar sobre os selos das capitais. */}
+              <rect
+                className="hq-tag"
+                x={hq[0] - 138}
+                y={hq[1] + 11}
+                width={124}
+                height={14}
+                rx={7}
+              />
+              <text x={hq[0] - 76} y={hq[1] + 21} textAnchor="middle">
                 BELO HORIZONTE · SEDE
               </text>
             </g>

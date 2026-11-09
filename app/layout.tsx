@@ -7,8 +7,6 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ChromeRuntime } from '@/components/tracking/ChromeRuntime';
 import { GtmBootstrap, GtmLoader, GtmNoScript } from '@/components/tracking/GoogleTagManager';
-import { WhatsAppButton } from '@/components/tracking/WhatsAppButton';
-import { DEFAULT_WHATSAPP_MESSAGE } from '@/content/company';
 import { bingVerification, isProduction, SITE_URL } from '@/lib/env';
 import './globals.css';
 
@@ -64,7 +62,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="top">{children}</main>
         <SiteFooter />
-        <WhatsAppButton message={DEFAULT_WHATSAPP_MESSAGE} />
         <ChromeRuntime />
         <GtmLoader />
         <Script src={RD_COOKIE_LOADER} strategy="afterInteractive" />

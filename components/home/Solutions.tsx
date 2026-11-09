@@ -1,7 +1,12 @@
 // Grade "bento" das soluções. Imagens com next/image (arquivos em public/home/).
 import Image from 'next/image';
 import { ISA_PATH } from '@/content/navigation';
+import { CardToasts, RouteOverlay } from './CardFx';
+import ErpDash from './ErpDash';
 import IsaChat from './IsaChat';
+
+// Chips que têm exemplo no painel do ERP (índice em VIEWS de erpDashData).
+const MOD_VIEW: Record<string, number> = { Locação: 0, Manutenção: 1, Financeiro: 2, Gerencial: 3 };
 
 const MODS = [
   'Fiscal',
@@ -43,21 +48,20 @@ export default function Solutions() {
             </p>
             <div className="mods" id="mods">
               {MODS.map((m) => (
-                <span key={m}>{m}</span>
+                <span
+                  key={m}
+                  data-view={MOD_VIEW[m]}
+                  className={MOD_VIEW[m] === 0 ? 'lit' : undefined}
+                >
+                  {m}
+                </span>
               ))}
             </div>
             <span className="more">
               Quero conhecer o Sisloc <span>→</span>
             </span>
             <div className="media">
-              <Image
-                src="/home/laptop.webp"
-                width={609}
-                height={377}
-                alt="Sisloc ERP aberto em notebook, tablet e celular com gráficos de gestão"
-                data-par="-0.06"
-                sizes="(min-width: 1080px) 560px, 100vw"
-              />
+              <ErpDash />
             </div>
           </a>
           <a
@@ -86,7 +90,8 @@ export default function Solutions() {
             <span className="kicker">BI e aprovações</span>
             <h3>Gestão Estratégica</h3>
             <p>Acompanhe os resultados na palma da mão e faça aprovações de qualquer lugar.</p>
-            <div className="media">
+            <div className="media cfx-media">
+              <CardToasts kind="strategic" />
               <Image
                 src="/home/phones.webp"
                 width={360}
@@ -106,7 +111,8 @@ export default function Solutions() {
               Aplicativos para facilitar sua operação: Checklist, Gestão de Rotas, Controle de Parte
               Diária, Manutenção e Devolução.
             </p>
-            <div className="media">
+            <div className="media cfx-media">
+              <CardToasts kind="services" />
               <Image
                 src="/home/services.webp"
                 width={560}
@@ -129,13 +135,17 @@ export default function Solutions() {
               Programe rotas de remessa, devolução e manutenção externa e acompanhe onde estão seus
               motoristas e técnicos.
             </p>
-            <div className="media">
-              <Image
-                src="/home/map.webp"
-                width={560}
-                height={387}
-                alt="Celular mostrando mapa com rotas e pontos de entrega"
-              />
+            <div className="media cfx-media">
+              <CardToasts kind="routes" />
+              <div className="cfx-map">
+                <Image
+                  src="/home/map.webp"
+                  width={560}
+                  height={387}
+                  alt="Celular mostrando mapa com rotas e pontos de entrega"
+                />
+                <RouteOverlay />
+              </div>
             </div>
             <span className="more">
               Saiba mais <span>→</span>

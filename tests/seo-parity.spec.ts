@@ -23,7 +23,7 @@ for (const page of publishedPages) {
       `${SITE}${page.path}`,
     );
     await expect(browser.locator('h1')).toHaveCount(1);
-    await expect(browser.locator('.btn-whatsapp-float')).toHaveCount(1);
+    await expect(browser.locator('.btn-whatsapp-float')).toHaveCount(0);
 
     const schemas = await browser.locator('script[type="application/ld+json"]').allTextContents();
     expect(schemas.length).toBeGreaterThan(0);
@@ -65,7 +65,7 @@ test('GTM instalado uma única vez', async ({ page }) => {
 test('click_contact dispara no WhatsApp com o nome exato', async ({ page, context }) => {
   await context.route('https://wa.me/**', (route) => route.abort());
   await page.goto('/');
-  await page.locator('.btn-whatsapp-float').click();
+  await page.locator('.wa-row a').click();
   const events = await page.evaluate(() =>
     (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
   );
@@ -115,61 +115,42 @@ test('CTA do hero leva ao formulário e o WhatsApp do contato é rastreado', asy
   expect(events[0]).toMatchObject({ channel: 'whatsapp', location: 'cta_home' });
 });
 
-test('formulário valida, envia form_submission uma vez e guarda UTMs', async ({ page }) => {
+test('formulário da Home é o embed do RD Station e recebe as UTMs', async ({ page }) => {
+  // RD fora do ar no teste: um substituto mínimo cria o formulário no lugar indicado.
+  await page.route('https://d335luupugsy2.cloudfront.net/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `window.RDStationForms = class { constructor(id) { this.id = id; }
+        createForm() { document.getElementById(this.id).innerHTML =
+          '<form><input name="email"></form>'; } };`,
+    }),
+  );
   await page.goto('/?utm_source=google&utm_medium=cpc');
   await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
-  const form = page.locator('#form-home-apresentacao');
-  await form.locator('button[type="submit"]').click();
-  await expect(form.locator('#e-nome')).toHaveText('Informe seu nome.');
-  const before = await page.evaluate(() =>
-    (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
-  );
-  expect(before).toHaveLength(0);
-  await page.fill('#f-nome', 'Teste');
-  await page.fill('#f-email', 'teste@empresa.com.br');
-  await page.fill('#f-tel', '31999990000');
-  await page.fill('#f-emp', 'Locadora Teste');
-  await form.locator('button[type="submit"]').click();
-  await expect(page.getByRole('status')).toContainText('Recebemos seu pedido');
-  const events = await page.evaluate(() =>
-    (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
-  );
-  expect(events).toHaveLength(1);
-  expect(events[0]).toMatchObject({
-    form_id: 'form-home-apresentacao',
-    page_path: '/',
-    utm_source: 'google',
-    utm_medium: 'cpc',
-  });
+  const box = page.locator('#form-home-apresentacao');
+  await box.scrollIntoViewIfNeeded();
+  await expect(
+    box.locator('#formulario-padrao-todas-as-paginas-52b3e23cc271ebbecab5 form'),
+  ).toHaveCount(1);
+  await expect(box.locator('input[name="utm_source"]')).toHaveValue('google');
 });
 
-test('WhatsApp à direita, acima do balão do chat', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('sem botão flutuante do WhatsApp, só o chat do AZpost', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('.btn-whatsapp-float')).toHaveCount(0);
   expect(
     await page.evaluate(() => (window as unknown as { chatwootSettings: object }).chatwootSettings),
   ).toMatchObject({ position: 'right' });
-  const box = await page.locator('.btn-whatsapp-float').boundingBox();
-  // Centro alinhado ao balão do Chatwoot (centro a 52px da borda) e acima dele (topo do balão a 84px do fundo).
-  expect(Math.round(1440 - (box!.x + box!.width / 2))).toBe(52);
-  expect(900 - (box!.y + box!.height)).toBeGreaterThanOrEqual(84 + 8);
-});
-
-test('WhatsApp flutuante não cobre o formulário no celular', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto('/');
-  const whatsapp = page.locator('.btn-whatsapp-float');
-  await expect(whatsapp).toBeVisible();
-  await page.locator('#f-nome').focus();
-  await expect(whatsapp).toBeHidden();
-  await expect(whatsapp).toHaveCount(1);
+  await expect(page.locator('.wa-row .num')).toHaveCount(0);
 });
 
 test('mapa: logo na sede e selos que surgem nas capitais', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#brazil .hq-logo')).toHaveCount(1);
   const logos = page.locator('#brazil .city-logo');
-  await expect(logos).toHaveCount(await page.locator('#brazil .arc').count());
+  await expect(logos).toHaveCount(26);
+  await expect(page.locator('#brazil .arc')).toHaveCount(26);
   await page.locator('#brazil').scrollIntoViewIfNeeded();
   await expect
     .poll(() => logos.first().evaluate((el) => el.getAnimations().length))
@@ -249,7 +230,7 @@ test('ISA: form-isa-01 envia form_submission uma vez', async ({ page }) => {
   expect(events[0]).toMatchObject({ form_id: 'form-isa-01', utm_source: 'google' });
 });
 
-test('ISA: sem barra lateral, WhatsApp rastreado e links internos', async ({
+test('ISA: sem barra lateral, sem WhatsApp flutuante e links internos', async ({
   page,
   request,
   context,
@@ -257,11 +238,7 @@ test('ISA: sem barra lateral, WhatsApp rastreado e links internos', async ({
   await context.route('https://wa.me/**', (route) => route.abort());
   await page.goto('/solucoes/isa/');
   await expect(page.locator('h1')).toHaveCount(1);
-  await page.locator('.btn-whatsapp-float').click();
-  const events = await page.evaluate(() =>
-    (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
-  );
-  expect(events[0]).toMatchObject({ channel: 'whatsapp', page_path: '/solucoes/isa/' });
+  await expect(page.locator('.btn-whatsapp-float')).toHaveCount(0);
   expect(await (await request.get('/llms.txt')).text()).toContain(
     'https://sisloc.com/solucoes/isa/',
   );
@@ -280,26 +257,28 @@ test('mapa mantém todos os pontos em um traço único', async ({ page }) => {
   expect(hot).toBeGreaterThan(50);
 });
 
-test('gráficos ficam dentro do quadro ao trocar de aba no meio da animação', async ({ page }) => {
+test('painel do ERP passa pelos exemplos e acende um módulo por vez', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const charts = page.locator('#graficos');
-  await charts.scrollIntoViewIfNeeded();
-  await expect.poll(() => page.locator('#graficos .lc-grid line').count()).toBeGreaterThan(0);
-  for (const name of ['Faturamento', 'CAR', 'Locação', 'Manutenção', 'Faturamento', 'CAR']) {
-    await page.getByRole('tab', { name, exact: true }).click();
-    await page.waitForTimeout(120);
-  }
-  for (let k = 0; k < 8; k++) {
-    const box = await page.evaluate(() => {
-      const ys = (document.querySelector('#graficos .ln')!.getAttribute('d') ?? '')
+  await expect(page.locator('#graficos')).toHaveCount(0);
+  const dash = page.locator('.b-erp .edash');
+  await dash.scrollIntoViewIfNeeded();
+  await expect(dash).toHaveAttribute('data-view', '1', { timeout: 8000 });
+  await expect(page.locator('#mods span.lit')).toHaveCount(1);
+  await expect(page.locator('#mods span.lit')).toHaveText('Manutenção');
+  await page.locator('#mods span', { hasText: 'Financeiro' }).hover();
+  await expect(dash).toHaveAttribute('data-view', '2');
+  await expect(dash.locator('.ed-mod')).toHaveText('Financeiro');
+  for (let k = 0; k < 6; k++) {
+    const ys = await dash.evaluate((el) =>
+      (el.querySelector('.ed-ln')!.getAttribute('d') ?? '')
         .match(/-?\d+(\.\d+)?/g)!
         .map(Number)
-        .filter((_, i) => i % 2 === 1);
-      return { min: Math.min(...ys), max: Math.max(...ys) };
-    });
-    expect(box.min).toBeGreaterThanOrEqual(0);
-    expect(box.max).toBeLessThanOrEqual(270);
-    await page.waitForTimeout(110);
+        .filter((_, i) => i % 2 === 1),
+    );
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(150);
+    await page.waitForTimeout(150);
   }
 });
 

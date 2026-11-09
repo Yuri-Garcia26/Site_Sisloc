@@ -2,14 +2,14 @@
 
 // Efeitos de rolagem e interação da Home, num único componente sem dependências:
 // revelação ao rolar, texto "decodificando" nos eyebrows, contadores, paralaxe das imagens,
-// brilho que segue o mouse nos cards, botões magnéticos, módulos do ERP acendendo,
+// brilho que segue o mouse nos cards, botões magnéticos,
 // destaque rotativo no ecossistema e nos depoimentos, funil e arcos do mapa.
 // Tudo respeita prefers-reduced-motion. Conteúdo acima da dobra nunca fica escondido.
 import { useEffect } from 'react';
 import { whenIdle } from '@/lib/when-idle';
 
 const ARC_DURATION_MS = 4200;
-const ARC_STAGGER_MS = 620;
+const ARC_STAGGER_MS = 380;
 const ARC_ARRIVAL = 0.45;
 // A curva de easing faz o arco chegar antes do fim do trecho: o logo acompanha esse ponto.
 const ARC_EASED_ARRIVAL = 0.7;
@@ -71,19 +71,6 @@ export default function HomeEffects() {
             started[k] = true;
             fn();
           }
-        };
-        const litMods = () => {
-          if (reduced) return;
-          const s = qs('#mods span');
-          let i = 0;
-          intervals.push(
-            window.setInterval(() => {
-              s.forEach((x) => x.classList.remove('lit'));
-              s[i % s.length].classList.add('lit');
-              s[(i + 5) % s.length].classList.add('lit');
-              i++;
-            }, 900),
-          );
         };
         const hubPulse = () => {
           if (reduced) return;
@@ -160,13 +147,12 @@ export default function HomeEffects() {
             ph?.classList.add('in');
           }
           if (el.id === 'funnel') el.classList.remove('pre');
-          if (el.id === 'mods') once('mods', litMods);
           if (el.id === 'hub') once('hub', hubPulse);
           if (el.id === 'quotes') once('quotes', rotateQuotes);
           if (el.id === 'brazil') once('arcs', arcs);
         };
 
-        const targets = qs('.rv, .split, .stats, #funnel, #mods, #quotes, #brazil, #hub');
+        const targets = qs('.rv, .split, .stats, #funnel, #quotes, #brazil, #hub');
         if ('IntersectionObserver' in window && !reduced) {
           const io = new IntersectionObserver(
             (es) =>

@@ -26,7 +26,6 @@ export default function ContactCta() {
           </p>
           <div className="wa-row">
             <WhatsAppLink />
-            <span className="num">+55 31 99903-9758</span>
           </div>
         </div>
         <LeadForm />

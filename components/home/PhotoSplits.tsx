@@ -45,8 +45,8 @@ export default function PhotoSplits() {
               </div>
               <div>
                 <strong>
-                  <span className="cnt" data-to="280">
-                    280
+                  <span className="cnt" data-to="180">
+                    180
                   </span>
                   +
                 </strong>
@@ -63,7 +63,7 @@ export default function PhotoSplits() {
             notes={[
               { tag: 'Chamado #8841', text: 'Resolvido em 12 min' },
               { tag: 'Central de Atendimentos', text: 'Chamados ilimitados' },
-              { tag: 'Suporte Sisloc', text: 'Atendimento humano e ágil' },
+              { tag: 'WhatsApp', text: 'Suporte também pelo WhatsApp' },
             ]}
           />
           <div className="rv">
@@ -77,7 +77,7 @@ export default function PhotoSplits() {
               Temos um dos <strong>atendimentos mais bem avaliados</strong> entre as empresas de
               sistema de gestão do Brasil. Prezamos por um atendimento humano e ágil e, para tanto,
               o cliente Sisloc tem à sua disposição uma Central de Atendimentos com chamados
-              ilimitados.
+              ilimitados, também pelo <strong>WhatsApp</strong>.
             </p>
             <p>
               Nossa equipe de suporte é <strong>altamente qualificada</strong> e está sempre pronta

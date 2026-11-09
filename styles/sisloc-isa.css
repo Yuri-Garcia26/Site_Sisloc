@@ -21,10 +21,6 @@
 .site-header.on-dark:not(.scrolled) .nav a:hover {
   color: #fff;
 }
-.site-header.on-dark:not(.scrolled) .btn-dark {
-  background: #fff;
-  color: var(--navy);
-}
 .site-header.on-dark:not(.scrolled) .burger {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.18);

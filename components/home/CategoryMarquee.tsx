@@ -21,10 +21,11 @@ const CATS = [
   'Motoniveladoras',
   'Pás carregadeiras',
   'Mini carregadeiras',
-  'Equipamentos médicos',
-  'Bens móveis',
-  'Veículos leves',
-  'Bombas de concreto',
+  'Bombas de sucção',
+  'Máquinas de solda',
+  'Linha amarela',
+  'Elevadores cremalheira',
+  'Rádios de comunicação',
 ];
 
 function Row({ items, rev }: { items: string[]; rev?: boolean }) {
@@ -46,7 +47,7 @@ function Row({ items, rev }: { items: string[]; rev?: boolean }) {
 export default function CategoryMarquee() {
   return (
     <section className="marquee-sec" aria-label="Categorias de equipamentos atendidas">
-      <span className="tag-illus">Mais de 25 categorias de equipamentos</span>
+      <span className="tag-illus">Equipamentos que nossos clientes locam</span>
       <Row items={CATS.slice(0, 13)} />
       <Row items={[...CATS.slice(12), ...CATS.slice(0, 2)]} rev />
     </section>

@@ -17,7 +17,12 @@ export const company = {
   phone: { display: '+55 31 3269-6600', e164: '+553132696600' },
   whatsapp: '5531999039758',
   // Redes confirmadas entram aqui; o footer só mostra o que tiver URL.
-  social: [] as { network: SocialNetwork; url: string }[],
+  social: [
+    { network: 'instagram', url: 'https://www.instagram.com/sislocsoftwares' },
+    { network: 'linkedin', url: 'https://www.linkedin.com/company/sisloc-softwares/' },
+    { network: 'facebook', url: 'https://www.facebook.com/sislocsoftwares' },
+    { network: 'youtube', url: 'https://www.youtube.com/user/sislocoficial' },
+  ] as { network: SocialNetwork; url: string }[],
 };
 
 export const externalLinks = {

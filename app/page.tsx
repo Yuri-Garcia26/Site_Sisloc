@@ -3,7 +3,6 @@ import CategoryMarquee from '@/components/home/CategoryMarquee';
 import ContactCta from '@/components/home/ContactCta';
 import Ecosystem from '@/components/home/Ecosystem';
 import Faq from '@/components/home/Faq';
-import GestaoCharts from '@/components/home/GestaoCharts';
 import Hero from '@/components/home/Hero';
 import HomeEffects from '@/components/home/HomeEffects';
 import PhotoSplits from '@/components/home/PhotoSplits';
@@ -28,7 +27,6 @@ export default function HomePage() {
       <CategoryMarquee />
       <Ecosystem />
       <Solutions />
-      <GestaoCharts />
       <PhotoSplits />
       <BrazilMap />
       <Testimonials />

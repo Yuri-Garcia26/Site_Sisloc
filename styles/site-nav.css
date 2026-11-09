@@ -235,17 +235,3 @@
   padding-left: 26px;
   font-weight: 500;
 }
-
-/* WhatsApp à direita, logo acima do balão do chat AZpost (Chatwoot: 64px, a 20px das bordas).
-   Centralizado com o balão: 20 + 64/2 - 58/2 = 23px da borda; 20 + 64 + 12 de respiro = 96px do fundo. */
-.btn-whatsapp-float {
-  right: max(23px, calc(env(safe-area-inset-right, 0px) + 23px));
-  bottom: max(96px, calc(env(safe-area-inset-bottom, 0px) + 96px));
-}
-/* No celular, o botão flutuante cobriria os campos enquanto o visitante preenche. */
-@media (max-width: 1023px) {
-  body:has(#form-home-apresentacao:focus-within) .btn-whatsapp-float,
-  body:has(details[data-lead-form][open]) .btn-whatsapp-float {
-    visibility: hidden;
-  }
-}

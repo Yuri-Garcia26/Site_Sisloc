@@ -1,6 +1,9 @@
 // Depoimentos (texto idêntico ao site atual). O destaque rotativo é feito em HomeEffects.
 import Image from 'next/image';
 
+const TESTIMONIALS_PLAYLIST =
+  'https://www.youtube.com/playlist?list=PLGJBHJb7fxDVj3C6tHbMVHq8rO7PzUswb';
+
 const QUOTES = [
   {
     text: 'Sabíamos que, para continuar crescendo, precisávamos cada vez mais de organização. O Sisloc conosco proporcionou a abertura de mais filiais.',
@@ -36,13 +39,6 @@ export default function Testimonials() {
             </h2>
             <p className="lead">Sua locadora pode ser o nosso próximo case de sucesso</p>
           </div>
-          {/* Definir o destino: página/playlist com os vídeos de depoimentos */}
-          <a className="btn btn-ghost" href="#contato">
-            Veja os vídeos de depoimentos{' '}
-            <span className="arr" aria-hidden="true">
-              →
-            </span>
-          </a>
         </div>
         <div className="quotes" id="quotes">
           {QUOTES.map((q, i) => (
@@ -61,6 +57,14 @@ export default function Testimonials() {
               </figcaption>
             </figure>
           ))}
+        </div>
+        <div className="q-more">
+          <a className="btn btn-ghost" href={TESTIMONIALS_PLAYLIST} target="_blank" rel="noopener">
+            Veja os vídeos de depoimentos{' '}
+            <span className="arr" aria-hidden="true">
+              →
+            </span>
+          </a>
         </div>
       </div>
     </section>
