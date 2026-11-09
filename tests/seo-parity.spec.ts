@@ -331,7 +331,7 @@ test('fotos novas com o layout de destaque', async ({ page }) => {
   await expect(page.locator('#necessidade .showcase')).toHaveCount(2);
   await expect(page.locator('#necessidade .hud')).toHaveCount(0);
   await page.goto('/solucoes/isa/');
-  await expect(page.locator('.routine .showcase img')).toHaveAttribute('alt', /notebook/);
+  await expect(page.locator('.routine-sec .scene-box')).toHaveCount(1);
 });
 
 test('FAQ começa com todas as perguntas fechadas', async ({ page }) => {
@@ -385,7 +385,7 @@ test('ISA v2: três ISAs no destaque, sincronizadas com o WhatsApp do hero', asy
   await expect(bars).toHaveCount(3);
   const names = ['ISA Assistente de Vendas', 'ISA Analista de Dados', 'ISA AVISA'];
   for (const [i, name] of names.entries()) {
-    await page.getByRole('tab', { name, exact: true }).click();
+    await bars.and(page.getByRole('tab', { name, exact: true })).click();
     await expect(bars.nth(i)).toHaveAttribute('aria-selected', 'true');
   }
   await expect(page.locator('.ihero .wa')).toHaveCount(1);
@@ -450,6 +450,17 @@ test('logos oficiais em SVG no header e no footer', async ({ page }) => {
     .first()
     .evaluate((el) => (el as HTMLImageElement).naturalWidth);
   expect(loaded).toBeGreaterThan(0);
+});
+
+test('ISA: cena do escritório mostra os cards de uma ISA por vez', async ({ page }) => {
+  await page.goto('/solucoes/isa/');
+  const scene = page.locator('.routine-sec .scene-box');
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene.locator('.sc.in[data-g="0"]').first()).toBeVisible({ timeout: 5000 });
+  await expect(scene.locator('.sc.in[data-g="1"]')).toHaveCount(0);
+  await page.locator('.scene-tabs button[data-s="2"]').click();
+  await expect(scene.locator('.sc.in[data-g="2"]').first()).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('.routine-sec .swap')).toHaveCount(4);
 });
 
 test('configuração aprovada do hero', async ({ page }) => {

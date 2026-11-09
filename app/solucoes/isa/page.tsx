@@ -16,6 +16,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 import '@/styles/sisloc-isa.css';
 import '@/styles/isa-whatsapp.css';
 import '@/styles/isa-family.css';
+import '@/styles/isa-scene.css';
 
 export const metadata = buildMetadata(pages.isa);
 

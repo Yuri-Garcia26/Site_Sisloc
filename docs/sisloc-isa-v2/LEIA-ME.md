@@ -19,6 +19,20 @@ Compila sem erros, um único `<h1>`, sem rolagem lateral no celular.
 6. Ajustes de texto: H1 "A IA para quem vive a rotina de uma locadora", chamada da família ISA no hero,
    "ISA Assistente de Vendas em ação" na demonstração e "Coloque as ISAs para trabalhar…" no contato.
 
+## Cena "ISA no escritório" (seção Família ISA)
+
+Acima dos 3 cards da Família ISA entra a cena das três ISAs trabalhando juntas. A imagem de fundo
+(`public/isa/isa-escritorio.webp`) é a cena original com os cards apagados e o fundo reconstruído.
+Os cards são recriados como elementos animados, um grupo por vez:
+
+1. a câmera aproxima a ISA da vez (no celular, enquadra só ela);
+2. um anel de luz pulsa em volta dela e linhas luminosas saem dela até cada card;
+3. os cards entram com desfoque, brilho e revelação; os números contam, as barras crescem, a rosca se
+   desenha e a mensagem do WhatsApp é digitada;
+4. depois de ~6 s os cards saem, a cena fica limpa por ~1,5 s e passa para a próxima ISA.
+
+Botões abaixo da cena permitem escolher a ISA. Pausa fora da tela e respeita "reduzir movimento".
+
 ## Arquivos
 
 | Arquivo | Ação |
@@ -26,7 +40,9 @@ Compila sem erros, um único `<h1>`, sem rolagem lateral no celular.
 | `components/isa/personas.ts` | **novo** · textos e conversas das 3 ISAs |
 | `components/isa/PersonaContext.tsx` | **novo** · qual ISA está em destaque (compartilhado entre palco e WhatsApp) |
 | `components/isa/WhatsAppBox.tsx` | **novo** · substitui `TerminalTyping.tsx` |
-| `components/isa/IsaFamily.tsx` | **novo** · seção Família ISA |
+| `components/isa/IsaFamily.tsx` | **novo** · seção Família ISA (inclui a cena) |
+| `components/isa/IsaScene.tsx` + `components/isa/scene/` | **novo** · cena animada |
+| `public/isa/isa-escritorio.webp` | **novo** · cena sem os cards |
 | `components/isa/IsaAvisa.tsx` + `AvisaNotifications.tsx` | **novo** · seção ISA AVISA |
 | `components/isa/IsaStage.tsx` | **substituir** · palco com as 3 ISAs |
 | `components/isa/IsaHero.tsx` | **substituir** |

@@ -1,5 +1,6 @@
 // "Família ISA": as 3 ISAs lado a lado (textos fornecidos pela Sisloc).
 import Image from "next/image";
+import IsaScene from "./IsaScene";
 
 const FAM = [
   { num: "ISA 01 · VENDAS", t: "ISA Assistente de Vendas", p: "Sua parceira para impulsionar oportunidades, acompanhar negociações e fechar mais contratos com confiança.", img: "/isa/isa-vendas.webp", href: "#demo", more: "Ver em ação" },
@@ -16,6 +17,7 @@ export default function IsaFamily() {
           <h2 id="fam-title">Três inteligências, <em>um time completo</em> para a sua locadora</h2>
           <p className="lead">Cada ISA cuida de uma parte da operação. Juntas, elas cobrem a venda, a análise e o acompanhamento do que não pode passar despercebido.</p>
         </div>
+        <IsaScene />
         <div className="family">
           {FAM.map((f, i) => (
             <a key={f.t} className="fam rv" href={f.href} style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}>

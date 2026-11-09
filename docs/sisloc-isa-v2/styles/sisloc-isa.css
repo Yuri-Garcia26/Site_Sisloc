@@ -399,3 +399,136 @@
   .isa-swap .isa-img.out { opacity: 0; }
   .beam-up, .holo::after { display: none; }
 }
+
+/* ======================================================================
+   CENA "ISA NO ESCRITÓRIO" — cards animados por ISA sobre a foto limpa
+   Coordenadas internas em px da imagem original (1672 × 941).
+   ====================================================================== */
+.scene { position: relative; margin: 8px 0 44px; }
+.scene-box { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px; background: #1c1d20; box-shadow: 0 50px 100px -50px rgba(20,24,36,.55), 0 0 0 1px rgba(20,24,36,.06); isolation: isolate; }
+@media (max-width: 759px) { .scene-box { aspect-ratio: 4 / 5; border-radius: 20px; } }
+.stage { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; transition: transform 1.3s cubic-bezier(.65,0,.25,1); will-change: transform; }
+.stage > img { position: absolute; inset: 0; width: 1672px; height: 941px; max-width: none; display: block; user-select: none; }
+.scene-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(10,10,12,.35)); transition: opacity .8s; }
+.scene-box.focus .scene-vignette { opacity: 1; }
+.scene-dim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(260px 300px at var(--fx, 50%) var(--fy, 50%), transparent 0 60%, rgba(12,12,14,.38)); opacity: 0; transition: opacity .9s; }
+.scene-box.focus .scene-dim { opacity: 1; }
+
+/* Anel de "ativação" em volta da ISA */
+.s-ring { position: absolute; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; pointer-events: none; opacity: 0; }
+.s-ring::before, .s-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,140,50,.85); box-shadow: 0 0 30px rgba(255,140,50,.6), inset 0 0 30px rgba(255,140,50,.35); }
+.s-ring.go { animation: sRing 1.6s ease-out; }
+.s-ring.go::after { animation: sRing2 1.6s .25s ease-out both; }
+@keyframes sRing { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes sRing2 { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.8); } }
+
+/* Conectores luminosos ISA → card */
+.s-links { position: absolute; inset: 0; width: 1672px; height: 941px; pointer-events: none; overflow: visible; }
+.s-links path { fill: none; stroke: url(#sLinkGrad); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(255,140,50,.9)); opacity: 0; }
+.s-links circle { fill: #ffd2a8; filter: drop-shadow(0 0 8px #ff8a3c); opacity: 0; }
+
+/* Cards (genérico) */
+.sc { position: absolute; z-index: 3; opacity: 0; pointer-events: none; font-family: var(--font); color: #1a1d26; }
+.sc.in { animation: scIn .9s cubic-bezier(.2,.9,.25,1.15) both; animation-delay: var(--dl, 0s); }
+.sc.out { animation: scOut .55s cubic-bezier(.5,0,.75,0) both; animation-delay: var(--dlo, 0s); }
+@keyframes scIn {
+  0% { opacity: 0; transform: translate(var(--fromx, 0), var(--fromy, 30px)) scale(.6) rotate(var(--rot0, -6deg)); filter: blur(14px) brightness(1.6); clip-path: inset(0 0 100% 0 round 22px); }
+  45% { opacity: 1; filter: blur(2px) brightness(1.25); clip-path: inset(0 0 0 0 round 22px); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg)); filter: none; clip-path: inset(0 0 0 0 round 22px); }
+}
+@keyframes scOut { to { opacity: 0; transform: translate(0, -26px) scale(.92) rotate(var(--rot, 0deg)); filter: blur(10px); } }
+.sc.in .float { animation: scFloat 5s 1s ease-in-out infinite; }
+@keyframes scFloat { 50% { transform: translateY(-7px); } }
+
+.card-w { position: relative; background: rgba(255,255,255,.96); border-radius: 22px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.6) inset; overflow: hidden; }
+.card-w::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,210,170,.6) 48%, rgba(255,255,255,.2) 52%, transparent 70%); transform: translateX(-130%); pointer-events: none; }
+.sc.in .card-w::after { animation: sheenOnce 1.2s calc(var(--dl, 0s) + .55s) ease-out both; }
+@keyframes sheenOnce { to { transform: translateX(130%); } }
+
+/* Pílula do nome (laranja com brilho) */
+.pill-s { display: flex; align-items: center; gap: 16px; height: 62px; padding: 0 26px 0 8px; border-radius: 18px; background: linear-gradient(180deg, #ff8c2e, #f26b1d 60%, #e0560f); color: #fff; font-size: 30px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 0 0 2px rgba(255,170,100,.55), 0 0 40px rgba(255,120,30,.75), 0 16px 30px -12px rgba(0,0,0,.6); }
+.pill-s .ic { width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,.18); }
+.sc.in .pill-s { animation: pillGlow 2.6s 1s ease-in-out infinite; }
+@keyframes pillGlow { 50% { box-shadow: 0 0 0 2px rgba(255,190,130,.8), 0 0 60px rgba(255,120,30,.95), 0 16px 30px -12px rgba(0,0,0,.6); } }
+
+/* Vendas */
+.c-pdf { width: 228px; height: 232px; display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; }
+.c-pdf b { font-size: 31px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.pdf-ic { position: relative; width: 92px; height: 110px; }
+.pdf-ic .doc { position: absolute; inset: 0; border-radius: 10px; border: 5px solid #e3262c; background: #fff; clip-path: polygon(0 0, 70% 0, 100% 22%, 100% 100%, 0 100%); }
+.pdf-ic .fold { position: absolute; right: 0; top: 0; width: 30%; height: 22%; background: #e3262c; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.pdf-ic .tag { position: absolute; left: -10px; right: -2px; top: 54px; height: 34px; border-radius: 6px; background: #e3262c; color: #fff; font-size: 24px; font-weight: 800; display: grid; place-items: center; }
+.pdf-ic .scan { position: absolute; left: -4px; right: -4px; height: 4px; top: 0; background: #ff9a3c; box-shadow: 0 0 14px #ff9a3c; opacity: 0; }
+.sc.in .pdf-ic .scan { animation: pdfScan 1.4s calc(var(--dl, 0s) + .7s) ease-in-out 2 both; }
+@keyframes pdfScan { 0% { top: 4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 104px; opacity: 0; } }
+.c-contact { width: 178px; height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+.c-contact .av { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #8b8f99 0 26%, transparent 27%), radial-gradient(ellipse at 50% 100%, #3fb950 0 46%, transparent 47%); background-color: #eef0f3; flex: none; }
+.c-contact .ln { flex: 1; display: grid; gap: 8px; }
+.c-contact .ln i { display: block; height: 9px; border-radius: 5px; background: #d9dce2; width: 0; }
+.sc.in .c-contact .ln i { animation: lnGrow .6s calc(var(--dl, 0s) + .6s) ease-out forwards; }
+.sc.in .c-contact .ln i:nth-child(2) { animation-delay: calc(var(--dl, 0s) + .8s); }
+@keyframes lnGrow { to { width: var(--w); } }
+.wa-badge { width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 0 0 4px #fff, 0 10px 20px -6px rgba(0,0,0,.5); }
+.sc.in .wa-badge { animation: waPop 1.6s calc(var(--dl, 0s) + .4s) ease-out 2; }
+@keyframes waPop { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.95); } 45% { transform: scale(1.05); } }
+
+/* Analista */
+.c-kpi { width: 160px; height: 174px; padding: 16px 16px 12px; }
+.sc small, .sc strong { white-space: nowrap; }
+.c-kpi small, .c-ar small, .c-fat small { font-size: 17px; color: #2a2d36; font-weight: 500; display: block; }
+.c-kpi strong { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.c-kpi .up { color: #e3262c; font-size: 18px; font-weight: 700; }
+.bars-s { display: flex; align-items: flex-end; gap: 6px; height: 58px; margin-top: 8px; }
+.bars-s i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(0deg, #f26b1d, #ff9a3c); height: var(--h); transform: scaleY(0); transform-origin: bottom; }
+.bars-s i:nth-child(1) { background: #ffd9b8; } .bars-s i:nth-child(2) { background: #ffc08a; } .bars-s i:nth-child(3) { background: #ffa65c; }
+.sc.in .bars-s i { animation: barIn .7s calc(var(--dl, 0s) + .5s + var(--b, 0s)) cubic-bezier(.2,.9,.3,1.2) forwards; }
+@keyframes barIn { to { transform: scaleY(1); } }
+.c-ar { width: 192px; height: 178px; padding: 14px 16px 12px; }
+.c-ar strong { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.c-ar .row-d { display: flex; align-items: center; gap: 12px; }
+.c-ar svg.donut-s { width: 62px; height: 62px; transform: rotate(-90deg); flex: none; }
+.donut-s circle { fill: none; stroke-width: 12; stroke-dasharray: 0 200; }
+.sc.in .donut-s circle { animation: dn 1s calc(var(--dl, 0s) + .5s + var(--b, 0s)) ease-out forwards; }
+@keyframes dn { to { stroke-dasharray: var(--len) 200; } }
+.c-ar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 14px; color: #2a2d36; }
+.c-ar li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.c-ar li i { width: 11px; height: 11px; border-radius: 50%; }
+.c-fat { width: 188px; height: 126px; padding: 14px 16px 10px; }
+.c-fat small { font-size: 15px; font-weight: 600; }
+.c-fat .bars-s { height: 58px; gap: 9px; margin-top: 8px; }
+.c-fat .bars-s i:first-child { background: #e6e6e8; }
+.c-fat .mo { display: flex; justify-content: space-between; font-size: 11px; color: #777; margin-top: 4px; padding: 0 2px; }
+
+/* AVISA */
+.c-wamsg { width: 232px; padding: 22px 18px 10px 24px; background: linear-gradient(180deg, #f2fbe9, #e3f6d6); border-radius: 22px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); font-size: 17px; line-height: 1.32; color: #1e2a1c; min-height: 140px; }
+.c-wamsg .t { display: block; min-height: 92px; }
+.c-wamsg .tm { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 14px; color: #6d7a6a; }
+.c-wamsg .tm svg { color: #34b7f1; }
+.c-wamsg .caret2::after { content: "▍"; color: #25d366; animation: blink 1s steps(1) infinite; }
+.wa-big { width: 68px; height: 68px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 0 0 5px #fff, 0 0 30px rgba(37,211,102,.7); }
+.c-row { width: 216px; height: 68px; display: flex; align-items: center; gap: 14px; padding: 0 14px; }
+.c-row .rb { flex: 1; min-width: 0; }
+.c-row small { display: block; font-size: 15px; color: #2a2d36; font-weight: 500; }
+.c-row strong { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.c-row .chev { color: #f26b1d; font-size: 26px; font-weight: 700; }
+.c-row .warn { width: 42px; height: 38px; flex: none; }
+.sc.in .c-row .warn { animation: warnBlink 1.2s calc(var(--dl, 0s) + .6s) ease-in-out 3; }
+@keyframes warnBlink { 50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(242,107,29,.9)); } }
+
+/* Seletor abaixo da cena */
+.scene-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.scene-tabs button { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; transition: border-color .3s, color .3s; }
+.scene-tabs button i { width: 9px; height: 9px; border-radius: 50%; background: #d4d0cb; transition: background .3s, box-shadow .3s; }
+.scene-tabs button[aria-selected="true"] { border-color: rgba(242,107,29,.6); color: var(--brand-strong); }
+.scene-tabs button[aria-selected="true"] i { background: #f26b1d; box-shadow: 0 0 0 4px rgba(242,107,29,.18); }
+.scene-tabs button .pg { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, #ffc27a, #f26b1d); }
+.scene .tag-illus { display: block; text-align: center; margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { transition: none; }
+  .sc.in, .sc.out { animation: none; }
+  .sc.in { opacity: 1; }
+  .sc.out { opacity: 0; }
+  .bars-s i, .c-contact .ln i { transform: none !important; width: var(--w) !important; }
+  .donut-s circle { stroke-dasharray: var(--len) 200 !important; }
+}
