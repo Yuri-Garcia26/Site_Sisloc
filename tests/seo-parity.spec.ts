@@ -266,29 +266,28 @@ test('mapa mantém todos os pontos em um traço único', async ({ page }) => {
   expect(hot).toBeGreaterThan(50);
 });
 
-test('painel do ERP passa pelos exemplos e acende um módulo por vez', async ({ page }) => {
+test('cards ERP, Gestão Estratégica e Rotas animam; os demais seguem iguais', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('#graficos')).toHaveCount(0);
-  const dash = page.locator('.b-erp .edash');
-  await dash.scrollIntoViewIfNeeded();
-  await expect(dash).toHaveAttribute('data-view', '1', { timeout: 8000 });
-  await expect(page.locator('#mods span.lit')).toHaveCount(1);
-  await expect(page.locator('#mods span.lit')).toHaveText('Manutenção');
-  await page.locator('#mods span', { hasText: 'Financeiro' }).hover();
-  await expect(dash).toHaveAttribute('data-view', '2');
-  await expect(dash.locator('.ed-mod')).toHaveText('Financeiro');
-  for (let k = 0; k < 6; k++) {
-    const ys = await dash.evaluate((el) =>
-      (el.querySelector('.ed-ln')!.getAttribute('d') ?? '')
-        .match(/-?\d+(\.\d+)?/g)!
-        .map(Number)
-        .filter((_, i) => i % 2 === 1),
-    );
-    expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
-    expect(Math.max(...ys)).toBeLessThanOrEqual(150);
-    await page.waitForTimeout(150);
-  }
+  await expect(page.locator('#solucoes .sx-card')).toHaveCount(3);
+  await expect(page.locator('#solucoes .bento > .card')).toHaveCount(3);
+  await expect(page.locator('#sx-mods span')).toHaveCount(12);
+  const erp = page.locator('#sx-erp');
+  await erp.scrollIntoViewIfNeeded();
+  await expect(page.locator('#sx-fCli')).toHaveText('Construtora Alfa', { timeout: 6000 });
+  await expect(page.locator('#sx-mods span.sx-on')).toHaveText('Locação', { timeout: 12000 });
+  await expect(page.locator('#sx-crumb')).toHaveText('Contrato');
+  const ge = page.locator('#sx-ge');
+  await ge.scrollIntoViewIfNeeded();
+  await expect(page.locator('#sx-geAp')).toHaveText('16', { timeout: 4000 });
+  const rt = page.locator('#sx-rt');
+  await rt.scrollIntoViewIfNeeded();
+  await expect(page.locator('#sx-etaV')).toHaveText('Chegou', { timeout: 9000 });
+  const box = await page.locator('#sx-map').boundingBox();
+  const dot = await page.locator('#sx-tDot').boundingBox();
+  expect(dot!.x).toBeGreaterThan(box!.x - 20);
+  expect(dot!.x).toBeLessThan(box!.x + box!.width);
 });
 
 test('demo da ISA não duplica mensagens ao trocar de situação', async ({ page }) => {
