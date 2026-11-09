@@ -1,57 +1,58 @@
 'use client';
 
-// "Veja a ISA em ação": quatro situações escolhíveis e um celular com a conversa simulada.
-// Começa sozinha quando entra na tela e avança até o usuário escolher uma situação.
+// Demonstração de uma ISA no WhatsApp: temas escolhíveis à esquerda e um celular com a conversa simulada.
+// Começa sozinha quando entra na tela e avança até o usuário escolher um tema.
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { createIsaDemo } from './demoEngine';
 
-const STEPS = [
-  {
-    num: '01 · RELATÓRIO',
-    t: 'Visão 360º do cliente',
-    p: 'Faturamento, contratos, equipamentos locados, situação financeira e histórico comercial em um relatório só.',
-  },
-  {
-    num: '02 · PROSPECÇÃO',
-    t: 'Geolocalização',
-    p: 'Clientes, obras e prospects em um raio de até 10 km de onde você está, com o caminho pelo GPS.',
-  },
-  {
-    num: '03 · VISÃO COMPUTACIONAL',
-    t: 'Foto vira cadastro',
-    p: 'Fotografe a placa da obra ou um cartão de visitas e a ISA cadastra o prospect no Sisloc.',
-  },
-  {
-    num: '04 · PROPOSTAS',
-    t: 'Proposta pelo WhatsApp',
-    p: 'A proposta de locação é montada na conversa, integrada ao Sisloc ERP e ao CRM, e chega em PDF.',
-  },
-];
+export type DemoStep = { num: string; t: string; p: string };
 
-export default function IsaDemo() {
+type IsaDemoProps = {
+  id: string;
+  /** Prefixo dos ids dos temas (ex.: "st" gera st-0, st-1...). */
+  stepId: string;
+  eyebrow: string;
+  title: ReactNode;
+  lead: ReactNode;
+  steps: DemoStep[];
+  /** Sem cenários, usa os da ISA Assistente de Vendas embutidos no demoEngine. */
+  scenarios?: unknown[];
+  chatName: string;
+  avatar: string;
+  extra?: ReactNode;
+};
+
+export default function IsaDemo({
+  id,
+  stepId,
+  eyebrow,
+  title,
+  lead,
+  steps,
+  scenarios,
+  chatName,
+  avatar,
+  extra,
+}: IsaDemoProps) {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => (root.current ? createIsaDemo(root.current) : undefined), []);
+  useEffect(() => (root.current ? createIsaDemo(root.current, scenarios) : undefined), [scenarios]);
 
   return (
-    <section className="demo-sec grid-bg" id="demo" aria-labelledby="demo-title">
+    <section className="demo-sec grid-bg" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap" ref={root}>
         <div className="sec-head rv" style={{ marginBottom: 0 }}>
-          <span className="eyebrow" data-scramble style={{ color: '#ffb27a' }}>
-            ISA Assistente de Vendas em ação
+          <span className="eyebrow" data-scramble>
+            {eyebrow}
           </span>
-          <h2 id="demo-title" style={{ color: '#fff' }}>
-            Uma consultora comercial <em style={{ color: '#ff9a3c' }}>dentro do seu WhatsApp</em>
-          </h2>
-          <p className="lead">
-            Escolha uma situação e veja como a ISA responde com os dados do Sisloc, por texto ou
-            áudio.
-          </p>
+          <h2 id={`${id}-title`}>{title}</h2>
+          <p className="lead">{lead}</p>
+          {extra}
         </div>
         <div className="demo">
           <div>
-            <div className="steps" role="tablist" aria-label="Situações da demonstração">
-              {STEPS.map((s, i) => (
+            <div className="steps" role="tablist" aria-label={`Temas: ${eyebrow}`}>
+              {steps.map((s, i) => (
                 <button
                   key={s.t}
                   className="step"
@@ -59,7 +60,7 @@ export default function IsaDemo() {
                   type="button"
                   aria-selected={i === 0}
                   data-s={i}
-                  id={`st-${i}`}
+                  id={`${stepId}-${i}`}
                 >
                   <span className="num">{s.num}</span>
                   <h3>{s.t}</h3>
@@ -68,18 +69,18 @@ export default function IsaDemo() {
                 </button>
               ))}
             </div>
-            <p className="step-detail">{STEPS[0].p}</p>
+            <p className="step-detail">{steps[0].p}</p>
           </div>
           <div
             className="phone rv"
             role="img"
-            aria-label="Simulação de conversa com a ISA no WhatsApp"
+            aria-label={`Simulação de conversa com a ${chatName} no WhatsApp`}
           >
             <div className="screen">
               <div className="chat-head">
-                <Image src="/isa/isa-face.webp" width={96} height={96} alt="" />
+                <Image src={avatar} width={96} height={96} alt="" />
                 <div>
-                  <b>ISA · Sisloc</b>
+                  <b>{chatName}</b>
                   <small className="chat-status">online</small>
                 </div>
                 <span className="lock">IA</span>

@@ -72,7 +72,7 @@ export default function NeuralCanvas() {
           const q = pts[j],
             d = Math.hypot(p.x - q.x, p.y - q.y);
           if (d < D) {
-            ctx.strokeStyle = `rgba(255,154,60,${(0.22 * (1 - d / D)).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(255,114,0,${(0.22 * (1 - d / D)).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -90,7 +90,7 @@ export default function NeuralCanvas() {
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
-        ctx.fillStyle = p.hot ? 'rgba(255,154,60,.95)' : 'rgba(255,255,255,.55)';
+        ctx.fillStyle = p.hot ? 'rgba(255,114,0,.95)' : 'rgba(255,255,255,.55)';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.hot ? p.r + 1 : p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -105,7 +105,7 @@ export default function NeuralCanvas() {
         const x = s.a.x + (s.b.x - s.a.x) * s.t,
           y = s.a.y + (s.b.y - s.a.y) * s.t;
         ctx.fillStyle = '#ffc27a';
-        ctx.shadowColor = '#ff9a3c';
+        ctx.shadowColor = '#ff7200';
         ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.arc(x, y, 2.2, 0, Math.PI * 2);

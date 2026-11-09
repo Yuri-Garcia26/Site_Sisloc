@@ -13,7 +13,7 @@ const NODES = [
     p: 'Interpreta o pedido, lê imagens e decide o que consultar.',
     tags: ['linguagem natural', 'visão computacional'],
     core: true,
-    stroke: '#ff9a3c',
+    stroke: '#ff7200',
     icon: (
       <>
         <path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2" />
@@ -26,7 +26,7 @@ const NODES = [
     p: 'Busca os dados no ERP e registra no CRM o que precisar.',
     tags: ['Sisloc ERP', 'Força de Vendas'],
     core: false,
-    stroke: '#c2410c',
+    stroke: '#ff7200',
     icon: (
       <>
         <ellipse cx="12" cy="5" rx="8" ry="3" />
@@ -39,7 +39,7 @@ const NODES = [
     p: 'Relatório, rota, cadastro ou proposta, de volta na conversa.',
     tags: ['relatório', 'rota GPS', 'PDF'],
     core: false,
-    stroke: '#c2410c',
+    stroke: '#ff7200',
     icon: (
       <>
         <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />

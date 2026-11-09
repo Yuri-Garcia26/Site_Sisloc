@@ -109,8 +109,8 @@ export default function HeroPanel() {
           <svg viewBox="0 0 300 70" preserveAspectRatio="none">
             <defs>
               <linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#f26b1d" stopOpacity=".28" />
-                <stop offset="1" stopColor="#f26b1d" stopOpacity="0" />
+                <stop offset="0" stopColor="#ff7200" stopOpacity=".28" />
+                <stop offset="1" stopColor="#ff7200" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path
@@ -122,10 +122,10 @@ export default function HeroPanel() {
               className="line"
               d="M0 52 L27 48 L54 50 L81 41 L108 44 L136 35 L163 37 L190 28 L218 30 L245 21 L272 18 L300 10"
               fill="none"
-              stroke="#f26b1d"
+              stroke="#ff7200"
               strokeWidth="2.2"
             />
-            <circle cx="296" cy="11" r="4" fill="#c2410c" />
+            <circle cx="296" cy="11" r="4" fill="#ff7200" />
           </svg>
         </div>
         <div className="rows">

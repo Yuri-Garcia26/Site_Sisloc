@@ -15,8 +15,8 @@ const FAM = [
     t: 'ISA Analista de Dados',
     p: 'Transforma dados em insights valiosos para apoiar decisões, otimizar recursos e gerar resultados.',
     img: '/isa/isa-analista.webp',
-    href: '#contato',
-    more: 'Quero conhecer',
+    href: '#demo-dados',
+    more: 'Ver em ação',
   },
   {
     num: 'ISA 03 · AVISA',

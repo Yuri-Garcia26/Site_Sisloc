@@ -31,7 +31,7 @@ function MapLogo({
   return (
     <image
       className={className}
-      href="/logos/sisloc-s.png"
+      href="/logos/sisloc-selo.png"
       x={x - size / 2}
       y={y - size / 2}
       width={size}
@@ -109,7 +109,7 @@ export default function BrazilMap() {
             <defs>
               <linearGradient id="arcGrad" x1="0" x2="1">
                 <stop offset="0" stopColor="#fff" stopOpacity=".9" />
-                <stop offset="1" stopColor="#ff9a3c" stopOpacity=".9" />
+                <stop offset="1" stopColor="#ff7200" stopOpacity=".9" />
               </linearGradient>
             </defs>
             <g>

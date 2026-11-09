@@ -128,7 +128,7 @@ const TABS: [Key, string][] = [
   ['car', 'CAR'],
   ['fat', 'Faturamento'],
 ];
-const COLORS = ['#f26b1d', '#ffc27a', '#141824', '#c9ced8'];
+const COLORS = ['#ff7200', '#ffc27a', '#322b2a', '#c9ced8'];
 const W = 640,
   H = 270,
   PL = 44,
@@ -422,8 +422,8 @@ export default function GestaoCharts() {
               >
                 <defs>
                   <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor="#f26b1d" stopOpacity=".25" />
-                    <stop offset="1" stopColor="#f26b1d" stopOpacity="0" />
+                    <stop offset="0" stopColor="#ff7200" stopOpacity=".25" />
+                    <stop offset="1" stopColor="#ff7200" stopOpacity="0" />
                   </linearGradient>
                   <clipPath id="lcClip">
                     <rect x="44" y="16" width="582" height="224" />

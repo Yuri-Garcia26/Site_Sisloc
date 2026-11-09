@@ -4,7 +4,7 @@
 // Código DOM imperativo de propósito: controla tempos, digitação e animações de cada cenário.
 // DADOS FICTÍCIOS — apenas para demonstração.
 
-export function createIsaDemo(root: HTMLElement) {
+export function createIsaDemo(root: HTMLElement, scenarios?) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const timers = [];
   function later(fn, ms) {
@@ -31,7 +31,7 @@ export function createIsaDemo(root: HTMLElement) {
     const d = new Date();
     return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
-  const SC = [
+  const SC = scenarios ?? [
     [
       {
         u:
@@ -50,7 +50,7 @@ export function createIsaDemo(root: HTMLElement) {
         u: '<div style="display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Localização atual</b></div>Tem cliente ou obra perto de mim?',
       },
       {
-        i: '<div class="c-head">Num raio de 10 km <small>GEOLOCALIZAÇÃO</small></div><div class="minimap" id="mm"><svg viewBox="0 0 300 150" preserveAspectRatio="none"><g stroke="#2a3144" stroke-width="5" fill="none"><path d="M0 40 L300 55"/><path d="M0 110 L300 95"/><path d="M70 0 L90 150"/><path d="M210 0 L190 150"/><path d="M0 0 L300 150" stroke-width="3"/></g><circle cx="150" cy="75" r="62" fill="none" stroke="rgba(255,154,60,.35)" stroke-dasharray="4 4"/></svg><div class="radar"></div><span class="me-dot"></span></div><div class="legend-m"><span><i style="background:#4ade80"></i>3 clientes</span><span><i style="background:#ff9a3c"></i>2 obras novas</span><span><i style="background:#7dd3fc"></i>4 prospects</span></div><div class="list-m"><div><span>Obra Residencial Ipê</span><span>1,8 km</span></div><div><span>Cliente Andaimes Norte</span><span>3,2 km</span></div></div><a class="c-btn" href="#demo">Abrir rota no GPS →</a>',
+        i: '<div class="c-head">Num raio de 10 km <small>GEOLOCALIZAÇÃO</small></div><div class="minimap" id="mm"><svg viewBox="0 0 300 150" preserveAspectRatio="none"><g stroke="#2a3144" stroke-width="5" fill="none"><path d="M0 40 L300 55"/><path d="M0 110 L300 95"/><path d="M70 0 L90 150"/><path d="M210 0 L190 150"/><path d="M0 0 L300 150" stroke-width="3"/></g><circle cx="150" cy="75" r="62" fill="none" stroke="rgba(255,114,0,.35)" stroke-dasharray="4 4"/></svg><div class="radar"></div><span class="me-dot"></span></div><div class="legend-m"><span><i style="background:#4ade80"></i>3 clientes</span><span><i style="background:#ff7200"></i>2 obras novas</span><span><i style="background:#7dd3fc"></i>4 prospects</span></div><div class="list-m"><div><span>Obra Residencial Ipê</span><span>1,8 km</span></div><div><span>Cliente Andaimes Norte</span><span>3,2 km</span></div></div><a class="c-btn" href="#demo">Abrir rota no GPS →</a>',
         card: true,
         map: true,
       },

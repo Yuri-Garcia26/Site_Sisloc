@@ -13,7 +13,7 @@ const address = {
 const identity = {
   name: company.name,
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/logos/sisloc-orange.png`,
+  logo: `${SITE_URL}/logos/sisloc-logo.png`,
   telephone: company.phone.e164,
   address,
   foundingDate: String(company.foundingYear),

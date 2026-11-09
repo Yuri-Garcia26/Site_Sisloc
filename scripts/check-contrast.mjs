@@ -1,15 +1,14 @@
 const PAIRS = [
-  ['Botão primário: branco sobre brand-strong', '#ffffff', '#c2410c'],
-  ['Botão escuro: branco sobre navy', '#ffffff', '#141824'],
-  ['Eyebrow: brand-strong sobre branco', '#c2410c', '#ffffff'],
+  ['Botão primário: branco sobre laranja #ff7200', '#ffffff', '#ff7200'],
+  ['Texto laranja #ff7200 sobre branco', '#ff7200', '#ffffff'],
+  ['Texto laranja #ff7200 sobre surface', '#ff7200', '#f7f6f4'],
+  ['Texto laranja #ff7200 sobre cinza #322b2a', '#ff7200', '#322b2a'],
+  ['Selo exclusivo: ink sobre laranja', '#1a1d26', '#ff7200'],
+  ['Botão escuro: branco sobre cinza', '#ffffff', '#322b2a'],
   ['Texto: ink-soft sobre branco', '#4b5160', '#ffffff'],
-  ['Texto: ink-soft sobre surface', '#4b5160', '#f7f6f4'],
-  ['Título: ink sobre âmbar do hero', '#1a1d26', '#ff9a3c'],
-  ['Texto do hero: ink-soft sobre pêssego', '#4b5160', '#ffe0b8'],
-  ['Texto do CTA: on-dark sobre navy', '#eef0f5', '#141824'],
-  ['Footer: slate-200 sobre navy', '#e2e8f0', '#141824'],
-  ['Barra ISA: âmbar sobre navy', '#ffb27a', '#141824'],
-  ['Selo NOVIDADE: branco sobre brand-strong', '#ffffff', '#c2410c'],
+  ['Texto do CTA: on-dark sobre cinza', '#f3efee', '#322b2a'],
+  ['Texto suave: on-dark-soft sobre cinza', '#c9c1bf', '#322b2a'],
+  ['Texto suave: on-dark-soft sobre cinza claro', '#c9c1bf', '#3d3534'],
 ];
 
 const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);

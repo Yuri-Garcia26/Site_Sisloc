@@ -128,7 +128,7 @@ export default function WhatsAppBox() {
         >
           <path d="M15 18l-6-6 6-6" />
         </svg>
-        <Image src="/isa/isa-face.webp" width={96} height={96} alt="" />
+        <Image src={p.face} width={96} height={96} alt="" />
         <div>
           <b>{p.waName}</b>
           <small className={typing ? 'typing-st' : undefined}>

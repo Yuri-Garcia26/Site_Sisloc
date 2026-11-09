@@ -15,6 +15,7 @@ export type Persona = {
   speechRest: string;
   waName: string;
   img: string;
+  face: string;
   exclusive?: boolean;
   chat: ChatMsg[];
 };
@@ -29,6 +30,7 @@ export const PERSONAS: Persona[] = [
     speechRest: 'Me mande um áudio, uma foto ou sua localização.',
     waName: 'ISA · Assistente de Vendas',
     img: '/isa/isa-vendas.webp',
+    face: '/isa/isa-face.webp',
     chat: [
       { from: 'user', audio: '0:07' },
       {
@@ -48,6 +50,7 @@ export const PERSONAS: Persona[] = [
     speechRest: 'Pergunte qualquer indicador da sua locadora.',
     waName: 'ISA · Analista de Dados',
     img: '/isa/isa-analista.webp',
+    face: '/isa/isa-analista-face.webp',
     chat: [
       { from: 'user', text: 'Como ficou a ocupação da frota em outubro?' },
       {
@@ -67,6 +70,7 @@ export const PERSONAS: Persona[] = [
     speechRest: 'Eu aviso antes de você precisar perguntar.',
     waName: 'ISA AVISA',
     img: '/isa/isa-avisa.webp',
+    face: '/isa/isa-avisa-face.webp',
     exclusive: true,
     chat: [
       {

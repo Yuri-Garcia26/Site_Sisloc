@@ -11,7 +11,7 @@ export default function IntegrationStrip() {
               height="18"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#c2410c"
+              stroke="#ff7200"
               strokeWidth="2"
             >
               <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -28,7 +28,7 @@ export default function IntegrationStrip() {
               height="18"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#c2410c"
+              stroke="#ff7200"
               strokeWidth="2"
             >
               <path d="M3 4h18l-7 8v6l-4 2v-8Z" />

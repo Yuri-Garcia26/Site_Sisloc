@@ -2,10 +2,9 @@ import HomeEffects from '@/components/home/HomeEffects';
 import Advantages from '@/components/isa/Advantages';
 import HowItWorks from '@/components/isa/HowItWorks';
 import IntegrationStrip from '@/components/isa/IntegrationStrip';
-import IsaAvisa from '@/components/isa/IsaAvisa';
 import IsaFamily from '@/components/isa/IsaFamily';
 import IsaContact from '@/components/isa/IsaContact';
-import IsaDemo from '@/components/isa/IsaDemo';
+import { IsaDemoAnalista, IsaDemoAvisa, IsaDemoVendas } from '@/components/isa/IsaDemos';
 import IsaEffects from '@/components/isa/IsaEffects';
 import IsaHero from '@/components/isa/IsaHero';
 import RoutineSection from '@/components/isa/RoutineSection';
@@ -56,10 +55,11 @@ export default function IsaPage() {
       <IsaHero />
       <IntegrationStrip />
       <IsaFamily />
+      <IsaDemoVendas />
       <RoutineSection />
-      <IsaDemo />
-      <IsaAvisa />
+      <IsaDemoAnalista />
       <HowItWorks />
+      <IsaDemoAvisa />
       <Advantages />
       <IsaContact />
       <HomeEffects />

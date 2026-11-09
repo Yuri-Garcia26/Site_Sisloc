@@ -67,7 +67,7 @@ export default function Advantages() {
                   height="26"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#c2410c"
+                  stroke="#ff7200"
                   strokeWidth="2"
                   strokeLinecap="round"
                 >

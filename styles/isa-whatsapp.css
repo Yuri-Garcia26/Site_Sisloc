@@ -32,13 +32,6 @@
 /* Fundo com padrão sutil de pontos, como o papel de parede padrão do WhatsApp. */
 .phone .chat-body {
   background-color: var(--wa-bg);
-  background-image:
-    radial-gradient(rgba(84, 101, 111, 0.09) 1px, transparent 1.4px),
-    radial-gradient(rgba(84, 101, 111, 0.06) 1px, transparent 1.4px);
-  background-position:
-    0 0,
-    9px 9px;
-  background-size: 18px 18px;
 }
 
 .phone .msg-u,
@@ -151,4 +144,235 @@
 }
 .phone .chat-input .mic {
   background: var(--wa-green);
+}
+
+/* Papel de parede com desenhos leves, no estilo do WhatsApp (arte própria, não a original do app). */
+.phone .chat-body,
+.wa-body {
+  background-color: var(--wa-bg, #efeae2);
+  background-image: var(--wa-wallpaper);
+  background-position: 0 0;
+  background-size: 160px 160px;
+}
+
+/* Títulos das seções de demonstração sobre o fundo escuro. */
+.demo-sec .eyebrow {
+  color: var(--brand);
+}
+.demo-sec h2 {
+  color: #fff;
+}
+.demo-sec h2 em {
+  color: var(--brand);
+}
+.demo-excl {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: #1a1d26;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* Cartões das ISAs Analista de Dados e AVISA. */
+.phone .mini-bars {
+  display: grid;
+  gap: 7px;
+  padding: 10px 11px 12px;
+}
+.phone .mini-bars > div {
+  display: grid;
+  grid-template-columns: 92px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--wa-soft);
+}
+.phone .mini-bars i {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e9edef;
+}
+.phone .mini-bars em {
+  display: block;
+  width: var(--v);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc27a, var(--brand));
+  transform-origin: left;
+  animation: bar-grow 0.9s var(--ease) var(--d) both;
+}
+.phone .mini-bars b {
+  color: var(--wa-text);
+  font-size: 12px;
+  text-align: right;
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.phone .spark-card {
+  padding: 8px 11px 10px;
+}
+.phone .spark-card svg {
+  display: block;
+  width: 100%;
+  height: 90px;
+  overflow: visible;
+}
+.phone .spark-card .area {
+  fill: rgba(255, 114, 0, 0.14);
+}
+.phone .spark-card .line,
+.phone .spark-card .proj {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 400;
+  animation: spark-draw 1.4s var(--ease) both;
+}
+.phone .spark-card .proj {
+  stroke-dasharray: 5 5;
+  animation: none;
+  opacity: 0.8;
+}
+.phone .spark-card circle {
+  fill: var(--brand);
+}
+@keyframes spark-draw {
+  from {
+    stroke-dashoffset: 400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.phone .spark-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--wa-meta);
+}
+.phone .spark-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+  background: var(--brand);
+}
+.phone .spark-legend i.p {
+  background: repeating-linear-gradient(90deg, var(--brand) 0 3px, transparent 3px 6px);
+}
+.phone .alert-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px 6px;
+  background: #fff4eb;
+  font-size: 12.5px;
+  color: var(--wa-text);
+}
+.phone .alert-head small {
+  margin-left: auto;
+  color: var(--wa-meta);
+  font-family: var(--mono);
+  font-size: 9.5px;
+}
+.phone .alert-ic {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--brand);
+  animation: ding 1.6s 0.3s ease-in-out;
+}
+.phone .alert-txt {
+  margin: 0;
+  padding: 6px 11px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--wa-text);
+}
+.phone .alert-txt b,
+.phone .msg-i b {
+  color: var(--wa-text);
+}
+
+/* Caixa WhatsApp do hero no mesmo tema claro dos celulares. */
+.wa {
+  --wa-bg: #efeae2;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #efeae2;
+}
+.wa-head {
+  background: #008069;
+}
+.wa-head b {
+  color: #fff;
+}
+.wa-head small,
+.wa-head small.typing-st {
+  color: rgba(255, 255, 255, 0.85);
+}
+.wa-head .wa-ic,
+.wa-head > svg {
+  color: #fff;
+  stroke: #fff;
+}
+.wa-head img {
+  box-shadow: none;
+}
+.wa-day {
+  background: #fff;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  color: #54656f;
+}
+.wb {
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  color: #111b21;
+}
+.wb.in {
+  background: #fff;
+}
+.wb.in::before {
+  background: linear-gradient(225deg, #fff 50%, transparent 50%);
+}
+.wb.out {
+  background: #d9fdd3;
+}
+.wb.out::before {
+  background: linear-gradient(135deg, #d9fdd3 50%, transparent 50%);
+}
+.wb .meta {
+  color: #667781;
+}
+.wb b {
+  color: var(--brand);
+}
+.wb .aud .pl {
+  border-left-color: #54656f;
+}
+.wb .aud .wv span {
+  background: #54656f;
+}
+.wa-typing {
+  background: #fff;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+.wa-foot {
+  background: #f0f2f5;
+}
+.wa-field {
+  background: #fff;
+  color: #8696a0;
 }

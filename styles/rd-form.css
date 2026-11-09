@@ -230,6 +230,6 @@ details[data-lead-form][open] {
 }
 .rd-form-slot button[type='submit']:hover,
 .rd-form-slot .bricks-form__submit button:hover {
-  background: #a8380a !important;
+  background: #e66700 !important;
   transform: translateY(-1px);
 }

@@ -87,7 +87,7 @@ export default function Ecosystem() {
             <defs>
               <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#ffc27a" />
-                <stop offset="1" stopColor="#f26b1d" />
+                <stop offset="1" stopColor="#ff7200" />
               </linearGradient>
             </defs>
             {nodes.map((n) => (
@@ -102,7 +102,7 @@ export default function Ecosystem() {
           <div className="core">
             <div>
               <small>NÚCLEO</small>
-              <Image src="/logos/sisloc-white.png" alt="Sisloc" width={94} height={26} />
+              <Image src="/logos/sisloc-branco.svg" alt="Sisloc" width={90} height={26} />
               ERP
             </div>
           </div>

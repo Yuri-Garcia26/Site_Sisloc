@@ -219,7 +219,7 @@ test('header fica claro sobre o hero escuro até rolar', async ({ page }) => {
       .locator('.nav button')
       .first()
       .evaluate((el) => getComputedStyle(el).color);
-  expect(await color()).toBe('rgb(238, 240, 245)');
+  expect(await color()).toBe('rgb(243, 239, 238)');
   await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
   await expect(header).toHaveClass(/scrolled/);
   await expect(page.locator('.logo-color')).toBeVisible();
@@ -286,7 +286,7 @@ test('gráficos ficam dentro do quadro ao trocar de aba no meio da animação', 
   await charts.scrollIntoViewIfNeeded();
   await expect.poll(() => page.locator('#graficos .lc-grid line').count()).toBeGreaterThan(0);
   for (const name of ['Faturamento', 'CAR', 'Locação', 'Manutenção', 'Faturamento', 'CAR']) {
-    await page.getByRole('tab', { name }).click();
+    await page.getByRole('tab', { name, exact: true }).click();
     await page.waitForTimeout(120);
   }
   for (let k = 0; k < 8; k++) {
@@ -385,7 +385,7 @@ test('ISA v2: três ISAs no destaque, sincronizadas com o WhatsApp do hero', asy
   await expect(bars).toHaveCount(3);
   const names = ['ISA Assistente de Vendas', 'ISA Analista de Dados', 'ISA AVISA'];
   for (const [i, name] of names.entries()) {
-    await page.getByRole('tab', { name }).click();
+    await page.getByRole('tab', { name, exact: true }).click();
     await expect(bars.nth(i)).toHaveAttribute('aria-selected', 'true');
   }
   await expect(page.locator('.ihero .wa')).toHaveCount(1);
@@ -393,15 +393,15 @@ test('ISA v2: três ISAs no destaque, sincronizadas com o WhatsApp do hero', asy
   await expect(page.locator('#avisa')).toHaveCount(1);
 });
 
-test('ISA v2: grafite só na ISA; a Home mantém o azul-marinho', async ({ page }) => {
+test('cinza da marca como fundo escuro na Home e na ISA', async ({ page }) => {
   const navy = () =>
     page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--navy').trim(),
     );
   await page.goto('/');
-  expect(await navy()).toBe('#141824');
+  expect(await navy()).toBe('#322b2a');
   await page.goto('/solucoes/isa/');
-  expect(await navy()).toBe('#1c1d20');
+  expect(await navy()).toBe('#322b2a');
 });
 
 test('ISA v2: demonstração continua no estilo WhatsApp', async ({ page }) => {
@@ -417,6 +417,38 @@ test('ISA v2: demonstração continua no estilo WhatsApp', async ({ page }) => {
       .locator('#demo .chat-body .msg-u')
       .evaluate((el) => getComputedStyle(el).backgroundColor),
   ).toBe('rgb(217, 253, 211)');
+});
+
+test('ISA: uma demonstração no WhatsApp para cada uma das 3 ISAs', async ({ page }) => {
+  await page.goto('/solucoes/isa/');
+  const demos = [
+    ['#demo', 'ISA · Assistente de Vendas'],
+    ['#demo-dados', 'ISA · Analista de Dados'],
+    ['#avisa', 'ISA AVISA'],
+  ];
+  for (const [id, name] of demos) {
+    const section = page.locator(id);
+    await expect(section.locator('.step')).toHaveCount(4);
+    await expect(section.locator('.chat-head b')).toHaveText(name);
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.locator('.chat-body > *').first()).toBeVisible({ timeout: 6000 });
+    await section.locator('.step').nth(1).click();
+    await expect(section.locator('.step').nth(1)).toHaveAttribute('aria-selected', 'true');
+  }
+});
+
+test('logos oficiais em SVG no header e no footer', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#site-header .logo img').first()).toHaveAttribute('src', /sisloc.svg/);
+  await expect(page.locator('#site-footer img').first()).toHaveAttribute(
+    'src',
+    /sisloc-branco.svg/,
+  );
+  const loaded = await page
+    .locator('#site-header .logo img')
+    .first()
+    .evaluate((el) => (el as HTMLImageElement).naturalWidth);
+  expect(loaded).toBeGreaterThan(0);
 });
 
 test('configuração aprovada do hero', async ({ page }) => {

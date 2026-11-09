@@ -17,16 +17,22 @@ const MIME = {
 
 // As fotos de /images/ só existem nas versões geradas por largura: a de 1080px basta para a prévia.
 const resolve = (p) =>
-  p.split('?')[0].replace(/^\/images\/([\w-]+?)(?:-\d+)?\.(?:jpe?g|png|webp)$/, '/images/$1-1080.webp');
+  p
+    .split('?')[0]
+    .replace(/^\/images\/([\w-]+?)(?:-\d+)?\.(?:jpe?g|png|webp)$/, '/images/$1-1080.webp');
 const file = (p) => readFileSync(path.join(OUT, resolve(p).replace(/^\//, '')));
-const dataUri = (p) => `data:${MIME[path.extname(resolve(p))]};base64,${file(p).toString('base64')}`;
+const dataUri = (p) =>
+  `data:${MIME[path.extname(resolve(p))]};base64,${file(p).toString('base64')}`;
 
 let html = readFileSync(path.join(OUT, 'index.html'), 'utf8');
 
 // Prévia sem rastreamento: o GTM e o RD não carregam.
 html = html
   .replaceAll('GTM-W94NT27', 'GTM-PREVIEW')
-  .replace(/https:\/\/d335luupugsy2\.cloudfront\.net\/js\/loader-scripts\/[\w-]+\.js/g, 'data:text/javascript,');
+  .replace(
+    /https:\/\/d335luupugsy2\.cloudfront\.net\/js\/loader-scripts\/[\w-]+\.js/g,
+    'data:text/javascript,',
+  );
 
 // Imagens responsivas viram uma só versão embutida (srcSet some, inclusive dos dados do React).
 html = html
@@ -42,13 +48,18 @@ html = html
 html = html.replace(/<link rel="stylesheet" href="([^"]+)"[^>]*\/?>/g, (_, href) => {
   const css = file(href)
     .toString('utf8')
-    .replace(/url\((\.\.\/media\/[^)]+)\)/g, (__, rel) => `url(${dataUri(path.posix.join('/_next/static', rel.slice(3)))})`);
+    .replace(
+      /url\((\.\.\/media\/[^)]+)\)/g,
+      (__, rel) => `url(${dataUri(path.posix.join('/_next/static', rel.slice(3)))})`,
+    );
   return `<style>${css}</style>`;
 });
 
 // Scripts embutidos, na mesma ordem.
 html = html.replace(/<script src="(\/_next\/[^"]+)"[^>]*><\/script>/g, (_, src) => {
-  const code = file(src).toString('utf8').replace(/<\/script/gi, '<\\/script');
+  const code = file(src)
+    .toString('utf8')
+    .replace(/<\/script/gi, '<\\/script');
   return `<script>${code}</script>`;
 });
 
@@ -65,4 +76,6 @@ if (missing) throw new Error(`Recursos não embutidos: ${missing.slice(0, 3).joi
 
 mkdirSync(path.dirname(TARGET), { recursive: true });
 writeFileSync(TARGET, html);
-console.log(`${TARGET} gerado: ${(html.length / 1024 / 1024).toFixed(1)} MB, ${cache.size} imagens`);
+console.log(
+  `${TARGET} gerado: ${(html.length / 1024 / 1024).toFixed(1)} MB, ${cache.size} imagens`,
+);
