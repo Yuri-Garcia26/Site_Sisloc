@@ -53,9 +53,10 @@ export default function IsaHero() {
                 </span>
               </a>
             </div>
-            <WhatsAppBox />
           </div>
           <IsaStage />
+          {/* Depois da ISA no código: no celular aparece abaixo dela; no desktop volta para a coluna do texto (CSS). */}
+          <WhatsAppBox />
         </div>
       </PersonaProvider>
     </section>
