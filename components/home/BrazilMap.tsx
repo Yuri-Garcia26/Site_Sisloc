@@ -55,7 +55,7 @@ export default function BrazilMap() {
   }
 
   return (
-    <section className="dark slant grid-bg" id="mapa" aria-labelledby="map-title">
+    <section className="dark slant" id="mapa" aria-labelledby="map-title">
       <div className="wrap map-grid">
         <div className="rv">
           <span className="eyebrow" data-scramble>

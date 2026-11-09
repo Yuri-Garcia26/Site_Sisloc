@@ -209,28 +209,28 @@ test('header fica claro sobre o hero escuro até rolar', async ({ page }) => {
   await expect(page.locator('#site-header')).not.toHaveClass(/on-dark/);
 });
 
-test('ISA: form-isa-01 envia form_submission uma vez', async ({ page }) => {
+test('ISA: form-isa-01 é o embed do RD Station e recebe as UTMs', async ({ page }) => {
+  await page.route('https://d335luupugsy2.cloudfront.net/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `window.RDStationForms = class { constructor(id) { this.id = id; }
+        createForm() { document.getElementById(this.id).innerHTML =
+          '<form><input name="email"></form>'; } };`,
+    }),
+  );
   await page.goto('/solucoes/isa/?utm_source=google');
   await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
-  const form = page.locator('#form-isa-01');
-  await expect(form).toHaveCount(1);
-  for (const field of await form
-    .locator('input:not([type="hidden"]):not([name="website"])')
-    .all()) {
-    const name = await field.getAttribute('name');
-    await field.fill(
-      name === 'email' ? 'teste@empresa.com.br' : name === 'telefone' ? '31999990000' : 'Teste',
-    );
-  }
-  await form.locator('button[type="submit"]').click();
-  const events = await page.evaluate(() =>
-    (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
-  );
-  expect(events).toHaveLength(1);
-  expect(events[0]).toMatchObject({ form_id: 'form-isa-01', utm_source: 'google' });
+  const box = page.locator('#form-isa-01');
+  await expect(box).toHaveCount(1);
+  await box.scrollIntoViewIfNeeded();
+  await expect(
+    box.locator('#formulario-padrao-todas-as-paginas-52b3e23cc271ebbecab5 form'),
+  ).toHaveCount(1);
+  await expect(box.locator('input[name="utm_source"]')).toHaveValue('google');
 });
 
-test('ISA: sem barra lateral, sem WhatsApp flutuante e links internos', async ({
+test('ISA: sem barra lateral, WhatsApp no contato e links internos', async ({
   page,
   request,
   context,
@@ -239,6 +239,15 @@ test('ISA: sem barra lateral, sem WhatsApp flutuante e links internos', async ({
   await page.goto('/solucoes/isa/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('.btn-whatsapp-float')).toHaveCount(0);
+  await page.locator('#contato .wa-row a').click();
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
+  );
+  expect(events[0]).toMatchObject({
+    channel: 'whatsapp',
+    location: 'cta_isa',
+    page_path: '/solucoes/isa/',
+  });
   expect(await (await request.get('/llms.txt')).text()).toContain(
     'https://sisloc.com/solucoes/isa/',
   );

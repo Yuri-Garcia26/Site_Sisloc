@@ -37,7 +37,7 @@ function buildNodes(): Node[] {
 export default function Ecosystem() {
   const nodes = buildNodes();
   return (
-    <section className="dark slant grid-bg" aria-labelledby="eco-title">
+    <section className="dark slant" aria-labelledby="eco-title">
       <div className="wrap eco">
         <div className="rv">
           <span className="eyebrow" data-scramble>

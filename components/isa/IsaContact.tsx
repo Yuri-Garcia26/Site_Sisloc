@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import HeroGradient from '@/components/home/HeroGradient';
 import { PALETTE_CTA_ESCURO } from '@/components/home/palettes';
+import WhatsAppLink from '@/components/home/WhatsAppLink';
 import IsaCtaTyping from './IsaCtaTyping';
 import IsaLeadForm from './IsaLeadForm';
 
@@ -28,6 +29,9 @@ export default function IsaContact() {
             <p>
               <b>ISA:</b> <IsaCtaTyping />
             </p>
+          </div>
+          <div className="wa-row">
+            <WhatsAppLink location="cta_isa" message="Quero conhecer a ISA" />
           </div>
         </div>
         <IsaLeadForm />

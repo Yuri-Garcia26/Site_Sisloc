@@ -46,7 +46,7 @@ export default function IsaFamily() {
   };
 
   return (
-    <section className="fam-sec grid-bg" id="familia" aria-labelledby="fam-title">
+    <section className="fam-sec" id="familia" aria-labelledby="fam-title">
       <NeuralCanvas id="neural-fam" />
       <div className="fam-glow" aria-hidden="true" />
       <div className="wrap">

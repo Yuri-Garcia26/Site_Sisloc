@@ -10,6 +10,7 @@ const config = [
       'out/**',
       'docs/**',
       'dist-chrome/**',
+      'reports/**',
       'next-env.d.ts',
       'playwright-report/**',
       'test-results/**',
