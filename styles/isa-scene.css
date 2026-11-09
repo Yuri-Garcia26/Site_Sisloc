@@ -420,7 +420,7 @@
 /* Analista */
 .c-kpi {
   width: 160px;
-  height: 174px;
+  min-height: 174px;
   padding: 16px 16px 12px;
 }
 .sc small,
@@ -597,15 +597,15 @@
   animation: blink 1s steps(1) infinite;
 }
 .wa-big {
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #25d366;
   display: grid;
   place-items: center;
   box-shadow:
-    0 0 0 5px #fff,
-    0 0 30px rgba(37, 211, 102, 0.7);
+    0 8px 18px -6px rgba(0, 0, 0, 0.45),
+    0 0 26px rgba(37, 211, 102, 0.6);
 }
 .c-row {
   width: 216px;
@@ -787,4 +787,10 @@
 .routine-sec .swaps.go .swap .old,
 .routine-sec .swaps.static .swap .old {
   text-decoration-color: #ff7200;
+}
+
+/* Selo do WhatsApp da ISA AVISA: menor e encostado no canto do balão, sem cobrir o texto. */
+.wa-big svg {
+  width: 28px;
+  height: 28px;
 }
