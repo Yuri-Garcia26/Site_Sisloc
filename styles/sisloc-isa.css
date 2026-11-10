@@ -1832,17 +1832,6 @@ div.phone::before {
     filter: blur(3px);
   }
 }
-.np-x {
-  display: inline-block;
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  color: #322b2a;
-  background: #ffc27a;
-  border-radius: 99px;
-  padding: 2px 7px;
-}
 @media (max-width: 560px) {
   .nameplate {
     width: 66%;
