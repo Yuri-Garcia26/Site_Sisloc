@@ -1,0 +1,11 @@
+// Publicação de teste no Cloudflare Workers (teste-site.yuri-garciasisloc.workers.dev).
+// Uso: gere o build e a pasta reports/preview, depois rode `npx wrangler deploy`.
+{
+  "name": "teste-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./reports/preview",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
