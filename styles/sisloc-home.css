@@ -2024,6 +2024,61 @@ footer {
   font-size: 13px;
 }
 
+/* Rodapé no celular/tablet: um bloco por grupo, links lado a lado e divisórias finas.
+   Todos os links continuam no HTML (malha de links internos). */
+@media (max-width: 899px) {
+  footer {
+    padding-block: 44px 24px;
+  }
+  .f-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .f-brand {
+    padding-bottom: 22px;
+  }
+  .f-brand .logo {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .f-phone {
+    font-size: 20px;
+    margin: 2px 0 8px;
+  }
+  .f-brand > span:not(.logo) {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .f-grid .f-social {
+    margin-top: 16px;
+  }
+  .f-grid > div:not(.f-brand) {
+    padding-block: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .f-grid h2 {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .f-grid > div:not(.f-brand) ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .f-grid > div:not(.f-brand) a {
+    min-height: 34px;
+  }
+  .f-bottom {
+    margin-top: 0;
+    padding-top: 18px;
+    /* espaço para o balão do chat (fixo no canto inferior direito) */
+    padding-right: 72px;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+}
+
 /* Revelação ao rolar (o conteúdo acima da dobra já aparece pronto) */
 .rv {
   transition:
