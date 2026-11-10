@@ -383,19 +383,12 @@
   border-bottom: 1px solid #eef0f4;
   background: #fff;
 }
+/* Logo oficial (public/logos/sisloc.svg, proporção 3,45:1) */
 .sx-app-top .sx-lg {
-  display: flex;
-  align-items: center;
-  gap: calc(0.8cqw * var(--s));
-  font-weight: 800;
-  font-size: calc(1.9cqw * var(--s));
-}
-.sx-app-top .sx-lg b {
-  width: calc(2.6cqw * var(--s));
-  height: calc(2.6cqw * var(--s));
-  border-radius: calc(0.7cqw * var(--s));
-  background: linear-gradient(135deg, #ff9a4d, var(--brand));
-  display: inline-block;
+  display: block;
+  flex: none;
+  width: auto;
+  height: calc(3cqw * var(--s));
 }
 .sx-app-top .sx-crumb {
   color: var(--ink-3);

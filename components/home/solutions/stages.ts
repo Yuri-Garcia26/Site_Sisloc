@@ -6,7 +6,7 @@ export const STAGE_ERP = `<span class="sx-glow"></span>
 <div class="sx-lid"><div class="sx-screen">
 <div class="sx-app">
 <div class="sx-app-top">
-<span class="sx-lg"><b></b>Sisloc</span>
+<img class="sx-lg" src="/logos/sisloc.svg" width="104" height="30" alt="Sisloc" loading="lazy" decoding="async">
 <span class="sx-crumb">Locação / <b id="sx-crumb">Orçamento</b></span>
 <span class="sx-live">ao vivo</span>
 </div>
