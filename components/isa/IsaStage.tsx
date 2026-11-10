@@ -99,13 +99,13 @@ export default function IsaStage() {
         {PERSONAS.map((x, i) => (
           <Image
             key={x.key}
-            className={`isa-img${i === index ? ' on' : ''}${i === prev && prev !== index && run > 0 ? ' out' : ''}`}
+            className={`isa-img${i === index ? ' on' : ''}${i === index && run > 0 ? ' enter' : ''}${i === prev && prev !== index && run > 0 ? ' out' : ''}`}
             src={x.img}
             width={822}
             height={1069}
             alt=""
             priority={i === 0}
-            sizes="(min-width: 980px) 440px, 90vw"
+            sizes="(min-width: 980px) 440px, 320px"
           />
         ))}
       </div>

@@ -1471,8 +1471,11 @@ div.phone::before {
 .isa-swap .isa-img {
   opacity: 0;
 }
+/* A primeira ISA já nasce visível (é o LCP da página); a materialização fica para as trocas. */
 .isa-swap .isa-img.on {
   opacity: 1;
+}
+.isa-swap .isa-img.on.enter {
   animation: materialize 1.1s var(--ease) both;
 }
 .isa-swap .isa-img.out {

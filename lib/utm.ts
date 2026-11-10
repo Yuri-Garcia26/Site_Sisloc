@@ -5,7 +5,10 @@ const PARAMS = [
   'utm_content',
   'utm_term',
   'gclid',
+  'gbraid',
+  'wbraid',
   'fbclid',
+  'msclkid',
 ] as const;
 
 type Param = (typeof PARAMS)[number];

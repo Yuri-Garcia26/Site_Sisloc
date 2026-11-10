@@ -77,7 +77,13 @@ export default function IsaFamily() {
               style={{ '--d': `${i * 0.08}s` } as CSSProperties}
             >
               <span className="fam-art" aria-hidden="true">
-                <Image src={f.img} width={822} height={1069} alt="" sizes="200px" />
+                <Image
+                  src={f.img}
+                  width={822}
+                  height={1069}
+                  alt=""
+                  sizes="(min-width: 760px) 200px, 150px"
+                />
               </span>
               <span className="fam-txt">
                 <span className="num">{CARDS[i].num}</span>

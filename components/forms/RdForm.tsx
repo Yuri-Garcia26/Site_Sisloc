@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { loadRdForms, onRdConversion } from '@/lib/rd-forms';
-import { trackLead } from '@/lib/tracking';
+import { readUserData, trackLead, type UserData } from '@/lib/tracking';
 import { fillHiddenFields } from '@/lib/utm';
 
 export const RD_FORM_ID = 'formulario-padrao-todas-as-paginas-52b3e23cc271ebbecab5';
@@ -15,7 +15,13 @@ export function RdForm({ formId, formName }: { formId: string; formName: string 
     const element = slot.current;
     if (!element) return;
 
-    const stopListening = onRdConversion(() => trackLead(formId, formName));
+    // O e-mail e o telefone são lidos no envio: depois da conversão o RD troca o formulário pela mensagem.
+    let userData: UserData | undefined;
+    const onSubmit = (event: Event) => {
+      if (event.target instanceof HTMLFormElement) userData = readUserData(event.target);
+    };
+    element.addEventListener('submit', onSubmit, true);
+    const stopListening = onRdConversion(() => trackLead(formId, formName, userData));
     const fields = new MutationObserver(() => {
       const form = element.querySelector('form');
       if (form) fillHiddenFields(form);
@@ -38,6 +44,7 @@ export function RdForm({ formId, formName }: { formId: string; formName: string 
 
     return () => {
       stopListening();
+      element.removeEventListener('submit', onSubmit, true);
       fields.disconnect();
       viewport.disconnect();
     };

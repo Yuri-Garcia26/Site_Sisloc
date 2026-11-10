@@ -136,6 +136,49 @@ test('formulário da Home é o embed do RD Station e recebe as UTMs', async ({ p
   await expect(box.locator('input[name="utm_source"]')).toHaveValue('google');
 });
 
+test('form_submission leva event_id, e-mail e telefone para Google Ads e Meta', async ({
+  page,
+}) => {
+  // Substituto do RD: envia o formulário pelo XHR de conversão, como o embed real.
+  await page.route('https://d335luupugsy2.cloudfront.net/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `window.RDStationForms = class { constructor(id) { this.id = id; }
+        createForm() { const box = document.getElementById(this.id);
+          box.innerHTML = '<form><input type="email" name="email"><input name="personal_phone"><button>Enviar</button></form>';
+          box.querySelector('form').addEventListener('submit', (e) => { e.preventDefault();
+            const x = new XMLHttpRequest(); x.open('POST', 'https://api.rd.services/platform/conversions.json');
+            x.send('{}'); box.innerHTML = '<p>Obrigado!</p>'; }); } };`,
+    }),
+  );
+  await page.route('https://api.rd.services/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+  );
+  await page.goto('/?gbraid=abc123&utm_source=google');
+  await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
+  const box = page.locator('#form-home-apresentacao');
+  await box.scrollIntoViewIfNeeded();
+  await box.locator('input[name="email"]').fill('  Joao@Locadora.com.br ');
+  await box.locator('input[name="personal_phone"]').fill('(11) 98765-4321');
+  await box.locator('button').click();
+  await expect(box.getByText('Obrigado!')).toBeVisible();
+  // O evento sai na resposta do XHR de conversão, depois da mensagem de obrigado.
+  const formEvents = () =>
+    page.evaluate(() =>
+      (window.dataLayer ?? []).filter((item) => item.event === 'form_submission'),
+    );
+  await expect.poll(async () => (await formEvents()).length).toBe(1);
+  const events = await formEvents();
+  expect(events[0]).toMatchObject({
+    form_id: 'form-home-apresentacao',
+    user_data: { email: 'joao@locadora.com.br', phone_number: '+5511987654321' },
+    gbraid: 'abc123',
+    utm_source: 'google',
+  });
+  expect(events[0].event_id).toMatch(/^[\w-]{16,}$/);
+});
+
 test('sem botão flutuante do WhatsApp, só o chat do AZpost', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.btn-whatsapp-float')).toHaveCount(0);
