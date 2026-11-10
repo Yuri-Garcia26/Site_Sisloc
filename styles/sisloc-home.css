@@ -1143,13 +1143,16 @@ h3 {
 .card:hover .more span {
   transform: translateX(4px);
 }
+/* Mesmo rótulo dos cards animados (.sx-tag): mono, negrito e laranja. */
 .card .kicker {
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 10px;
+  color: var(--brand);
+  margin-bottom: 14px;
 }
 .card .media {
   margin-top: auto;

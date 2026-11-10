@@ -116,35 +116,22 @@
   font-size: 15px;
   line-height: 1.6;
 }
+/* "Saiba mais" igual ao dos demais cards (.card .more): texto laranja e seta simples. */
 .sx-more {
-  margin-top: 2px;
-  padding-top: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--ink);
+  gap: 6px;
+  color: var(--brand);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   text-decoration: none;
 }
 .sx-more i {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--brand-soft);
-  color: var(--brand-strong);
   font-style: normal;
-  transition:
-    transform 0.35s,
-    background 0.35s,
-    color 0.35s;
+  transition: transform 0.2s;
 }
 .sx-card:hover .sx-more i {
   transform: translateX(4px);
-  background: var(--brand);
-  color: #fff;
 }
 
 /* ===== ERP (grande) ===== */
@@ -293,6 +280,11 @@
 }
 .sx-foot-note b {
   color: var(--ink);
+}
+/* Cards pequenos: sem linha acima do "Saiba mais", como os demais. */
+.sx-card:not(.sx-b-erp) .sx-foot {
+  border-top: 0;
+  padding: 18px 26px 26px;
 }
 .sx-b-erp .sx-foot {
   padding: 20px 30px 24px;
