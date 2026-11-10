@@ -17,6 +17,12 @@ export default function IsaDemo({ persona }: { persona: DemoPersona }) {
   return (
     <div className="demo-panel" ref={root}>
       <div className="demo-intro">
+        <span className="demo-who">
+          <span className="demo-who-face" aria-hidden="true">
+            <Image src={persona.img} width={822} height={1069} alt="" sizes="96px" />
+          </span>
+          Exemplos da <b>{persona.name}</b>
+        </span>
         <h3>{persona.tagline}</h3>
         <p>{persona.intro}</p>
         {persona.exclusive && (

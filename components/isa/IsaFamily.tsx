@@ -98,7 +98,13 @@ export default function IsaFamily() {
             </button>
           ))}
         </div>
-        <div id="demo" className="demo-stage" role="tabpanel" aria-labelledby={`fam-${active}`}>
+        <div
+          id="demo"
+          className="demo-stage"
+          role="tabpanel"
+          aria-labelledby={`fam-${active}`}
+          style={{ '--tail': active } as CSSProperties}
+        >
           <IsaDemo key={persona.key} persona={persona} />
         </div>
       </div>
