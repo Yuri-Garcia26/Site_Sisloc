@@ -181,10 +181,29 @@
   color: #fff;
   font-size: 18px;
 }
+/* Celular/tablet: cards de exemplos mais compactos e rótulo legível sobre o fundo escuro
+   (laranja mais claro, negrito e menos espaçado, para não quebrar em duas linhas). */
 @media (max-width: 979px) {
+  .steps {
+    gap: 8px;
+  }
+  .steps .step {
+    min-height: 0;
+    padding: 11px 12px 12px;
+    border-radius: 12px;
+  }
+  .steps .step .num {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.05em;
+    color: #ffa257;
+  }
   .step h4 {
-    margin-bottom: 0;
-    font-size: 15px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.25;
   }
 }
 .demo-slogan {
