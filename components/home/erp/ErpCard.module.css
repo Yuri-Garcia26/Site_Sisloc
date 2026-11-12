@@ -1,0 +1,71 @@
+/* Faixa dos módulos e moldura da cena do card do ERP (paleta do site). */
+.strip {
+  overflow: hidden;
+  padding: 0 0 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.track {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: marquee 40s linear infinite;
+}
+.strip:hover .track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    translate: calc(-50% - 4px) 0;
+  }
+}
+.module {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid #e7e3de;
+  border-radius: 999px;
+  background: #fafaf9;
+  color: #4b5160;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.module svg {
+  color: #ff7200;
+}
+
+/* A cena ocupa a sobra de altura do card (no desktop o ERP tem 2 linhas do grid): etapas no topo,
+   desenho centralizado no espaço que sobra. */
+.stage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  border-top: 1px solid #e7e3de;
+  background: linear-gradient(180deg, #fffaf6, #fff0e5);
+}
+
+@media (max-width: 720px) {
+  .strip {
+    padding-bottom: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    width: auto;
+    padding: 0 20px;
+    animation: none;
+  }
+  .track > :nth-child(n + 13) {
+    display: none;
+  }
+  .strip {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

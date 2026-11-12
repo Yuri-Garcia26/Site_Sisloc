@@ -1,7 +1,6 @@
-// Motor das animações dos cards ERP, Gestão Estratégica e Gestão de Rotas (Home).
-// ERP: fluxo de uma locação (orçamento → contrato → remessa → faturamento → recebimento), sem telas.
+// Motor das animações dos cards Gestão Estratégica e Gestão de Rotas (Home).
 // Gestão Estratégica: painel de BI que anima uma vez, ao rolar. Rotas: caminhão percorrendo o mapa.
-// ERP e Rotas só animam enquanto visíveis; com "reduzir movimento" mostram o estado final.
+// Rotas só anima enquanto visível; com "reduzir movimento" mostram o estado final.
 // Os IDs e classes (sx-) vêm de stages.ts e de Solutions.tsx.
 
 type Timer = (fn: () => void, ms: number) => void;
@@ -71,37 +70,6 @@ export function createSolutions(root: HTMLElement): () => void {
       if (p < 1) frame(step);
     };
     step(t0);
-  }
-  const restart = (el: Element, cls: string) => {
-    el.classList.remove(cls);
-    void (el as HTMLElement).offsetWidth;
-    el.classList.add(cls);
-  };
-
-  /* ================= ERP: fluxo da locação ================= */
-  const erp = $('#sx-erp');
-  if (erp) {
-    const nodes = $$('#sx-flow li', erp);
-    const mods = $$('#sx-mods span[data-m]', erp);
-    const fill = $('#sx-flowFill', erp)!;
-    const cap = $('#sx-flowCap', erp)!;
-    const setStep = (i: number) => {
-      nodes.forEach((n, k) => {
-        n.classList.toggle('sx-on', k === i);
-        n.classList.toggle('sx-done', k < i);
-      });
-      mods.forEach((m) => m.classList.toggle('sx-on', Number(m.dataset.m) === i));
-      fill.style.setProperty('--p', String(i / (nodes.length - 1)));
-      $('#sx-capM', cap)!.textContent = nodes[i].dataset.mod ?? '';
-      $('#sx-capT', cap)!.textContent = nodes[i].dataset.cap ?? '';
-      restart(cap, 'sx-in');
-    };
-    if (reduced) setStep(0);
-    else
-      loop(erp, (T, next) => {
-        nodes.forEach((_, i) => T(() => setStep(i), i * 2400));
-        T(next, nodes.length * 2400);
-      });
   }
 
   /* ================= Gestão Estratégica (uma vez, ao rolar) ================= */
