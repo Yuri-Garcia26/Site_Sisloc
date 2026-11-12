@@ -652,49 +652,91 @@
   }
 }
 
-/* Seletor abaixo da cena */
+/* Seletor sobre a foto: no desktop cada botão fica em cima da sua ISA (26% · 51% · 79% da
+   largura); no celular vira uma barra compacta no topo e a câmera mostra a ISA escolhida. */
 .scene-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 18px;
+  position: absolute;
+  z-index: 5;
+  top: 18px;
+  left: 0;
+  right: 0;
+  height: 0;
 }
 .scene-tabs button {
-  position: relative;
+  position: absolute;
+  top: 0;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 18px;
+  gap: 9px;
+  height: 46px;
+  padding: 0 18px 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 99px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 15px;
+  background: rgba(26, 22, 21, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 14.5px;
   cursor: pointer;
+  white-space: nowrap;
+  transform: translateX(-50%);
   transition:
-    border-color 0.3s,
-    color 0.3s;
+    background 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s,
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.scene-tabs button i {
-  width: 9px;
-  height: 9px;
+.scene-tabs button[data-s='0'] {
+  left: 26%;
+}
+.scene-tabs button[data-s='1'] {
+  left: 51%;
+}
+.scene-tabs button[data-s='2'] {
+  left: 79%;
+}
+.scene-tabs button:hover {
+  background: rgba(26, 22, 21, 0.68);
+}
+.scene-tabs .av {
+  flex: none;
+  overflow: hidden;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #d4d0cb;
-  transition:
-    background 0.3s,
-    box-shadow 0.3s;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.scene-tabs .av img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(2.1);
+  transform-origin: 50% 9%;
+}
+.scene-tabs b {
+  font-weight: 700;
+}
+.scene-tabs .s {
+  display: none;
 }
 .scene-tabs button[aria-selected='true'] {
-  border-color: rgba(255, 114, 0, 0.6);
-  color: var(--brand-strong);
-}
-.scene-tabs button[aria-selected='true'] i {
+  border-color: rgba(255, 255, 255, 0.45);
   background: #ff7200;
-  box-shadow: 0 0 0 4px rgba(255, 114, 0, 0.18);
+  transform: translateX(-50%) translateY(-2px) scale(1.04);
+  box-shadow:
+    0 14px 32px -12px rgba(255, 114, 0, 0.85),
+    0 0 0 5px rgba(255, 114, 0, 0.22);
+}
+.scene-tabs button[aria-selected='true'] .av {
+  box-shadow: 0 0 0 2px #fff;
+}
+.scene-tabs button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 .scene-tabs button .pg {
   position: absolute;
@@ -702,12 +744,55 @@
   bottom: 0;
   height: 3px;
   width: 0;
-  background: linear-gradient(90deg, #ffc27a, #ff7200);
+  background: rgba(255, 255, 255, 0.85);
 }
-.scene .tag-illus {
-  display: block;
-  text-align: center;
-  margin-top: 10px;
+@media (max-width: 759px) {
+  .scene-tabs {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    height: auto;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    background: rgba(26, 22, 21, 0.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .scene-tabs button,
+  .scene-tabs button[data-s] {
+    position: relative;
+    left: auto;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 8px 0 4px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 13px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+  .scene-tabs button[aria-selected='true'] {
+    background: #ff7200;
+    transform: none;
+    box-shadow: 0 8px 20px -10px rgba(255, 114, 0, 0.9);
+  }
+  .scene-tabs .av {
+    width: 28px;
+    height: 28px;
+  }
+  .scene-tabs .l {
+    display: none;
+  }
+  .scene-tabs .s {
+    display: inline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
