@@ -1665,31 +1665,8 @@ h3 {
   font-size: 9px;
   fill: #fff;
 }
-.map-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  overflow: hidden;
-  margin: 28px 0;
-}
-.map-stats div {
-  background: var(--navy-2);
-  padding: 16px;
-}
-.map-stats strong {
-  display: block;
-  font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: -0.03em;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-.map-stats div > span {
-  font-size: 13px;
-  color: var(--on-dark-soft);
-  line-height: 1.35;
-  display: block;
+.map-lead {
+  margin-bottom: 32px;
 }
 
 /* ================= DEPOIMENTOS ================= */

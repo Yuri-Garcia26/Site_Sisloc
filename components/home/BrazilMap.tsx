@@ -64,37 +64,9 @@ export default function BrazilMap() {
           <h2 id="map-title">
             Estamos presentes em <em>todo o Brasil</em>
           </h2>
-          <p className="lead">
+          <p className="lead map-lead">
             São mais de 1.600 empresas, em mais de 420 cidades e em todos os estados do Brasil.
           </p>
-          <div className="map-stats">
-            <div>
-              <strong>
-                <span className="cnt" data-to="1600">
-                  1600
-                </span>
-                +
-              </strong>
-              <span>empresas clientes</span>
-            </div>
-            <div>
-              <strong>
-                <span className="cnt" data-to="420">
-                  420
-                </span>
-                +
-              </strong>
-              <span>cidades atendidas</span>
-            </div>
-            <div>
-              <strong>
-                <span className="cnt" data-to="27">
-                  27
-                </span>
-              </strong>
-              <span>estados e DF</span>
-            </div>
-          </div>
           <a className="btn btn-primary mag" href="#contato">
             Solicite uma apresentação
           </a>

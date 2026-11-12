@@ -286,10 +286,17 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(255, 114, 0, 0.5));
+  -webkit-text-fill-color: transparent;
+  /* Sem "filter" aqui: no Safari (iPhone), filter + background-clip:text apaga o texto. */
   animation:
-    wordIn 0.8s var(--ease) both,
+    ia-in 0.8s var(--ease) both,
     ia-shine 4.5s linear infinite;
+}
+@keyframes ia-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotate(2deg);
+  }
 }
 @keyframes ia-shine {
   to {
