@@ -131,6 +131,8 @@ export function initChrome() {
   document.addEventListener('keydown', onKeydown);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  // Sinal de que os ouvintes (inclusive o click_contact) já estão ativos; os testes esperam por ele.
+  document.documentElement.dataset.chrome = 'ready';
 
   return () => {
     observer.disconnect();

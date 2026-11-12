@@ -65,6 +65,7 @@ test('GTM instalado uma única vez', async ({ page }) => {
 test('click_contact dispara no WhatsApp com o nome exato', async ({ page, context }) => {
   await context.route('https://wa.me/**', (route) => route.abort());
   await page.goto('/');
+  await page.locator('html[data-chrome="ready"]').waitFor({ state: 'attached' });
   await page.locator('.wa-row a').click();
   const events = await page.evaluate(() =>
     (window.dataLayer ?? []).filter((item) => item.event === 'click_contact'),
