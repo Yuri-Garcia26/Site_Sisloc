@@ -1,8 +1,9 @@
 'use client';
 
 // "Cada negócio é único": vitrine com as 3 etapas à esquerda (a ativa se abre e mostra o progresso)
-// e um painel ilustrado à direita que troca junto. Avança sozinha com a seção na tela, sem prender
+// e a foto à direita, com um selo da etapa ativa que troca junto. Avança sozinha com a seção na tela, sem prender
 // a rolagem; clicar numa etapa escolhe ela. Com "reduzir movimento" não troca sozinha.
+import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Gem, Handshake, Layers } from 'lucide-react';
 import s from './ErpPage.module.css';
@@ -28,7 +29,6 @@ const STEPS = [
   },
 ];
 const STEP_MS = 5200;
-const d = (sec: number) => ({ '--d': `${sec}s` }) as CSSProperties;
 
 export function PinnedStory() {
   const ref = useRef<HTMLElement>(null);
@@ -96,72 +96,25 @@ export function PinnedStory() {
           </a>
         </div>
 
-        <div className={`${s.storyStage} rv`} aria-hidden="true" style={d(0.12)}>
-          <span className={s.storyBlobA} />
-          <span className={s.storyBlobB} />
-          <span className={s.storyBig}>{String(active + 1).padStart(2, '0')}</span>
-          <div key={active} className={s.storyScene}>
+        <div className={`${s.storyStage} rv`} style={{ '--d': '.12s' } as CSSProperties}>
+          <Image
+            src="/images/erp-cada-negocio.jpg"
+            alt="Profissional de locadora com capacete e colete laranja, segurando um tablet, diante de máquinas e da equipe em campo"
+            fill
+            sizes="(min-width: 980px) 600px, 100vw"
+            className={s.storyPhoto}
+          />
+          <div key={active} className={s.storyChip} aria-hidden="true">
             <span className={s.storyBadge}>
-              <Icon size={26} strokeWidth={1.7} />
+              <Icon size={22} strokeWidth={1.8} />
             </span>
-            {active === 0 && <SceneLayers />}
-            {active === 1 && <ScenePortes />}
-            {active === 2 && <SceneConsultoria />}
-            <p className={s.storyCaption}>{STEPS[active].titulo}</p>
+            <span>
+              <small>{String(active + 1).padStart(2, '0')} · Cada negócio é único</small>
+              <b>{STEPS[active].titulo}</b>
+            </span>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/* 01 · camadas de boas práticas que se encaixam */
-function SceneLayers() {
-  return (
-    <div className={s.sLayers}>
-      {['Processos', 'Controles', 'Resultados'].map((t, i) => (
-        <span key={t} style={d(0.15 + i * 0.18)}>
-          <i />
-          {t}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/* 02 · pequeno, médio e grande porte crescendo */
-function ScenePortes() {
-  return (
-    <div className={s.sPortes}>
-      {[
-        ['Pequeno', 38],
-        ['Médio', 64],
-        ['Grande', 100],
-      ].map(([t, h], i) => (
-        <span key={t} style={{ ...d(0.15 + i * 0.16), '--h': `${h}%` } as CSSProperties}>
-          <i />
-          <small>{t}</small>
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/* 03 · locadora e especialista Sisloc chegando juntos a uma solução */
-function SceneConsultoria() {
-  return (
-    <div className={s.sConsult}>
-      <span className={s.sNode} style={d(0.1)}>
-        Sua locadora
-      </span>
-      <span className={s.sLink} style={d(0.35)} />
-      <span className={`${s.sNode} ${s.sNodeOn}`} style={d(0.55)}>
-        Solução sob medida
-      </span>
-      <span className={s.sLink} style={d(0.35)} />
-      <span className={s.sNode} style={d(0.1)}>
-        Especialista Sisloc
-      </span>
-    </div>
   );
 }
