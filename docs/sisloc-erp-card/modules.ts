@@ -1,0 +1,30 @@
+import {
+  BarChart3,
+  Briefcase,
+  FileText,
+  KeyRound,
+  Package,
+  PieChart,
+  Settings2,
+  ShoppingCart,
+  TrendingUp,
+  Truck,
+  Wallet,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+
+export const MODULES: { id: string; label: string; icon: LucideIcon }[] = [
+  { id: "fiscal", label: "Fiscal", icon: FileText },
+  { id: "financeiro", label: "Financeiro", icon: Wallet },
+  { id: "controladoria", label: "Controladoria", icon: PieChart },
+  { id: "suprimentos", label: "Suprimentos", icon: Package },
+  { id: "compras", label: "Compras", icon: ShoppingCart },
+  { id: "producao", label: "Produção", icon: Settings2 },
+  { id: "comercial", label: "Comercial", icon: Briefcase },
+  { id: "vendas", label: "Vendas", icon: TrendingUp },
+  { id: "transporte", label: "Transporte", icon: Truck },
+  { id: "gerencial", label: "Gerencial", icon: BarChart3 },
+  { id: "locacao", label: "Locação", icon: KeyRound },
+  { id: "manutencao", label: "Manutenção", icon: Wrench },
+];

@@ -1,0 +1,515 @@
+.stage {
+  --o: #ff6b1a;
+  --o-l: #ffe3d1;
+  --ink: #2b211c;
+  --mu: #8a7d75;
+  --line: #f0e4da;
+  --green: #22a565;
+  --green-l: #dcf5e7;
+  --blue: #3b82f6;
+  --blue-l: #e0ecff;
+  --shadow: 0 6px 18px rgba(138, 74, 31, 0.13);
+
+  position: relative;
+  aspect-ratio: 600 / 360;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffaf6, #fff0e5);
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 360px;
+  transform-origin: 0 0;
+  font-size: 11px;
+  color: var(--ink);
+}
+.frame b { font-weight: 700; }
+.frame small { display: block; color: var(--mu); font-size: 9.5px; font-weight: 500; }
+.frame p { margin: 0; }
+
+.blobA,
+.blobB {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--o);
+  pointer-events: none;
+}
+.blobA { width: 260px; height: 260px; right: -90px; top: -80px; opacity: 0.06; }
+.blobB { width: 220px; height: 220px; left: -80px; bottom: -110px; opacity: 0.05; }
+
+.scene {
+  position: absolute;
+  inset: 0;
+  animation: fade 0.45s ease both;
+}
+
+/* ---------- Animações base (só "from": sem animação, fica no estado final) ---------- */
+.rise { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0s) both; }
+.pop { animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) both; }
+.fade { animation: fade 0.5s ease var(--d, 0s) both; }
+@keyframes rise { from { opacity: 0; translate: 0 12px; } }
+@keyframes pop { from { opacity: 0; scale: 0.8; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Barra de etapas ---------- */
+.steps {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  z-index: 5;
+}
+.step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mu);
+  cursor: pointer;
+}
+.stepDot {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f3ebe5;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+.step[data-state="on"] { color: var(--ink); }
+.step[data-state="on"] .stepDot { background: var(--o); color: #fff; box-shadow: 0 0 0 4px var(--o-l); }
+.step[data-state="done"] .stepDot { background: var(--green); color: #fff; }
+.stepBar {
+  position: absolute;
+  left: 0;
+  bottom: -13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--o);
+  animation: grow linear both;
+}
+@keyframes grow { from { width: 0; } to { width: 100%; } }
+.logo { margin-left: auto; flex: none; }
+
+/* ---------- Cena 1: contrato ---------- */
+.phone {
+  position: absolute;
+  left: 52px;
+  top: 58px;
+  width: 172px;
+  height: 330px;
+  padding: 26px 12px 0;
+  box-sizing: border-box;
+  border-radius: 26px;
+  background: #fff;
+  border: 5px solid #2f2622;
+  box-shadow: var(--shadow);
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.notch {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 46px;
+  height: 8px;
+  translate: -50% 0;
+  border-radius: 6px;
+  background: #2f2622;
+}
+.phoneTitle { font-size: 12px; font-weight: 800; }
+.phoneSub { font-size: 9px; color: var(--mu); margin-top: 2px !important; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 7px;
+  border-radius: 10px;
+  background: #fbf6f2;
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+.itemIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--o-l);
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding: 6px 2px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  font-size: 10px;
+  color: var(--mu);
+}
+.total b { color: var(--ink); font-size: 12px; }
+.signBox {
+  margin-top: 8px;
+  padding: 6px 8px 2px;
+  border-radius: 10px;
+  border: 1px dashed #e6d6ca;
+}
+.signBox svg { display: block; width: 100%; height: 34px; }
+.signature {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 0.9s ease-in-out 1.8s both;
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.signBtn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--o);
+  color: #fff;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+.signBtn > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.signBtnDone {
+  background: var(--green);
+  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) 2.6s both;
+}
+.tap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: tap 0.6s ease-out 1.65s both;
+}
+@keyframes tap {
+  from { opacity: 0.6; scale: 0; }
+  to { opacity: 0; scale: 3; }
+}
+.finger {
+  position: absolute;
+  left: 70px;
+  top: 236px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(43, 33, 28, 0.25);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  animation: finger 2s ease 0.4s both;
+}
+@keyframes finger {
+  0% { opacity: 0; translate: 60px 70px; }
+  25% { opacity: 1; translate: 60px 70px; }
+  60% { opacity: 1; translate: 0 0; scale: 1; }
+  68% { scale: 0.8; }
+  76% { scale: 1; opacity: 1; }
+  100% { opacity: 0; translate: 0 0; }
+}
+
+.client {
+  position: absolute;
+  left: 258px;
+  top: 62px;
+  width: 318px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: 11.5px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue-l);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 11px;
+}
+.bubble {
+  position: absolute;
+  max-width: 230px;
+  padding: 9px 12px !important;
+  border-radius: 14px;
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+}
+.bubbleIn { left: 258px; top: 124px; background: #fff; border-bottom-left-radius: 4px; }
+.bubbleOut { right: 24px; top: 186px; background: var(--o); color: #fff; border-bottom-right-radius: 4px; }
+
+.toast,
+.badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(138, 74, 31, 0.18);
+  font-size: 12px;
+}
+.toast { left: 318px; top: 266px; }
+.toastLow { left: auto; right: 18px; top: 304px; padding: 8px 14px 8px 8px; font-size: 11px; }
+.toastCheck {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+.badge { padding: 8px 14px 8px 8px; border-radius: 20px; font-size: 11px; }
+.badge .toastCheck { width: 24px; height: 24px; }
+
+/* ---------- Cena 2: Sisloc agindo ---------- */
+.wires { position: absolute; inset: 0; width: 600px; height: 360px; }
+.wire {
+  fill: none;
+  stroke: #f6b48a;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  animation: flow 0.7s linear infinite;
+}
+@keyframes flow { to { stroke-dashoffset: -10; } }
+
+.mini {
+  position: absolute;
+  left: 24px;
+  top: 160px;
+  width: 140px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: var(--o);
+  font-size: 12px;
+}
+.mini b { display: block; margin-top: 4px; color: var(--ink); }
+.pillGreen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--green-l);
+  color: var(--green);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.hub {
+  position: absolute;
+  left: 196px;
+  top: 161px;
+  width: 90px;
+  height: 90px;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--o);
+  opacity: 0;
+  animation: ring 1.8s ease-out infinite;
+}
+@keyframes ring {
+  from { opacity: 0.55; scale: 1; }
+  to { opacity: 0; scale: 1.9; }
+}
+.hubCore {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(255, 107, 26, 0.3), 0 0 0 6px rgba(255, 107, 26, 0.08);
+  animation: breathe 1.8s ease-in-out infinite;
+}
+@keyframes breathe { 50% { scale: 1.05; } }
+.hubLabel {
+  position: absolute;
+  left: 50%;
+  top: 102px;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--o);
+}
+
+.tasks {
+  position: absolute;
+  left: 322px;
+  top: 68px;
+  width: 258px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow);
+}
+.tasksTitle {
+  height: 26px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.tasksTitle small { display: inline; }
+.task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.task:last-child { margin-bottom: 0; }
+.taskCheck {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+.taskText { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.taskMod {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--o-l);
+  color: var(--o);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+/* ---------- Cena 3: entrega ---------- */
+.site { position: absolute; inset: 0; width: 600px; height: 360px; }
+.drive { animation: drive 1.7s cubic-bezier(0.15, 0.7, 0.25, 1) var(--d, 0s) both; }
+@keyframes drive { from { translate: -220px 0; } }
+.roadLine { animation: road 1.7s cubic-bezier(0.15, 0.7, 0.25, 1) both; }
+@keyframes road { from { stroke-dashoffset: 130; } }
+.unload { animation: unload 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0s) both; }
+@keyframes unload { from { opacity: 0; translate: -150px 0; } }
+.raise {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: raise 0.9s ease-in-out var(--d, 0s) both;
+}
+@keyframes raise { from { scale: 1 0.3; } }
+.leader { fill: none; stroke: var(--o); stroke-dasharray: 3 4; opacity: 0.6; }
+
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 140px;
+  height: 40px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: 10px;
+  line-height: 1.25;
+}
+.tag small { font-size: 8.5px; }
+.tagIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: #fff;
+}
+.tagIcon:empty::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tagIcon[data-tone="orange"] { background: var(--o-l); }
+.tagIcon[data-tone="orange"]::after { background: var(--o); }
+.tagIcon[data-tone="blue"] { background: var(--blue-l); }
+.tagIcon[data-tone="blue"]::after { background: var(--blue); }
+.tagIcon[data-tone="green"] { background: var(--green-l); }
+.tagIcon[data-tone="green"]::after { background: var(--green); }
+.tagIcon[data-tone="green"]:not(:empty) { background: var(--green); }
+.tagSwap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+  }
+}
