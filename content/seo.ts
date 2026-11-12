@@ -24,7 +24,7 @@ export const pages = {
     description:
       'Otimize o controle da sua locadora com o melhor software para locação do mercado. Gestão de frotas, contratos e faturamento num só ERP. Peça uma demonstração!',
     focusKeyword: 'erp para locadoras de equipamentos',
-    published: false,
+    published: true,
   },
   forcaDeVendas: {
     path: '/solucoes/forca-de-vendas/',

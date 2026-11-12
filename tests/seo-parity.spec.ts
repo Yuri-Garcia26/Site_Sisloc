@@ -539,6 +539,32 @@ test('menu desktop abre com transição e fecha com Esc', async ({ page }) => {
   await expect(panel).toBeHidden();
 });
 
+test('página do ERP: abas de módulos, fluxo da locação e formulário no fim', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/solucoes/sisloc-sistema-de-gestao/#modulos-gerenciais');
+  // a âncora do menu abre a aba certa
+  await expect(page.getByRole('tab', { name: 'Gerenciais, vendas e serviços' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByRole('heading', { name: 'Locação', level: 3 })).toBeVisible();
+  await page.getByRole('tab', { name: 'Financeiros e administrativos' }).click();
+  await expect(page.getByRole('heading', { name: 'Fiscal', level: 3 })).toBeVisible();
+  // fluxo: clicar numa etapa mostra o módulo dela
+  const flow = page.getByRole('button', { name: /Remessa/ });
+  await flow.scrollIntoViewIfNeeded();
+  await flow.click();
+  await expect(flow).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Entrega programada e acompanhada até a obra.')).toBeVisible();
+  // sem moldura de navegador e sem as seções da Home
+  await expect(page.getByText('sisloc.com · ERP')).toHaveCount(0);
+  await expect(page.getByText('O que dizem nossos clientes')).toHaveCount(0);
+  // formulário RD no fim, com id próprio
+  await expect(page.locator('#contato #form-erp-apresentacao')).toHaveCount(1);
+  const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(schemas.some((t) => t.includes('"FAQPage"'))).toBe(true);
+});
+
 test('404 personalizado com links de saída', async ({ page }) => {
   const response = await page.goto('/nao-existe/');
   expect(response?.status()).toBe(404);
