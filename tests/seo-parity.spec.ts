@@ -208,7 +208,12 @@ test('mapa: logo na sede e selos que surgem nas capitais', async ({ page }) => {
 
 test('logo da Sisloc no núcleo do ecossistema', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.core img[alt="Sisloc"]')).toHaveCount(1);
+  const logo = page.locator('.eco-nucleo img[alt="Sisloc"]:visible');
+  await expect(logo).toHaveCount(1);
+  await logo.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => logo.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
 });
 
 test('chip da ISA usa o avatar oficial', async ({ page }) => {
@@ -307,6 +312,23 @@ test('mapa mantém todos os pontos em um traço único', async ({ page }) => {
   const hot = await page.locator('#brazil .d.hot').count();
   expect(fixed + hot).toBe(973);
   expect(hot).toBeGreaterThan(50);
+});
+
+test('núcleo do ecossistema troca o destaque sozinho e ao passar o mouse', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const nucleo = page.locator('.eco-nucleo');
+  await nucleo.scrollIntoViewIfNeeded();
+  const pills = nucleo.locator('button:visible');
+  await expect(pills).toHaveCount(9);
+  const on = nucleo.locator('button[aria-pressed="true"]:visible');
+  const first = await on.textContent();
+  await expect(on).not.toHaveText(first!, { timeout: 4000 });
+  await nucleo.getByRole('button', { name: 'Sisloc Services' }).first().hover();
+  await expect(on).toHaveText('Sisloc Services');
+  await expect(
+    nucleo.getByText('Apps de checklist, rotas, remessa e devolução').first(),
+  ).toBeVisible();
 });
 
 test('cards ERP, Gestão Estratégica e Rotas animam; os demais seguem iguais', async ({ page }) => {

@@ -38,10 +38,6 @@
   transform-origin: center;
 }
 
-.core img {
-  margin: 5px auto 3px;
-}
-
 .isa-avatar {
   flex: none;
   width: 30px;

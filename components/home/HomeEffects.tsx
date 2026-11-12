@@ -3,7 +3,7 @@
 // Efeitos de rolagem e interação da Home, num único componente sem dependências:
 // revelação ao rolar, texto "decodificando" nos eyebrows, contadores, paralaxe das imagens,
 // brilho que segue o mouse nos cards, botões magnéticos,
-// destaque rotativo no ecossistema e nos depoimentos, funil e arcos do mapa.
+// destaque rotativo nos depoimentos, funil e arcos do mapa.
 // Tudo respeita prefers-reduced-motion. Conteúdo acima da dobra nunca fica escondido.
 import { useEffect } from 'react';
 import { whenIdle } from '@/lib/when-idle';
@@ -72,18 +72,6 @@ export default function HomeEffects() {
             fn();
           }
         };
-        const hubPulse = () => {
-          if (reduced) return;
-          const n = qs('.hub-node');
-          let k = 0;
-          intervals.push(
-            window.setInterval(() => {
-              n.forEach((x) => x.classList.remove('on'));
-              n[k % n.length]?.classList.add('on');
-              k++;
-            }, 1100),
-          );
-        };
         const rotateQuotes = () => {
           const q = qs('.quote');
           let i = 0;
@@ -147,12 +135,11 @@ export default function HomeEffects() {
             ph?.classList.add('in');
           }
           if (el.id === 'funnel') el.classList.remove('pre');
-          if (el.id === 'hub') once('hub', hubPulse);
           if (el.id === 'quotes') once('quotes', rotateQuotes);
           if (el.id === 'brazil') once('arcs', arcs);
         };
 
-        const targets = qs('.rv, .split, .stats, #funnel, #quotes, #brazil, #hub');
+        const targets = qs('.rv, .split, .stats, #funnel, #quotes, #brazil');
         if ('IntersectionObserver' in window && !reduced) {
           const io = new IntersectionObserver(
             (es) =>
