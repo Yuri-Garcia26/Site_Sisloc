@@ -318,9 +318,11 @@ test('cards ERP, Gestão Estratégica e Rotas animam; os demais seguem iguais', 
   await expect(page.locator('#sx-mods span')).toHaveCount(12);
   const erp = page.locator('#sx-erp');
   await erp.scrollIntoViewIfNeeded();
-  await expect(page.locator('#sx-fCli')).toHaveText('Construtora Alfa', { timeout: 6000 });
-  await expect(page.locator('#sx-mods span.sx-on')).toHaveText('Locação', { timeout: 12000 });
-  await expect(page.locator('#sx-crumb')).toHaveText('Contrato');
+  await expect(page.locator('#sx-flow li')).toHaveCount(5);
+  await expect(page.locator('#sx-erp .sx-laptop')).toHaveCount(0);
+  await expect(page.locator('#sx-flow li.sx-on b')).toHaveText('Contrato', { timeout: 6000 });
+  await expect(page.locator('#sx-mods span.sx-on')).toHaveText('Locação');
+  await expect(page.locator('#sx-capM')).toHaveText('Locação');
   const ge = page.locator('#sx-ge');
   await ge.scrollIntoViewIfNeeded();
   await expect(page.locator('#sx-geAp')).toHaveText('16', { timeout: 4000 });

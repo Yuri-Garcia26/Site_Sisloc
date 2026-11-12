@@ -7,9 +7,9 @@ import { ISA_PATH } from '@/content/navigation';
 import { CardToasts } from './CardFx';
 import IsaChat from './IsaChat';
 import SolutionsMotion from './solutions/SolutionsMotion';
-import { STAGE_ERP, STAGE_GE, STAGE_RT } from './solutions/stages';
+import { STAGE_GE, STAGE_RT } from './solutions/stages';
 
-// 12 módulos com ícone. data-m liga o módulo à etapa que o notebook está simulando
+// 12 módulos com ícone. data-m liga o módulo à etapa do fluxo da locação em destaque
 // (0 Comercial · 1 Locação · 2 Transporte · 3 Fiscal · 4 Financeiro); o módulo da etapa acende.
 type Mod = [string, number | undefined, string[]];
 const MODS: Mod[] = [
@@ -50,6 +50,57 @@ const MODS: Mod[] = [
     ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'],
   ],
 ];
+
+// Fluxo de uma locação no ERP (sem mostrar telas do sistema): etapa, módulo e o que acontece.
+const FLOW: [string, string, string][] = [
+  ['Orçamento', 'Comercial', 'Proposta com equipamentos, período e valores.'],
+  ['Contrato', 'Locação', 'O orçamento aprovado vira contrato, sem redigitar.'],
+  ['Remessa', 'Transporte', 'Entrega programada e acompanhada até a obra.'],
+  ['Faturamento', 'Fiscal', 'Notas e faturas geradas a partir do contrato.'],
+  ['Recebimento', 'Financeiro', 'Cobrança e baixa dos pagamentos no financeiro.'],
+];
+const modPaths = (name: string) => MODS.find(([n]) => n === name)![2];
+
+function ErpFlow() {
+  return (
+    <div className="sx-stage sx-flow-stage" aria-hidden="true">
+      <span className="sx-glow" />
+      <span className="sx-flow-k">Uma locação no Sisloc, do início ao fim</span>
+      <div className="sx-flow-wrap">
+        <span className="sx-flow-track">
+          <span className="sx-flow-fill" id="sx-flowFill" />
+        </span>
+        <ol className="sx-flow" id="sx-flow">
+          {FLOW.map(([step, mod, text], i) => (
+            <li key={step} data-f={i} data-mod={mod} data-cap={text}>
+              <span className="sx-fi">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {modPaths(mod).map((p) => (
+                    <path key={p} d={p} />
+                  ))}
+                </svg>
+                <i>{i + 1}</i>
+              </span>
+              <b>{step}</b>
+              <small>{mod}</small>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="sx-flow-cap" id="sx-flowCap">
+        <b id="sx-capM">{FLOW[0][1]}</b>
+        <span id="sx-capT">{FLOW[0][2]}</span>
+      </p>
+    </div>
+  );
+}
 
 const stage = (html: string) => (
   <div className="sx-stage" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
@@ -113,7 +164,7 @@ export default function Solutions() {
         </div>
         <div className="bento">
           <a className="sx-card sx-b-erp rv" id="sx-erp" href="/solucoes/sisloc-sistema-de-gestao/">
-            {stage(STAGE_ERP)}
+            <ErpFlow />
             <div className="sx-body">
               <div className="sx-erp-head">
                 <div>

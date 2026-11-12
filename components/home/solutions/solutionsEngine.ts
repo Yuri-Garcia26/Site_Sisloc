@@ -1,5 +1,5 @@
 // Motor das animações dos cards ERP, Gestão Estratégica e Gestão de Rotas (Home).
-// ERP: notebook simulando uma locação (orçamento → contrato → remessa → faturamento → recebimento).
+// ERP: fluxo de uma locação (orçamento → contrato → remessa → faturamento → recebimento), sem telas.
 // Gestão Estratégica: painel de BI que anima uma vez, ao rolar. Rotas: caminhão percorrendo o mapa.
 // ERP e Rotas só animam enquanto visíveis; com "reduzir movimento" mostram o estado final.
 // Os IDs e classes (sx-) vêm de stages.ts e de Solutions.tsx.
@@ -63,13 +63,6 @@ export function createSolutions(root: HTMLElement): () => void {
     );
   }
 
-  const brl = (v: number) =>
-    'R$ ' +
-    v
-      .toFixed(2)
-      .replace('.', ',')
-      .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const mil = (v: number) => `R$ ${v.toFixed(1).replace('.', ',')} mil`;
   function count(el: Element, from: number, to: number, ms: number, fmt: (v: number) => string) {
     const t0 = performance.now();
     const step = (n: number) => {
@@ -79,192 +72,36 @@ export function createSolutions(root: HTMLElement): () => void {
     };
     step(t0);
   }
-  function typeIn(el: HTMLElement, txt: string, speed: number, done: () => void) {
-    el.textContent = '';
-    el.classList.add('sx-caret');
-    let i = 0;
-    const k = () => {
-      i++;
-      el.textContent = txt.slice(0, i);
-      if (i < txt.length) later(k, speed);
-      else {
-        el.classList.remove('sx-caret');
-        done();
-      }
-    };
-    k();
-  }
   const restart = (el: Element, cls: string) => {
     el.classList.remove(cls);
     void (el as HTMLElement).offsetWidth;
     el.classList.add(cls);
   };
 
-  /* ================= ERP ================= */
+  /* ================= ERP: fluxo da locação ================= */
   const erp = $('#sx-erp');
   if (erp) {
-    const card: HTMLElement = erp;
-    const views = $$('.sx-view', erp);
-    const steps = $$('#sx-stepper span', erp);
-    const side = $$('#sx-side span', erp);
+    const nodes = $$('#sx-flow li', erp);
     const mods = $$('#sx-mods span[data-m]', erp);
-    const cur = $('#sx-cursor', erp)!;
-    const main = $('.sx-main', erp)!;
-    const el = (id: string) => $(id, erp)!;
-    const crumbs = ['Orçamento', 'Contrato', 'Remessa', 'Faturamento', 'Recebimento'];
-    let ctr = 1248;
-    let rcv = 41.2;
-
+    const fill = $('#sx-flowFill', erp)!;
+    const cap = $('#sx-flowCap', erp)!;
     const setStep = (i: number) => {
-      views.forEach((v, k) => v.classList.toggle('sx-on', k === i));
-      steps.forEach((s, k) => {
-        s.classList.toggle('sx-on', k === i);
-        s.classList.toggle('sx-done', k < i);
+      nodes.forEach((n, k) => {
+        n.classList.toggle('sx-on', k === i);
+        n.classList.toggle('sx-done', k < i);
       });
-      side.forEach((s, k) => s.classList.toggle('sx-on', k === i));
-      mods.forEach((s) => s.classList.toggle('sx-on', Number(s.dataset.m) === i));
-      el('#sx-crumb').textContent = crumbs[i];
+      mods.forEach((m) => m.classList.toggle('sx-on', Number(m.dataset.m) === i));
+      fill.style.setProperty('--p', String(i / (nodes.length - 1)));
+      $('#sx-capM', cap)!.textContent = nodes[i].dataset.mod ?? '';
+      $('#sx-capT', cap)!.textContent = nodes[i].dataset.cap ?? '';
+      restart(cap, 'sx-in');
     };
-    const moveCursor = (target: Element | null) => {
-      if (!target) return;
-      const a = main.getBoundingClientRect();
-      const b = target.getBoundingClientRect();
-      cur.style.left = `${((b.left - a.left + b.width * 0.6) / a.width) * 100}%`;
-      cur.style.top = `${((b.top - a.top + b.height * 0.55) / a.height) * 100}%`;
-    };
-    const click = (target: HTMLElement, cb: () => void) => {
-      moveCursor(target);
-      later(() => {
-        restart(cur, 'sx-click');
-        target.classList.add('sx-press');
-        later(() => {
-          target.classList.remove('sx-press');
-          cb();
-        }, 220);
-      }, 850);
-    };
-
-    if (reduced) {
-      setStep(0);
-      el('#sx-fCli').textContent = 'Construtora Alfa';
-      el('#sx-fEq').textContent = '2× Plataforma tesoura 12 m';
-      el('#sx-fPer').textContent = '30 dias';
-      el('#sx-tot').textContent = 'R$ 7.980,00';
-      cur.style.display = 'none';
-    } else {
+    if (reduced) setStep(0);
+    else
       loop(erp, (T, next) => {
-        const fields = ['#sx-fCli', '#sx-fEq', '#sx-fPer'].map(el);
-        const [cli, eq, per] = fields;
-
-        // 1 orçamento
-        setStep(0);
-        fields.forEach((f) => {
-          f.textContent = '';
-          f.classList.remove('sx-focus');
-        });
-        el('#sx-tot').textContent = 'R$ 0,00';
-        moveCursor(cli);
-        T(() => {
-          cli.classList.add('sx-focus');
-          typeIn(cli, 'Construtora Alfa', 45, () => {
-            cli.classList.remove('sx-focus');
-            eq.classList.add('sx-focus');
-            moveCursor(eq);
-            typeIn(eq, '2× Plataforma tesoura 12 m', 32, () => {
-              eq.classList.remove('sx-focus');
-              per.classList.add('sx-focus');
-              moveCursor(per);
-              typeIn(per, '30 dias · 02/11 a 01/12', 30, () => {
-                per.classList.remove('sx-focus');
-                count(el('#sx-tot'), 0, 7980, 900, brl);
-                T(() => click(el('#sx-bGer'), contract), 1000);
-              });
-            });
-          });
-        }, 500);
-
-        // 2 contrato
-        function contract() {
-          setStep(1);
-          ['#sx-stamp', '#sx-sig', '#sx-okC'].forEach((s) => el(s).classList.remove('sx-on'));
-          moveCursor(el('#sx-sig'));
-          T(() => el('#sx-sig').classList.add('sx-on'), 600);
-          T(() => el('#sx-stamp').classList.add('sx-on'), 1700);
-          T(() => {
-            el('#sx-okC').classList.add('sx-on');
-            ctr++;
-            count(el('#sx-ctr'), ctr - 1, ctr, 600, (v) => Math.round(v).toLocaleString('pt-BR'));
-            el('#sx-ctrD').textContent = '+33 no mês';
-            restart(el('#sx-k2'), 'sx-flash');
-          }, 2200);
-          T(shipment, 3600);
-        }
-
-        // 3 remessa
-        function shipment() {
-          setStep(2);
-          const tr = el('#sx-truck');
-          const fill = el('#sx-rFill');
-          el('#sx-okR').classList.remove('sx-on');
-          tr.style.transition = 'none';
-          fill.style.transition = 'none';
-          tr.style.left = 'calc(3cqw*var(--s))';
-          fill.style.width = '0';
-          void tr.offsetWidth;
-          moveCursor(el('#sx-okR'));
-          T(() => {
-            const ease = '2s cubic-bezier(.5,0,.3,1)';
-            tr.style.transition = `left ${ease}`;
-            fill.style.transition = `width ${ease}`;
-            tr.style.left = 'calc(100% - 3cqw*var(--s))';
-            fill.style.width = 'calc(100% - 6cqw*var(--s))';
-          }, 300);
-          T(() => {
-            el('#sx-okR').classList.add('sx-on');
-            el('#sx-occ').textContent = '88%';
-            el('#sx-occBar').style.setProperty('--w', '88%');
-            restart(el('#sx-k1'), 'sx-flash');
-          }, 2500);
-          T(billing, 3700);
-        }
-
-        // 4 faturamento
-        function billing() {
-          setStep(3);
-          const items = $$('#sx-nfList li', card);
-          items.forEach((l) => l.classList.remove('sx-ok'));
-          restart(el('#sx-paper'), 'sx-go');
-          moveCursor(el('#sx-nfList'));
-          items.forEach((l, k) => T(() => l.classList.add('sx-ok'), 500 + k * 600));
-          T(receipt, 3500);
-        }
-
-        // 5 recebimento
-        function receipt() {
-          setStep(4);
-          ['#sx-wa1', '#sx-wa2', '#sx-okF'].forEach((s) => el(s).classList.remove('sx-on'));
-          el('#sx-recv').textContent = mil(rcv);
-          moveCursor($('.sx-wa', card));
-          T(() => el('#sx-wa1').classList.add('sx-on'), 400);
-          T(() => el('#sx-wa2').classList.add('sx-on'), 1500);
-          T(() => {
-            el('#sx-okF').classList.add('sx-on');
-            const from = rcv;
-            rcv = Number((rcv + 8).toFixed(1));
-            count(el('#sx-recv'), from, rcv, 800, mil);
-            el('#sx-rcv').textContent = mil(rcv);
-            restart(el('#sx-k3'), 'sx-flash');
-          }, 2100);
-          T(() => {
-            if (rcv > 80) {
-              rcv = 41.2;
-              ctr = 1248;
-            }
-            next();
-          }, 4200);
-        }
+        nodes.forEach((_, i) => T(() => setStep(i), i * 2400));
+        T(next, nodes.length * 2400);
       });
-    }
   }
 
   /* ================= Gestão Estratégica (uma vez, ao rolar) ================= */
