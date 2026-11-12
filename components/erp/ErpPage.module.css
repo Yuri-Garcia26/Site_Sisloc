@@ -176,124 +176,383 @@
 }
 
 /* =========================================================
-   História fixa (Cada negócio é único)
+   Cada negócio é único (vitrine: lista à esquerda, painel ilustrado à direita)
    ========================================================= */
 .story {
   position: relative;
-  height: 300vh;
-}
-.storySticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
 }
 .storyGrid {
   display: grid;
   align-items: center;
-  gap: 36px;
-  width: 100%;
+  gap: 40px;
 }
-.storyBars {
-  display: flex;
-  gap: 12px;
+.storyList {
+  display: grid;
+  gap: 4px;
   margin: 26px 0 30px;
   padding: 0;
   list-style: none;
+  counter-reset: none;
 }
-.storyBars li {
-  flex: 1;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
+.storyList li {
+  position: relative;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--line);
+  transition: border-color 0.4s;
+}
+.storyList li[data-on] {
+  border-left-color: transparent;
+}
+.storyList button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: color 0.3s;
 }
-.storyBars li[data-on] {
+.storyList button:hover,
+.storyList li[data-on] button {
   color: var(--ink);
 }
-.storyBars li span {
-  position: relative;
-  display: block;
-  height: 3px;
-  margin-bottom: 8px;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--line);
+.storyList button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
-.storyBars li span::after {
-  content: '';
+.storyNum {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--ink-3, #8e8784);
+  transition: color 0.3s;
+}
+.storyList li[data-on] .storyNum {
+  color: var(--brand);
+}
+.storyList b {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Texto da etapa ativa abre com altura animada */
+.storyBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s var(--ease),
+    opacity 0.4s;
+}
+.storyBody > p {
+  overflow: hidden;
+  margin: 0;
+  padding-left: 34px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.storyList li[data-on] .storyBody {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.storyList li[data-on] .storyBody > p {
+  padding-bottom: 16px;
+}
+/* Barra de progresso na lateral da etapa ativa */
+.storyBar {
   position: absolute;
-  inset: 0;
-  background: var(--brand);
-  transform: scaleX(var(--k));
-  transform-origin: left;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--brand), #ffb27a);
+  transform-origin: top;
+  transform: scaleY(1);
+}
+.storyBar[data-run] {
+  animation: storyGrow linear both;
+}
+@keyframes storyGrow {
+  from {
+    transform: scaleY(0);
+  }
 }
 
-.deck {
+/* Painel ilustrado */
+.storyStage {
   position: relative;
-  height: 380px;
-  perspective: 1200px;
+  overflow: hidden;
+  min-height: 440px;
+  border: 1px solid #f3dccb;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 85% 10%, #ffe3c9 0%, transparent 55%),
+    linear-gradient(160deg, #fffaf5 0%, #fff0e3 100%);
+  box-shadow: 0 40px 80px -50px rgba(204, 91, 0, 0.45);
 }
-.deckCard {
+.storyBlobA,
+.storyBlobB {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+  animation: storyFloat 9s ease-in-out infinite;
+}
+.storyBlobA {
+  width: 260px;
+  height: 260px;
+  right: -60px;
+  bottom: -80px;
+  background: rgba(255, 114, 0, 0.22);
+}
+.storyBlobB {
+  width: 180px;
+  height: 180px;
+  left: -40px;
+  top: -50px;
+  background: rgba(255, 178, 122, 0.3);
+  animation-delay: -4s;
+}
+@keyframes storyFloat {
+  50% {
+    transform: translate(18px, -14px) scale(1.08);
+  }
+}
+.storyBig {
+  position: absolute;
+  right: 26px;
+  top: 14px;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 114, 0, 0.28);
+}
+.storyScene {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  gap: 22px;
   padding: 34px;
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  background: linear-gradient(160deg, #fff 55%, #fff4ec);
-  box-shadow: 0 50px 90px -50px rgba(50, 43, 42, 0.5);
-  transition:
-    transform 0.85s var(--ease),
-    opacity 0.6s ease,
-    filter 0.6s ease;
 }
-.deckCard[data-state='on'] {
-  z-index: 3;
-}
-.deckCard[data-state='next'] {
-  z-index: calc(3 - var(--depth));
-  transform: translateY(calc(var(--depth) * 24px)) scale(calc(1 - var(--depth) * 0.05));
-  opacity: calc(1 - var(--depth) * 0.3);
-  filter: blur(calc(var(--depth) * 1px));
-}
-.deckCard[data-state='past'] {
-  z-index: 4;
-  transform: translateY(-112%) rotateX(32deg) scale(0.9);
-  opacity: 0;
-}
-.deckNum {
+.storyBadge {
   position: absolute;
-  top: 14px;
-  right: 26px;
-  font-size: 88px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px #ffc9a8;
-}
-.deckIcon {
+  left: 34px;
+  top: 34px;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   border-radius: 18px;
   background: var(--brand);
   color: #fff;
-  box-shadow: 0 16px 30px -12px rgba(255, 114, 0, 0.6);
+  box-shadow: 0 16px 30px -12px rgba(255, 114, 0, 0.7);
+  animation: storyPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
-.deckCard h3 {
-  margin: auto 0 10px;
-  font-size: clamp(22px, 2.4vw, 28px);
-}
-.deckCard p {
+.storyCaption {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 17px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  animation: storyUp 0.6s var(--ease) 0.25s both;
+}
+@keyframes storyPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
+  }
+}
+@keyframes storyUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* 01 · camadas que se encaixam */
+.sLayers {
+  display: grid;
+  gap: 10px;
+  max-width: 340px;
+}
+.sLayers span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #f3dccb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px -18px rgba(50, 43, 42, 0.45);
+  font-weight: 700;
+  color: var(--ink);
+  animation: storyStack 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+}
+.sLayers span:nth-child(2) {
+  margin-left: 22px;
+}
+.sLayers span:nth-child(3) {
+  margin-left: 44px;
+  border-color: var(--brand);
+}
+.sLayers i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(255, 114, 0, 0.15);
+}
+@keyframes storyStack {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.96);
+  }
+}
+
+/* 02 · pequeno, médio e grande porte */
+.sPortes {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  height: 190px;
+}
+.sPortes span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+  max-width: 110px;
+}
+.sPortes i {
+  display: block;
+  height: var(--h);
+  border-radius: 14px 14px 6px 6px;
+  background: linear-gradient(180deg, #ffb27a, var(--brand));
+  box-shadow: 0 14px 28px -16px rgba(255, 114, 0, 0.8);
+  transform-origin: bottom;
+  animation: storyRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+}
+.sPortes small {
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-align: center;
+}
+@keyframes storyRise {
+  from {
+    transform: scaleY(0.05);
+  }
+}
+
+/* 03 · consultoria: locadora + especialista → solução */
+.sConsult {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.sNode {
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  padding: 10px;
+  border: 1px solid #f3dccb;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 10px 24px -18px rgba(50, 43, 42, 0.45);
+  animation: storyUp 0.6s var(--ease) var(--d, 0s) both;
+}
+.sNodeOn {
+  border-color: transparent;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 16px 30px -12px rgba(255, 114, 0, 0.75);
+  animation-name: storyPop;
+}
+.sLink {
+  position: relative;
+  width: 34px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--brand) 0 5px, transparent 5px 10px);
+  animation:
+    storyDash 0.8s linear infinite,
+    storyUp 0.5s var(--ease) var(--d, 0s) both;
+}
+@keyframes storyDash {
+  to {
+    background-position: 10px 0;
+  }
+}
+
+@media (min-width: 980px) {
+  .storyGrid {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 72px;
+  }
+}
+@media (max-width: 979px) {
+  .storyStage {
+    min-height: 360px;
+  }
+  .storyBig {
+    font-size: 88px;
+  }
+}
+@media (max-width: 520px) {
+  .storyScene {
+    padding: 24px;
+  }
+  .storyBadge {
+    left: 24px;
+    top: 24px;
+  }
+  .sConsult {
+    gap: 4px;
+  }
+  .sNode {
+    min-height: 62px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .sLink {
+    width: 14px;
+  }
+  .storyCaption {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyBlobA,
+  .storyBlobB,
+  .storyBar,
+  .storyBadge,
+  .storyCaption,
+  .sLayers span,
+  .sPortes i,
+  .sNode,
+  .sLink {
+    animation: none !important;
+  }
+  .storyBody {
+    transition: none;
+  }
 }
 
 /* =========================================================
@@ -647,10 +906,6 @@
   .mods {
     grid-template-columns: repeat(3, 1fr);
   }
-  .storyGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 72px;
-  }
 }
 @media (min-width: 1080px) {
   /* 3 em cima, 2 embaixo */
@@ -673,30 +928,6 @@
   }
   .scrollHint {
     display: none;
-  }
-  .story {
-    height: 260vh;
-  }
-  .storySticky {
-    align-items: flex-start;
-    padding-top: 88px;
-    box-sizing: border-box;
-  }
-  .story :global(.lead),
-  .story :global(.btn) {
-    display: none;
-  }
-  .storyBars {
-    margin: 14px 0 6px;
-  }
-  .deck {
-    height: 320px;
-  }
-  .deckCard {
-    padding: 26px;
-  }
-  .deckNum {
-    font-size: 64px;
   }
 }
 @media (max-width: 759px) {
@@ -731,8 +962,7 @@
     animation: none !important;
   }
   .markLayer,
-  .markWord,
-  .deckCard {
+  .markWord {
     transition: none;
   }
 }
