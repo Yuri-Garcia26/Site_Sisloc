@@ -833,6 +833,13 @@
   max-width: 68ch;
   margin-bottom: 0;
 }
+/* Menos vão entre esta seção e "Como a ISA trabalha" (eram 96 + 96 px). */
+.routine-sec {
+  padding-bottom: 40px;
+}
+.routine-sec + .sec {
+  padding-top: 56px;
+}
 .routine-sec .scene {
   margin: 0 0 28px;
 }
