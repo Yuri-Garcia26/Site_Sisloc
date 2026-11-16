@@ -597,6 +597,8 @@
 }
 .sislocker .img img {
   object-fit: cover;
+  /* mais para baixo, para mostrar quem está na frente do grupo */
+  object-position: 50% 78%;
 }
 .sislocker .img::before {
   content: '';
@@ -667,6 +669,7 @@
 }
 .cta .img img {
   object-fit: cover;
+  object-position: 60% 40%;
 }
 
 /* ---------- Modal do filme ---------- */

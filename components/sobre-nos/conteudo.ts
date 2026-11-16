@@ -50,10 +50,10 @@ export const historia = {
   fotos: [
     {
       src: `${IMG}historia-minas.jpg`,
-      alt: 'Colaborador com camiseta Sisloc e as bandeiras do Brasil e de Minas Gerais',
+      alt: 'Colaboradora da Sisloc na recepção da sede, sob o logo iluminado',
       legenda: 'De Minas para o Brasil',
     },
-    { src: `${IMG}obra.jpg`, alt: 'Canteiro de obras com máquinas em operação' },
+    { src: `${IMG}obra.jpg`, alt: 'Canteiro de obras com máquinas em operação, visto do alto' },
     { src: `${IMG}escavadeira.jpg`, alt: 'Vista aérea de uma escavadeira' },
   ],
 };
@@ -123,5 +123,5 @@ export const cta = {
   texto: 'Descubra por que mais de 1.600 locadoras confiam no Sisloc.',
   botao: 'Quero conhecer o Sisloc',
   href: ERP_PATH,
-  foto: { src: `${IMG}logo-parede.jpg`, alt: 'Logo Sisloc iluminado na parede da sede' },
+  foto: { src: `${IMG}logo-parede.jpg`, alt: 'Leo, CEO da Sisloc, de braços abertos diante do logo iluminado na sede' },
 };
