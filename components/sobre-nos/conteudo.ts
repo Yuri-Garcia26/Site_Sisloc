@@ -50,7 +50,7 @@ export const historia = {
   fotos: [
     {
       src: `${IMG}historia-minas.jpg`,
-      alt: 'Colaboradora da Sisloc na recepção da sede, sob o logo iluminado',
+      alt: 'Vista aérea de Belo Horizonte, cidade sede da Sisloc, com as montanhas ao fundo',
       legenda: 'De Minas para o Brasil',
     },
     { src: `${IMG}obra.jpg`, alt: 'Canteiro de obras com máquinas em operação, visto do alto' },
