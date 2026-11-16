@@ -92,8 +92,7 @@ export const INTEGRACOES = [
   {
     tipo: 'Dados Interativos',
     parceiro: 'Power BI',
-    texto:
-      'Visualize e explore dados de forma avançada, tornando a tomada de decisões mais rápida e assertiva.',
+    texto: 'Tenha flexibilidade de criar seus indicadores com a ajuda do nosso conector de dados!',
   },
   {
     tipo: 'Omnichannel',

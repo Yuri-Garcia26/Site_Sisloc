@@ -544,12 +544,12 @@ test('página do ERP: abas de módulos, fluxo da locação e formulário no fim'
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/solucoes/sisloc-sistema-de-gestao/#modulos-gerenciais');
   // a âncora do menu abre a aba certa
-  await expect(page.getByRole('tab', { name: 'Gerenciais, vendas e serviços' })).toHaveAttribute(
+  await expect(page.getByRole('tab', { name: 'Gerencial, vendas e serviços' })).toHaveAttribute(
     'aria-selected',
     'true',
   );
   await expect(page.getByRole('heading', { name: 'Locação', level: 3 })).toBeVisible();
-  await page.getByRole('tab', { name: 'Financeiros e administrativos' }).click();
+  await page.getByRole('tab', { name: 'Financeiro e administrativo' }).click();
   await expect(page.getByRole('heading', { name: 'Fiscal', level: 3 })).toBeVisible();
   // fluxo: clicar numa etapa mostra o módulo dela
   const flow = page.getByRole('button', { name: /Remessa/ });

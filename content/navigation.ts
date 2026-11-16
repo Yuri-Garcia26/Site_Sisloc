@@ -22,6 +22,8 @@ export const solutionsMenu: NavLink[] = [
 
 export const mainLinks: NavLink[] = [
   { label: 'Sobre Nós', href: '/sobre-nos/' },
+  // Academy em evidência no menu principal, antes do Blog (pedido do marketing); continua no site próprio.
+  { label: 'Sisloc Academy', href: externalLinks.academy },
   { label: 'Blog', href: '/blog/' },
 ];
 

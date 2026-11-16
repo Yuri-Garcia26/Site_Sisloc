@@ -9,10 +9,10 @@ import s from './ErpPage.module.css';
 const TABS = [
   {
     id: 'modulos-financeiros',
-    label: 'Financeiros e administrativos',
+    label: 'Financeiro e administrativo',
     modulos: MODULOS_FINANCEIROS,
   },
-  { id: 'modulos-gerenciais', label: 'Gerenciais, vendas e serviços', modulos: MODULOS_GERENCIAIS },
+  { id: 'modulos-gerenciais', label: 'Gerencial, vendas e serviços', modulos: MODULOS_GERENCIAIS },
 ];
 
 /** Duas abas de módulos (as âncoras do menu abrem a aba certa) com cards 3D e brilho no cursor. */

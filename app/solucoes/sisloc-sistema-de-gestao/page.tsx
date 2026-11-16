@@ -14,7 +14,6 @@ import { ALEM_DO_ERP, FAQ_ERP, INTEGRACOES } from '@/components/erp/data';
 import { SplitWords, Tilt } from '@/components/erp/fx';
 import { IntegrationHub } from '@/components/erp/IntegrationHub';
 import { ModuleTabs } from '@/components/erp/ModuleTabs';
-import { KineticMarquee } from '@/components/erp/Motion';
 import { PinnedStory } from '@/components/erp/PinnedStory';
 import { SislocMark3D } from '@/components/erp/SislocMark3D';
 import s from '@/components/erp/ErpPage.module.css';
@@ -84,6 +83,13 @@ const DESTAQUES = [
     titulo: 'Suporte especializado',
     texto: 'Chamados ilimitados, também pelo WhatsApp.',
   },
+];
+
+// Planos por porte (mensagem de planos priorizada). Textos a revisar com o comercial.
+const PLANOS = [
+  { porte: 'Pequeno porte', texto: 'Os módulos essenciais para organizar a operação.', h: 42 },
+  { porte: 'Médio porte', texto: 'Novos módulos conforme a locadora cresce.', h: 68 },
+  { porte: 'Grande porte', texto: 'Operação completa, com controle multiempresas.', h: 100 },
 ];
 
 function Plus() {
@@ -182,16 +188,40 @@ export default function SistemaDeGestaoPage() {
         </div>
       </section>
 
-      {/* ---------- Faixa cinética ---------- */}
-      <section className={`dark slant ${s.kineticSec}`}>
-        <KineticMarquee text="Não importa o tamanho da sua locadora" />
-        <div className={`wrap ${s.kineticFoot} rv`}>
-          <p className="lead">
-            Temos planos que se adaptam ao tamanho da sua empresa e crescem junto com você.
-          </p>
-          <a className="btn btn-primary" href="#contato">
-            Solicite uma apresentação
-          </a>
+      {/* ---------- Planos: não importa o tamanho (estático, letra cheia) ---------- */}
+      <section className={`dark slant ${s.plansSec}`} aria-labelledby="planos-title">
+        <div className={`wrap ${s.plans}`}>
+          <div className="rv">
+            <span className="eyebrow" data-scramble>
+              Planos sob medida
+            </span>
+            <h2 id="planos-title" className={s.plansTitle}>
+              <SplitWords>Não importa o</SplitWords>{' '}
+              <em>
+                <SplitWords delay={0.2}>tamanho</SplitWords>
+              </em>{' '}
+              <SplitWords delay={0.3}>da sua locadora</SplitWords>
+            </h2>
+            <p className="lead">
+              Temos planos que se adaptam ao tamanho da sua empresa e crescem junto com você.
+            </p>
+            <a className="btn btn-primary" href="#contato">
+              Solicite uma apresentação
+            </a>
+          </div>
+          <ol className={s.planSteps}>
+            {PLANOS.map((p, i) => (
+              <li
+                key={p.porte}
+                className="rv"
+                style={{ '--d': `${0.1 + i * 0.12}s`, '--h': `${p.h}px` } as CSSProperties}
+              >
+                <span className={s.planBar} aria-hidden="true" />
+                <b>{p.porte}</b>
+                <p>{p.texto}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -886,3 +886,15 @@
   width: 28px;
   height: 28px;
 }
+
+/* Qual ISA resolve cada tarefa da rotina (vendas, dados ou alertas). */
+.routine-sec .swap .who {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #fff1e7;
+  color: #b34f00;
+  font: 600 10.5px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

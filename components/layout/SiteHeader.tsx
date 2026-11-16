@@ -116,7 +116,7 @@ export function SiteHeader() {
             </li>
             {mainLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} {...active(link.href)}>
+                <a href={link.href} {...active(link.href)} {...linkProps(link.href)}>
                   {link.label}
                 </a>
               </li>
@@ -152,7 +152,7 @@ export function SiteHeader() {
             <span className="badge-ia">{isaLink.badge}</span>
           </a>
           {mainLinks.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a key={link.href} href={link.href} {...linkProps(link.href)}>
               {link.label}
             </a>
           ))}

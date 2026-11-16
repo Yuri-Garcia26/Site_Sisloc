@@ -1,24 +1,29 @@
-// "A rotina do vendedor": tarefas antigas riscadas e substituídas pela ISA, com a cena animada das 3 ISAs.
+// "A rotina da locadora": tarefas antigas riscadas e substituídas pelas 3 ISAs (vendas, dados e alertas),
+// com a cena animada das 3 ISAs. Cada card diz qual ISA resolve a tarefa.
 import IsaScene from './IsaScene';
 
-type RoutineTask = { old: string; neu: string };
+type RoutineTask = { old: string; neu: string; isa: string };
 
 const TASKS: RoutineTask[] = [
   {
     old: 'Ligar para o escritório para saber se o cliente está em dia',
     neu: 'Visão 360º do cliente em segundos',
+    isa: 'Assistente de Vendas',
   },
   {
     old: 'Ligar para a base para saber estoque e preço',
     neu: 'Disponibilidade e último preço na hora',
+    isa: 'Assistente de Vendas',
   },
   {
-    old: 'Digitar placas de obra e cartões de visita',
-    neu: 'Uma foto da placa ou do cartão consulta o Sisloc',
+    old: 'Esperar o relatório para saber como vão os números',
+    neu: 'Indicadores em tempo real, perguntando no WhatsApp',
+    isa: 'Analista de Dados',
   },
   {
-    old: 'Procurar obras novas sem saber por onde começar',
-    neu: 'Prospects em até 10 km, com rota no GPS',
+    old: 'Descobrir pendências só quando viram problema',
+    neu: 'Resumo de faturamento e pendências antes de você perguntar',
+    isa: 'ISA AVISA',
   },
 ];
 
@@ -28,25 +33,27 @@ export default function RoutineSection() {
       <div className="wrap">
         <div className="sec-head rv">
           <span className="eyebrow" data-scramble>
-            A rotina do vendedor
+            A rotina da locadora
           </span>
           <h2 id="rot-title">
-            O vendedor de locadora vive na rua. <em>A informação precisa ir junto.</em>
+            Sua locadora não para. <em>A informação precisa ir junto.</em>
           </h2>
           <p className="lead">
-            Entre uma visita e outra, o vendedor perde tempo ligando para o escritório, voltando à
-            base para consultar estoque e preço e digitando contatos. A ISA leva os dados do Sisloc
-            para o celular e resolve essas tarefas na conversa.
+            O vendedor perde tempo ligando para a base, o gestor espera o relatório para saber como
+            vão os números e as pendências só aparecem quando viram problema. As ISAs levam os dados
+            do Sisloc para o WhatsApp: a Assistente de Vendas responde na rua, a Analista de Dados
+            traz os indicadores e a ISA AVISA avisa antes de você perguntar.
           </p>
         </div>
         <IsaScene />
         <div className="swaps" id="swaps">
-          {TASKS.map(({ old, neu }, i) => (
+          {TASKS.map(({ old, neu, isa }, i) => (
             <div
               className="swap"
               key={old}
               style={{ '--d2': `${0.2 + i * 0.5}s` } as React.CSSProperties}
             >
+              <span className="who">{isa}</span>
               <span className="old">{old}</span>
               <span className="new">
                 <i>

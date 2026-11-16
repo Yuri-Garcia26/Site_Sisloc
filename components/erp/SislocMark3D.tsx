@@ -95,8 +95,6 @@ export function SislocMark3D() {
         </div>
       </div>
       <span className={s.markShadow} aria-hidden />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.markWord} src="/logos/sisloc.svg" width={159} height={46} alt="Sisloc" />
     </div>
   );
 }

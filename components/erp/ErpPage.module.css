@@ -541,55 +541,6 @@
 }
 
 /* =========================================================
-   Faixa cinética
-   ========================================================= */
-.kineticSec {
-  overflow: hidden;
-}
-.kinetic {
-  overflow: hidden;
-  padding-block: 6px;
-}
-.kineticTrack {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.kineticItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  padding-right: 0.35em;
-  color: transparent;
-  font-size: clamp(52px, 9vw, 128px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  -webkit-text-stroke: 1.5px rgba(243, 239, 238, 0.5);
-}
-.kineticItem:nth-child(2n) {
-  color: var(--on-dark);
-  -webkit-text-stroke: 0;
-}
-.kineticItem i {
-  display: inline-block;
-  width: 0.3em;
-  height: 0.3em;
-  border-radius: 26%;
-  background: var(--brand);
-  transform: rotate(14deg);
-}
-.kineticFoot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 36px;
-}
-
-/* =========================================================
    Tudo em um único lugar (tela que levanta)
    ========================================================= */
 .center {
@@ -1166,5 +1117,93 @@
 @media (prefers-reduced-motion: reduce) {
   .flowCap {
     animation: none;
+  }
+}
+
+/* =========================================================
+   Planos (não importa o tamanho): título em letra cheia + 3 portes crescendo
+   ========================================================= */
+.plans {
+  display: grid;
+  align-items: center;
+  gap: 44px;
+}
+.plansTitle {
+  font-size: clamp(36px, 5.2vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.plans :global(.lead) {
+  max-width: 46ch;
+  margin-bottom: 28px;
+}
+.planSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 220px auto auto;
+  grid-auto-flow: column;
+  column-gap: 14px;
+  row-gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Cada porte ocupa uma coluna: barra, título e texto alinhados entre os 3. */
+.planSteps li {
+  display: contents;
+}
+.planBar {
+  display: block;
+  flex: none;
+  height: calc(var(--h) * 2.1);
+  align-self: end;
+  margin-bottom: 10px;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(180deg, #ffb27a, #ff7200);
+  box-shadow: 0 24px 50px -26px rgba(255, 114, 0, 0.8);
+  transform-origin: bottom;
+  transition: transform 1.1s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.planSteps li:nth-child(1) .planBar {
+  background: linear-gradient(180deg, rgba(255, 178, 122, 0.55), rgba(255, 114, 0, 0.55));
+}
+.planSteps li:nth-child(2) .planBar {
+  background: linear-gradient(180deg, rgba(255, 178, 122, 0.8), rgba(255, 114, 0, 0.8));
+}
+.planSteps li:global(.pre) .planBar {
+  transform: scaleY(0.08);
+}
+.planSteps b {
+  color: #fff;
+  font-size: 17px;
+}
+.planSteps p {
+  margin: 0;
+  color: var(--on-dark-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 980px) {
+  .plans {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 72px;
+  }
+}
+@media (max-width: 520px) {
+  .planSteps {
+    grid-template-rows: 190px auto auto;
+    column-gap: 10px;
+  }
+  .planSteps b {
+    font-size: 15px;
+  }
+  .planSteps p {
+    font-size: 12.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planBar {
+    transition: none;
   }
 }
