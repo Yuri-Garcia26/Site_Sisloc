@@ -5,24 +5,20 @@
 // a rolagem; clicar numa etapa escolhe ela. Com "reduzir movimento" não troca sozinha.
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Gem, Handshake, Layers } from 'lucide-react';
 import s from './ErpPage.module.css';
 
 const STEPS = [
   {
-    icon: Layers,
     titulo: 'Melhores práticas do rental',
     texto:
       'As soluções do nosso software de gestão para locação foram desenvolvidas com as melhores práticas do mercado de locação.',
   },
   {
-    icon: Gem,
     titulo: 'Locadoras de todos os portes',
     texto:
       'Total domínio dos processos das locadoras de pequeno, médio e grande porte, com expertise em diversos grupos de equipamentos.',
   },
   {
-    icon: Handshake,
     titulo: 'Consultoria plena',
     texto:
       'Com ampla experiência no setor de locação, realizamos uma consultoria plena para criar soluções de gestão inteligentes, adaptadas a cada locadora.',
@@ -54,7 +50,6 @@ export function PinnedStory() {
     setActive(i);
     setRun((r) => r + 1);
   };
-  const Icon = STEPS[active].icon;
 
   return (
     <section ref={ref} className={`sec ${s.story}`} aria-labelledby="story-title">
@@ -105,13 +100,7 @@ export function PinnedStory() {
             className={s.storyPhoto}
           />
           <div key={active} className={s.storyChip} aria-hidden="true">
-            <span className={s.storyBadge}>
-              <Icon size={22} strokeWidth={1.8} />
-            </span>
-            <span>
-              <small>{String(active + 1).padStart(2, '0')} · Cada negócio é único</small>
-              <b>{STEPS[active].titulo}</b>
-            </span>
+            <b>{STEPS[active].titulo}</b>
           </div>
         </div>
       </div>
