@@ -16,7 +16,7 @@ function querHD() {
 
 export function HeroVideo() {
   const bgRef = useRef<HTMLVideoElement>(null);
-  const filmeRef = useRef<HTMLVideoElement>(null);
+  const fecharRef = useRef<HTMLButtonElement>(null);
   const [pausado, setPausado] = useState(false);
   const [modalAberto, setModalAberto] = useState(false);
 
@@ -68,12 +68,12 @@ export function HeroVideo() {
   const abrirFilme = () => {
     setModalAberto(true);
     bgRef.current?.pause();
-    filmeRef.current?.play().catch(() => {});
+    fecharRef.current?.focus();
   };
 
+  // Fechar tira o player da página, o que também para o filme.
   const fecharFilme = () => {
     setModalAberto(false);
-    filmeRef.current?.pause();
     if (!pausado) bgRef.current?.play();
   };
 
@@ -124,7 +124,7 @@ export function HeroVideo() {
             data-reveal="pre"
             style={{ '--d': '.24s' } as React.CSSProperties}
           >
-            {midia.filme && (
+            {midia.filmeYoutubeId && (
               <button type="button" className="btn btn-primary" onClick={abrirFilme}>
                 <span className={s.playIco} />
                 Assistir ao filme
@@ -152,7 +152,7 @@ export function HeroVideo() {
       </section>
 
       {/* Filme institucional completo (com áudio e legendas) */}
-      {midia.filme && (
+      {midia.filmeYoutubeId && (
         <div
           className={`${s.modal} ${modalAberto ? s.aberto : ''}`}
           role="dialog"
@@ -161,12 +161,19 @@ export function HeroVideo() {
           aria-hidden={!modalAberto}
           onClick={(e) => e.target === e.currentTarget && fecharFilme()}
         >
-          <button type="button" onClick={fecharFilme} aria-label="Fechar">
+          <button ref={fecharRef} type="button" onClick={fecharFilme} aria-label="Fechar">
             ×
           </button>
-          <video ref={filmeRef} controls preload="none" poster={midia.filmePoster}>
-            <source src={midia.filme} type="video/mp4" />
-          </video>
+          <div className={s.player}>
+            {modalAberto && (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${midia.filmeYoutubeId}?autoplay=1&rel=0&modestbranding=1`}
+                title="Filme institucional Sisloc"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            )}
+          </div>
         </div>
       )}
     </>

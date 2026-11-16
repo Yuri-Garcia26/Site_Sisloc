@@ -12,10 +12,10 @@ export const midia = {
   heroLoopSD: `${VIDEO}/hero-loop-720.mp4`, // 1280x720, ~7,6 MB (celular / economia de dados)
   // <video poster> e background-image não passam pelo next/image: usam direto um tamanho gerado.
   heroPoster: '/images/sobre-escritorio-1440.webp',
-  // Filme completo (100 MB) passa do limite de 25 MB por arquivo da hospedagem de teste (Cloudflare).
-  // Enquanto não houver link do YouTube/Vimeo ou um arquivo menor, o botão "Assistir ao filme" fica oculto.
-  filme: null as string | null,
-  filmePoster: '/images/sobre-historia-bh-1440.webp',
+  // Filme institucional completo no YouTube (https://www.youtube.com/watch?v=U25A8c7vOc4).
+  // Abre no modal com o player sem cookies (youtube-nocookie), carregado só ao clicar.
+  // Sem id, o botão "Assistir ao filme" fica oculto.
+  filmeYoutubeId: 'U25A8c7vOc4' as string | null,
   citacaoFundo: '/images/sobre-time-sentado-1920.webp',
 };
 
