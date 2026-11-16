@@ -12,22 +12,6 @@
   --chat-bg: #241f1e;
 }
 
-/* Header sobre o hero escuro (antes de rolar) */
-.site-header.on-dark:not(.scrolled) .logo,
-.site-header.on-dark:not(.scrolled) .h-client,
-.site-header.on-dark:not(.scrolled) .nav a {
-  color: #f3efee;
-}
-.site-header.on-dark:not(.scrolled) .nav a:hover {
-  color: #fff;
-}
-.site-header.on-dark:not(.scrolled) .burger {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.site-header.on-dark:not(.scrolled) .burger path {
-  stroke: #fff;
-}
 .nav a.active {
   color: var(--ink);
 }

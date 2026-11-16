@@ -46,6 +46,22 @@
   box-shadow: 0 0 0 2px var(--brand);
 }
 
+/* Header sobre topo escuro (ISA e Sobre Nós), antes de rolar. */
+.site-header.on-dark:not(.scrolled) .logo,
+.site-header.on-dark:not(.scrolled) .h-client,
+.site-header.on-dark:not(.scrolled) .nav a {
+  color: #f3efee;
+}
+.site-header.on-dark:not(.scrolled) .nav a:hover {
+  color: #fff;
+}
+.site-header.on-dark:not(.scrolled) .burger {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.site-header.on-dark:not(.scrolled) .burger path {
+  stroke: #fff;
+}
 /* Header sobre o hero escuro da ISA. */
 .logo .logo-light {
   display: none;

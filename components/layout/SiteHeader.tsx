@@ -70,8 +70,8 @@ function BurgerIcon({ className, path }: { className: string; path: string }) {
 export function SiteHeader() {
   const pathname = `${usePathname()}/`;
   // Páginas com topo escuro: texto claro até rolar, e o CTA leva ao formulário da própria página.
-  const onDark = pathname.startsWith(ISA_PATH);
-  const contactHref = onDark ? '#contato' : CONTACT_PATH;
+  const onDark = pathname.startsWith(ISA_PATH) || pathname.startsWith('/sobre-nos/');
+  const contactHref = pathname.startsWith(ISA_PATH) ? '#contato' : CONTACT_PATH;
   const active = (href: string) =>
     pathname.startsWith(href)
       ? ({ className: 'active', 'aria-current': 'page' } as const)

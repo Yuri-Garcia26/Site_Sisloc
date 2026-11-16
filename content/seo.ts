@@ -65,7 +65,7 @@ export const pages = {
     description:
       'Conheça a história da Sisloc, empresa líder no Brasil em software para locadoras. Desde 1991 desenvolvendo tecnologia e resultados para o seu negócio.',
     focusKeyword: 'sisloc',
-    published: false,
+    published: true,
   },
 } satisfies Record<string, PageSeo>;
 
