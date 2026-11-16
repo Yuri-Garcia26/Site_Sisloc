@@ -32,7 +32,7 @@ export const pages = {
     description:
       'O Força de Vendas é um CRM para locadoras. Ele possibilita uma gestão completa do processo de vendas e garante um acompanhamento eficiente do cliente potencial.',
     focusKeyword: 'crm para locadoras',
-    published: false,
+    published: true,
   },
   gestaoEstrategica: {
     path: '/solucoes/gestao-estrategica/',
@@ -40,7 +40,7 @@ export const pages = {
     description:
       'Gestão à Vista e Sisloc Gerencia: o controle na sua mão. Conheça os aplicativos da Sisloc que vão facilitar o seu dia a dia e os seus resultados.',
     focusKeyword: 'bi para locadoras',
-    published: false,
+    published: true,
   },
   services: {
     path: '/solucoes/sisloc-services/',
@@ -48,7 +48,7 @@ export const pages = {
     description:
       'Garanta que sua equipe de campo execute suas atividades operacionais com praticidade e flexibilidade, onde quer que estejam',
     focusKeyword: 'aplicativo para equipe de campo',
-    published: false,
+    published: true,
   },
   isa: {
     path: '/solucoes/isa/',

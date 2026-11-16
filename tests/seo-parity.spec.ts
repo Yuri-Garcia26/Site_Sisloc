@@ -566,6 +566,39 @@ test('página do ERP: abas de módulos, fluxo da locação e formulário no fim'
   expect(schemas.some((t) => t.includes('"FAQPage"'))).toBe(true);
 });
 
+test('Sisloc Academy no menu principal, antes do Blog, com o link externo', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const labels = await page.locator('.nav a').allTextContents();
+  const academy = labels.findIndex((t) => t.trim() === 'Sisloc Academy');
+  expect(academy).toBeGreaterThan(-1);
+  expect(academy).toBeLessThan(labels.findIndex((t) => t.trim() === 'Blog'));
+  await expect(page.locator('.nav a', { hasText: 'Sisloc Academy' })).toHaveAttribute(
+    'href',
+    'https://sislocacademy.com.br/',
+  );
+});
+
+for (const [path, formId] of [
+  ['/solucoes/forca-de-vendas/', 'form-fv-apresentacao'],
+  ['/solucoes/gestao-estrategica/', 'form-ge-apresentacao'],
+  ['/solucoes/sisloc-services/', 'form-services-apresentacao'],
+] as const) {
+  test(`${path}: formulário RD no contato e link para o ERP`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator(`#contato #${formId}`)).toHaveCount(1);
+    await expect(page.locator('a[href="/solucoes/sisloc-sistema-de-gestao/"].btn')).toHaveCount(1);
+  });
+}
+
+test('Services mantém as âncoras dos 5 módulos', async ({ page }) => {
+  await page.goto('/solucoes/sisloc-services/');
+  for (const id of ['checklist', 'rotas', 'manutencao', 'diaria', 'devolucao']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await expect(page.locator(`#modulos a[href="#${id}"]`)).toHaveCount(1);
+  }
+});
+
 test('404 personalizado com links de saída', async ({ page }) => {
   const response = await page.goto('/nao-existe/');
   expect(response?.status()).toBe(404);
