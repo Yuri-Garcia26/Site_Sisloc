@@ -85,11 +85,13 @@ const DESTAQUES = [
   },
 ];
 
-// Planos por porte (mensagem de planos priorizada). Textos a revisar com o comercial.
-const PLANOS = [
-  { porte: 'Pequeno porte', texto: 'Os módulos essenciais para organizar a operação.', h: 42 },
-  { porte: 'Médio porte', texto: 'Novos módulos conforme a locadora cresce.', h: 68 },
-  { porte: 'Grande porte', texto: 'Operação completa, com controle multiempresas.', h: 100 },
+// Versões do Sisloc (logos de docs/site_sisloc_images-02, recoloridas para fundo escuro), na ordem do arquivo.
+const VERSOES = [
+  { nome: 'start', cor: '#d9d5d2' },
+  { nome: 'light', cor: '#94c356' },
+  { nome: 'sys', cor: '#3ea3dc' },
+  { nome: 'platinum', cor: '#999da2' },
+  { nome: 'premium', cor: '#d7a700' },
 ];
 
 function Plus() {
@@ -209,19 +211,28 @@ export default function SistemaDeGestaoPage() {
               Solicite uma apresentação
             </a>
           </div>
-          <ol className={s.planSteps}>
-            {PLANOS.map((p, i) => (
-              <li
-                key={p.porte}
-                className="rv"
-                style={{ '--d': `${0.1 + i * 0.12}s`, '--h': `${p.h}px` } as CSSProperties}
-              >
-                <span className={s.planBar} aria-hidden="true" />
-                <b>{p.porte}</b>
-                <p>{p.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <div className={s.versions}>
+            <p className={s.versionsLabel}>Versões do Sisloc ERP</p>
+            <ul>
+              {VERSOES.map((v, i) => (
+                <li
+                  key={v.nome}
+                  className="rv"
+                  style={{ '--d': `${0.1 + i * 0.1}s`, '--c': v.cor } as CSSProperties}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/logos/versoes/sisloc-${v.nome}.webp`}
+                    width={440}
+                    height={220}
+                    alt={`Sisloc ${v.nome}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

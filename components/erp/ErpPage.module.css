@@ -1137,52 +1137,61 @@
   max-width: 46ch;
   margin-bottom: 28px;
 }
-.planSteps {
+/* Versões do Sisloc: logos em cartões de vidro, 3 em cima e 2 embaixo (como no arquivo da marca). */
+.versions ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: 220px auto auto;
-  grid-auto-flow: column;
-  column-gap: 14px;
-  row-gap: 6px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* Cada porte ocupa uma coluna: barra, título e texto alinhados entre os 3. */
-.planSteps li {
-  display: contents;
+.versions li {
+  position: relative;
+  grid-column: span 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 132px;
+  padding: 24px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.35s,
+    background 0.35s,
+    transform 0.35s var(--ease);
 }
-.planBar {
-  display: block;
-  flex: none;
-  height: calc(var(--h) * 2.1);
-  align-self: end;
-  margin-bottom: 10px;
-  border-radius: 18px 18px 8px 8px;
-  background: linear-gradient(180deg, #ffb27a, #ff7200);
-  box-shadow: 0 24px 50px -26px rgba(255, 114, 0, 0.8);
-  transform-origin: bottom;
-  transition: transform 1.1s var(--ease);
-  transition-delay: var(--d, 0s);
+.versions li:nth-child(4) {
+  grid-column: 2 / span 2;
 }
-.planSteps li:nth-child(1) .planBar {
-  background: linear-gradient(180deg, rgba(255, 178, 122, 0.55), rgba(255, 114, 0, 0.55));
+.versions li::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--c);
+  opacity: 0.85;
 }
-.planSteps li:nth-child(2) .planBar {
-  background: linear-gradient(180deg, rgba(255, 178, 122, 0.8), rgba(255, 114, 0, 0.8));
+.versions li:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-3px);
 }
-.planSteps li:global(.pre) .planBar {
-  transform: scaleY(0.08);
+.versions img {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
 }
-.planSteps b {
-  color: #fff;
-  font-size: 17px;
-}
-.planSteps p {
-  margin: 0;
+.versionsLabel {
+  margin: 0 0 14px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--on-dark-soft);
-  font-size: 14px;
-  line-height: 1.5;
 }
 @media (min-width: 980px) {
   .plans {
@@ -1191,19 +1200,11 @@
   }
 }
 @media (max-width: 520px) {
-  .planSteps {
-    grid-template-rows: 190px auto auto;
-    column-gap: 10px;
+  .versions ul {
+    gap: 10px;
   }
-  .planSteps b {
-    font-size: 15px;
-  }
-  .planSteps p {
-    font-size: 12.5px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .planBar {
-    transition: none;
+  .versions li {
+    min-height: 96px;
+    padding: 18px 12px;
   }
 }
