@@ -22,7 +22,7 @@ import HeroGradient from '@/components/home/HeroGradient';
 import HomeEffects from '@/components/home/HomeEffects';
 import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
-import { ReturnCheck } from '@/components/solucoes/visuals';
+import { ReturnCheck, PhoneStatus } from '@/components/solucoes/visuals';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { company } from '@/content/company';
@@ -268,13 +268,16 @@ export default function SislocServicesPage() {
       <section className="sec" aria-labelledby="definitiva-title">
         <div className={`wrap ${s.split}`}>
           <div className={`${s.shot} rv`}>
-            <Image
-              src="/images/services-inicio.webp"
-              width={451}
-              height={610}
-              alt="Tela inicial do Sisloc Services com os atalhos de Checklist, Ordem de Manutenção, Rotas, Apontamento e Remessa"
-              sizes="(min-width: 980px) 420px, 80vw"
-            />
+            <div className={`${s.phone} ${s.phoneShot}`}>
+              <PhoneStatus dark />
+              <Image
+                src="/images/services-inicio-tela.webp"
+                width={271}
+                height={542}
+                alt="Tela inicial do Sisloc Services com os atalhos de Checklist, Ordem de Manutenção, Rotas, Apontamento e Remessa"
+                sizes="290px"
+              />
+            </div>
           </div>
           <div className="rv" style={d(2)}>
             <span className="eyebrow" data-scramble>

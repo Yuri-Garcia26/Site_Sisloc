@@ -7,6 +7,38 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, CircleCheck, FileSignature, ShoppingCart, Wallet } from 'lucide-react';
 import s from './Solucoes.module.css';
 
+/** Barra de status do celular: hora à esquerda, sinal e bateria à direita, com a "ilha" no meio. */
+export function PhoneStatus({ dark }: { dark?: boolean }) {
+  return (
+    <div className={s.status} data-dark={dark || undefined}>
+      <span>9:41</span>
+      <i className={s.island} />
+      <span className={s.statusIc}>
+        <svg viewBox="0 0 18 12" width="17" height="11">
+          <rect x="0" y="8" width="3" height="4" rx="1" />
+          <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
+          <rect x="10" y="3" width="3" height="9" rx="1" />
+          <rect x="15" y="0" width="3" height="12" rx="1" />
+        </svg>
+        <svg viewBox="0 0 26 12" width="24" height="11">
+          <rect
+            x="0.5"
+            y="0.5"
+            width="22"
+            height="11"
+            rx="3"
+            fill="none"
+            stroke="currentColor"
+            opacity=".45"
+          />
+          <rect x="2.5" y="2.5" width="16" height="7" rx="1.6" />
+          <rect x="24" y="4" width="1.6" height="4" rx=".8" opacity=".45" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
 /** Índice que avança a cada `ms` enquanto o elemento está visível. */
 function useCycle(n: number, ms: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -154,6 +186,7 @@ export function Approvals() {
   const [ref, i, on] = useCycle(PENDENTES.length + 1, 1500);
   return (
     <div ref={ref} className={s.phone} data-on={on || undefined} aria-hidden="true">
+      <PhoneStatus />
       <div className={s.phoneBar}>
         <b>Sisloc Gerencia</b>
         <small>Aprovações</small>
@@ -181,7 +214,7 @@ export function Approvals() {
       <p className={s.apFoot}>
         {i >= PENDENTES.length
           ? 'Tudo aprovado. Nada parado.'
-          : `${PENDENTES.length - i} pendentes`}
+          : `${PENDENTES.length - i} ${PENDENTES.length - i > 1 ? 'pendentes' : 'pendente'}`}
       </p>
     </div>
   );
@@ -199,6 +232,7 @@ export function ReturnCheck() {
   const [ref, i, on] = useCycle(ITENS_DEVOLUCAO.length + 1, 1300);
   return (
     <div ref={ref} className={s.phone} data-on={on || undefined} aria-hidden="true">
+      <PhoneStatus />
       <div className={s.phoneBar}>
         <b>Devolução</b>
         <small>Retroescavadeira · Contrato 4821</small>
