@@ -5,13 +5,20 @@ import s from './sobre-nos.module.css';
 import { hero, midia, numeros } from './conteudo';
 import { StatCounter } from './StatCounter';
 
-/** Escolhe 1080p em telas largas / alta densidade; 720p no celular ou com "economia de dados". */
+/**
+ * O fundo fica sob uma camada escura, então o 720p (7,6 MB) basta na maioria das telas.
+ * O 1080p (19 MB) só entra em telas muito grandes com conexão rápida, sem "economia de dados".
+ */
 function querHD() {
   if (typeof window === 'undefined') return false;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (conn?.saveData) return false;
-  const largura = Math.max(window.innerWidth, window.screen?.width || 0);
-  return largura * Math.min(window.devicePixelRatio || 1, 2) > 1400;
+  const conn = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string; downlink?: number };
+    }
+  ).connection;
+  if (!conn || conn.saveData || conn.effectiveType !== '4g' || (conn.downlink ?? 0) < 20)
+    return false;
+  return window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 2200;
 }
 
 export function HeroVideo() {
@@ -20,46 +27,37 @@ export function HeroVideo() {
   const [pausado, setPausado] = useState(false);
   const [modalAberto, setModalAberto] = useState(false);
 
-  // Fonte do vídeo de fundo (definida no cliente para não baixar as duas versões)
+  // Fonte do vídeo de fundo (definida no cliente para não baixar as duas versões).
+  // A foto (poster) fica na tela até o vídeo ter carregado o bastante para tocar sem engasgar.
   useEffect(() => {
     const bg = bgRef.current;
     if (!bg) return;
-    const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    bg.src = querHD() ? midia.heroLoopHD : midia.heroLoopSD;
-    if (reduz) {
-      bg.pause();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // fora do corpo do efeito (evita renderização em cascata)
       queueMicrotask(() => setPausado(true));
-    } else {
-      bg.play().catch(() => setPausado(true));
+      return;
     }
-
-    // Se a janela crescer depois (maximizar / girar o celular), sobe para 1080p sem reiniciar
-    const onResize = () => {
-      if (bg.src.endsWith(midia.heroLoopHD) || !querHD()) return;
-      const t = bg.currentTime;
-      const tocando = !bg.paused;
-      bg.src = midia.heroLoopHD;
-      bg.addEventListener(
-        'loadedmetadata',
-        () => {
-          bg.currentTime = t;
-          if (tocando) bg.play();
-        },
-        { once: true },
-      );
+    const tocar = () => {
+      if (bg.dataset.parado) return;
+      bg.play().catch(() => setPausado(true));
     };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    bg.addEventListener('canplaythrough', tocar, { once: true });
+    bg.src = querHD() ? midia.heroLoopHD : midia.heroLoopSD;
+    bg.load();
+    return () => bg.removeEventListener('canplaythrough', tocar);
   }, []);
 
   const alternarFundo = () => {
     const bg = bgRef.current;
     if (!bg) return;
     if (bg.paused) {
-      bg.play();
+      delete bg.dataset.parado;
+      if (!bg.currentSrc) bg.src = querHD() ? midia.heroLoopHD : midia.heroLoopSD;
+      bg.play().catch(() => setPausado(true));
       setPausado(false);
     } else {
+      // marca a pausa do usuário para o vídeo não começar sozinho quando terminar de carregar
+      bg.dataset.parado = '1';
       bg.pause();
       setPausado(true);
     }
@@ -94,7 +92,7 @@ export function HeroVideo() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           poster={midia.heroPoster}
           aria-hidden="true"
         />
