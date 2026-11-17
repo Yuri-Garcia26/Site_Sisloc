@@ -93,6 +93,7 @@ export function SiteHeader() {
             width={117}
             height={34}
             priority
+            unoptimized
           />
           {onDark && (
             <Image
@@ -102,6 +103,7 @@ export function SiteHeader() {
               width={117}
               height={34}
               priority
+              unoptimized
             />
           )}
         </a>
