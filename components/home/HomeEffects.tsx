@@ -187,7 +187,7 @@ export default function HomeEffects() {
 
         // Brilho nos cards e botões magnéticos (só mouse)
         if (fine) {
-          qs('.card').forEach((c) => {
+          qs('.card, [data-glow]').forEach((c) => {
             const m = (e: MouseEvent) => {
               const r = c.getBoundingClientRect();
               c.style.setProperty('--mx', `${e.clientX - r.left}px`);

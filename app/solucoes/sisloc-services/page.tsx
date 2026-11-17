@@ -267,7 +267,7 @@ export default function SislocServicesPage() {
       {/* Solução definitiva */}
       <section className="sec" aria-labelledby="definitiva-title">
         <div className={`wrap ${s.split}`}>
-          <div className={`${s.shot} rv`}>
+          <div className={`${s.shot} rv`} data-glow>
             <div className={`${s.phone} ${s.phoneShot}`}>
               <PhoneStatus dark />
               <Image
@@ -344,7 +344,7 @@ export default function SislocServicesPage() {
                   Quero saber mais
                 </a>
               </div>
-              <div className={`${s.shot} rv`} style={d(2)}>
+              <div className={`${s.shot} rv`} data-glow style={d(2)}>
                 {m.img ? (
                   <Image
                     src={m.img.src}

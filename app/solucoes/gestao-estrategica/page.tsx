@@ -240,7 +240,7 @@ export default function GestaoEstrategicaPage() {
               Fale com um especialista
             </a>
           </div>
-          <div className={`${s.shot} rv`} style={d(2)}>
+          <div className={`${s.shot} rv`} data-glow style={d(2)}>
             <Image
               src="/images/ge-gestao-a-vista.webp"
               width={609}
@@ -314,7 +314,7 @@ export default function GestaoEstrategicaPage() {
               Fale com um especialista
             </a>
           </div>
-          <div className={`${s.shot} rv`} style={d(2)}>
+          <div className={`${s.shot} rv`} data-glow style={d(2)}>
             <Approvals />
           </div>
         </div>
