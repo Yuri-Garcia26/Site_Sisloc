@@ -75,8 +75,6 @@ export const missaoVisao = {
 export const valores = {
   eyebrow: 'Nossos valores',
   titulo: 'O que nos move todos os dias.',
-  texto:
-    'Cinco princípios que guiam cada linha de código, cada atendimento e cada parceria com nossos clientes.',
   itens: [
     {
       titulo: 'Pessoas',
@@ -123,5 +121,8 @@ export const cta = {
   texto: 'Descubra por que mais de 1.600 locadoras confiam no Sisloc.',
   botao: 'Quero conhecer o Sisloc',
   href: ERP_PATH,
-  foto: { src: `${IMG}logo-parede.jpg`, alt: 'Leo, CEO da Sisloc, de braços abertos diante do logo iluminado na sede' },
+  foto: {
+    src: `${IMG}logo-parede.jpg`,
+    alt: 'Leo, CEO da Sisloc, de braços abertos diante do logo iluminado na sede',
+  },
 };

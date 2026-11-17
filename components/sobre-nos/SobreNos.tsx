@@ -89,7 +89,6 @@ export function SobreNos() {
               />
             </figure>
             <div className={`${s.card} ${s.rv}`} data-reveal="pre" data-glow style={d(0.1)}>
-              <span className={s.num}>01 · MISSÃO</span>
               <h3>Nossa Missão</h3>
               <p>{missaoVisao.missao}</p>
             </div>
@@ -99,7 +98,6 @@ export function SobreNos() {
               data-glow
               style={d(0.2)}
             >
-              <span className={s.num}>02 · VISÃO</span>
               <h3>Nossa Visão</h3>
               <p>{missaoVisao.visao}</p>
             </div>
@@ -119,9 +117,6 @@ export function SobreNos() {
                 {valores.titulo}
               </h2>
             </div>
-            <p className={s.rv} data-reveal="pre" style={d(0.12)}>
-              {valores.texto}
-            </p>
           </div>
           <div className={s.valores}>
             {valores.itens.map((v, i) => (
@@ -132,7 +127,6 @@ export function SobreNos() {
                 style={d(i < 3 ? i * 0.08 : (i - 3) * 0.08)}
               >
                 <Image src={v.img} alt="" fill sizes="(max-width: 960px) 100vw, 600px" />
-                <span className={s.n}>{String(i + 1).padStart(2, '0')}</span>
                 <h3>{v.titulo}</h3>
                 <p>{v.texto}</p>
               </article>
@@ -167,7 +161,6 @@ export function SobreNos() {
               fill
               sizes="(max-width: 960px) 100vw, 55vw"
             />
-            <span className={s.tag}>#sislocker</span>
           </div>
         </div>
       </section>
@@ -175,6 +168,9 @@ export function SobreNos() {
       {/* CTA */}
       <section className={`${s.section} ${s.cta}`}>
         <div className={`wrap ${s.grid}`}>
+          <div className={s.img}>
+            <Image src={cta.foto.src} alt={cta.foto.alt} fill sizes="45vw" />
+          </div>
           <div className={s.txt}>
             <span className={`eyebrow ${s.rv}`} data-reveal="pre" data-scramble>
               {cta.eyebrow}
@@ -190,9 +186,6 @@ export function SobreNos() {
                 {cta.botao} <span className="arr">→</span>
               </a>
             </div>
-          </div>
-          <div className={s.img}>
-            <Image src={cta.foto.src} alt={cta.foto.alt} fill sizes="45vw" />
           </div>
         </div>
       </section>
