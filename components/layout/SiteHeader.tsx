@@ -29,9 +29,10 @@ function MegaMenu({ id, label, links }: { id: string; label: string; links: NavL
         <ul>
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} {...linkProps(link.href)}>
-                {link.label}
+              <a href={link.href} {...linkProps(link.href)} data-desc={link.desc ? '' : undefined}>
+                {link.desc ? <b>{link.label}</b> : link.label}
                 {link.badge && <span className="badge-ia">{link.badge}</span>}
+                {link.desc && <small>{link.desc}</small>}
               </a>
             </li>
           ))}

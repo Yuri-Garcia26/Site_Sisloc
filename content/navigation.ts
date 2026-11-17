@@ -1,15 +1,22 @@
 import { externalLinks } from './company';
 
-export type NavLink = { label: string; href: string; badge?: string };
+export type NavLink = { label: string; href: string; badge?: string; desc?: string };
 
 export const ERP_PATH = '/solucoes/sisloc-sistema-de-gestao/';
 export const ISA_PATH = '/solucoes/isa/';
 
-// Submenu "Sistema de Gestão" não está no inventário: itens provisórios, a partir dos títulos do ERP.
+// Submenu "Sistema de Gestão": os dois produtos, como no site atual. O Locsis abre no site próprio.
 export const erpMenu: NavLink[] = [
-  { label: 'Sistema de gestão - ERP', href: ERP_PATH },
-  { label: 'Módulos financeiros e gestão administrativa', href: `${ERP_PATH}#modulos-financeiros` },
-  { label: 'Módulos gerenciais, vendas e serviços', href: `${ERP_PATH}#modulos-gerenciais` },
+  {
+    label: 'Sisloc ERP',
+    href: ERP_PATH,
+    desc: 'Sistema robusto e completo, com soluções que crescem junto com a sua locadora.',
+  },
+  {
+    label: 'Locsis',
+    href: externalLinks.locsis,
+    desc: 'Sistema 100% online, para simplificar a gestão de micro e pequenas locadoras.',
+  },
 ];
 
 export const solutionsMenu: NavLink[] = [

@@ -221,6 +221,23 @@
 .nav-mega a:hover {
   background: var(--surface);
 }
+/* Itens com descrição (Sistema de Gestão: Sisloc ERP e Locsis) */
+.nav-mega a[data-desc] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  white-space: normal;
+}
+.nav-mega a[data-desc] b {
+  color: var(--brand-strong, #ff7200);
+  font-weight: 700;
+}
+.nav-mega a[data-desc] small {
+  color: var(--ink-2, #5f5856);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
 
 .burger[aria-expanded='true'] .burger-open,
 .burger[aria-expanded='false'] .burger-close {

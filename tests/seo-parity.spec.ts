@@ -381,6 +381,19 @@ test('menu suspenso legível sobre o hero escuro da ISA', async ({ page }) => {
   expect(await link.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(26, 29, 38)');
 });
 
+test('menu Sistema de Gestão só com Sisloc ERP e Locsis', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Sistema de Gestão' }).click();
+  const links = page.locator('#menu-sistema a');
+  await expect(links).toHaveCount(2);
+  await expect(links.nth(0)).toHaveAttribute('href', '/solucoes/sisloc-sistema-de-gestao/');
+  await expect(links.nth(0)).toContainText('Sisloc ERP');
+  await expect(links.nth(1)).toHaveAttribute('href', 'https://locsis.com/');
+  await expect(links.nth(1)).toHaveAttribute('target', '_blank');
+  await expect(links.nth(1)).toContainText('Locsis');
+});
+
 test('fotos novas com o layout de destaque', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#necessidade .showcase')).toHaveCount(2);
