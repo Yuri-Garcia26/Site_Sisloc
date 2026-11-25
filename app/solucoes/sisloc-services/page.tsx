@@ -23,7 +23,7 @@ import HomeEffects from '@/components/home/HomeEffects';
 import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
 import { ReturnCheck, PhoneStatus } from '@/components/solucoes/visuals';
-import { Motion } from '@/components/solucoes/Motion';
+import { Motion, RouteFx, type ScreenFx } from '@/components/solucoes/Motion';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { company } from '@/content/company';
@@ -86,8 +86,67 @@ type Detalhe = {
   img?: { src: string; w: number; h: number; alt: string };
   /** pontos que pulsam sobre a imagem (posição em %) */
   dots?: { x: string; y: string }[];
+  /** animação do conteúdo da tela (ver ScreenFx em components/solucoes/Motion.tsx) */
+  fx?: ScreenFx[];
+  overlay?: ReactNode;
   visual?: ReactNode;
 };
+
+// Fundos das telas do app (amostrados das imagens), para os blocos que "montam" o conteúdo.
+const TELA_ESCURA = '#243034';
+const CARTAO = '#f4f5f5';
+
+// Checklist: os cartões entram um a um, o "Sim" é tocado, a foto dispara o flash e a assinatura é desenhada.
+const FX_CHECKLIST: ScreenFx[] = [
+  { k: 'cover', l: 5.6, t: 26.6, w: 40.8, h: 11.2, c: TELA_ESCURA, d: 0.2 },
+  { k: 'ping', x: 42.7, y: 29.5, d: 0.9 },
+  { k: 'cover', l: 5.6, t: 38.8, w: 40.8, h: 9.4, c: TELA_ESCURA, d: 1.4 },
+  { k: 'ping', x: 26.5, y: 44.8, d: 2 },
+  { k: 'cover', l: 5.6, t: 48.8, w: 40.8, h: 23.6, c: TELA_ESCURA, d: 2.6 },
+  { k: 'flash', l: 8, t: 52, w: 36.5, h: 19, d: 3.3 },
+  // a assinatura fica por baixo do cartão: só começa a ser desenhada depois que ele aparece
+  { k: 'cover', l: 14.5, t: 78.5, w: 23, h: 11.5, c: CARTAO, d: 4.6, slow: true },
+  { k: 'cover', l: 5.6, t: 73.6, w: 40.8, h: 20, c: TELA_ESCURA, d: 4.1 },
+  { k: 'ping', x: 42.3, y: 80.7, d: 6.2 },
+];
+
+// Manutenção: o painel conta as ordens, os cartões chegam em sequência e cada um é aberto.
+const FX_MANUTENCAO: ScreenFx[] = [
+  { k: 'ping', x: 61.7, y: 19.7, d: 0.3 },
+  { k: 'cover', l: 33.2, t: 25.2, w: 37.6, h: 8.6, c: '#1b2f36', d: 0.6 },
+  { k: 'cover', l: 34.3, t: 39.7, w: 36.2, h: 10.7, c: '#1b2f36', d: 1.4 },
+  { k: 'cover', l: 34.3, t: 51.3, w: 36.2, h: 10.5, c: '#1b2f36', d: 2 },
+  { k: 'cover', l: 34.3, t: 62.6, w: 36.2, h: 10.7, c: '#1b2f36', d: 2.6 },
+  { k: 'ping', x: 68, y: 47, d: 3.6 },
+  { k: 'ping', x: 68, y: 58.5, d: 4.4 },
+  { k: 'ping', x: 68, y: 70, d: 5.2 },
+  { k: 'ping', x: 67.4, y: 73.2, d: 6.2 },
+];
+
+// Parte diária: o operador preenche a observação, salva e aparece "Apontado com sucesso".
+const FX_DIARIA: ScreenFx[] = [
+  { k: 'cover', l: 37.9, t: 67.4, w: 20.5, h: 3.4, c: '#ffffff', d: 0.6, slow: true },
+  { k: 'ping', x: 67, y: 80.5, d: 2.8 },
+  { k: 'cover', l: 41.8, t: 28.7, w: 27.2, h: 7.6, c: '#151e21', d: 3.4 },
+  { k: 'ping', x: 72.4, y: 42, d: 5 },
+];
+
+// Rotas: o veículo segue a linha azul do mapa e os pinos dos atendimentos pulsam.
+const ROTA = (
+  <RouteFx
+    w={620}
+    h={428}
+    path="M127 206 C160 200 190 196 225 190 S300 192 340 193 S372 191 387 196"
+    pins={[
+      [152, 186],
+      [230, 97],
+      [281, 250],
+      [386, 62],
+      [387, 200],
+      [451, 127],
+    ]}
+  />
+);
 
 // Mesma ordem do site atual.
 const DETALHES: Detalhe[] = [
@@ -109,6 +168,7 @@ const DETALHES: Detalhe[] = [
       { x: '56%', y: '80.5%' },
       { x: '56%', y: '90.5%' },
     ],
+    fx: FX_CHECKLIST,
     img: {
       src: '/images/services-checklist.webp',
       w: 402,
@@ -124,6 +184,7 @@ const DETALHES: Detalhe[] = [
       'Acesso ao almoxarifado móvel de peças, vinculado a cada mecânico/técnico',
       'Abertura da ordem de manutenção através de QRCode',
     ],
+    fx: FX_MANUTENCAO,
     img: {
       src: '/images/services-manutencao.webp',
       w: 460,
@@ -141,6 +202,7 @@ const DETALHES: Detalhe[] = [
       'Saiba o tempo médio de deslocamento e onde estão seus motoristas e técnicos',
       'Acompanhe em tempo real os deslocamentos e otimize a sua operação.',
     ],
+    overlay: ROTA,
     img: {
       src: '/images/services-rotas.webp',
       w: 620,
@@ -157,6 +219,7 @@ const DETALHES: Detalhe[] = [
       'Eventos, que poderão resultar em cobranças na ficha de locação do cliente',
       'Assinaturas dos responsáveis na obra',
     ],
+    fx: FX_DIARIA,
     img: {
       src: '/images/services-diaria.webp',
       w: 433,
@@ -363,9 +426,9 @@ export default function SislocServicesPage() {
                   Quero saber mais
                 </a>
               </div>
-              <div className={`${s.shot} rv`} data-glow style={d(2)}>
+              <div className={`${s.shot} ${m.img ? '' : s.shotCompact} rv`} data-glow style={d(2)}>
                 {m.img ? (
-                  <Motion className={s.motionMod} dots={m.dots}>
+                  <Motion className={s.motionMod} dots={m.dots} fx={m.fx} overlay={m.overlay}>
                     <Image
                       src={m.img.src}
                       width={m.img.w}
