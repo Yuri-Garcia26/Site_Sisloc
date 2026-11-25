@@ -59,7 +59,7 @@ export function PinnedStory() {
             Cada negócio é único
           </span>
           <h2 id="story-title">
-            Soluções feitas para a <em>sua</em> locadora
+            Soluções feitas para a sua <em>locadora</em>
           </h2>
           <p className="lead">
             Gestão inteligente, adaptada aos interesses específicos de cada locadora.

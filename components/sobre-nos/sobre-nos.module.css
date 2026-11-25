@@ -265,7 +265,7 @@
 }
 .stat b span {
   color: var(--laranja);
-  margin-left: 1px;
+  margin-right: 2px;
 }
 .stat small {
   font-family: var(--mono-c);
@@ -634,7 +634,7 @@
 }
 .cta .img img {
   object-fit: cover;
-  object-position: 30% 40%;
+  object-position: 35% 30%;
 }
 
 /* ---------- Modal do filme ---------- */

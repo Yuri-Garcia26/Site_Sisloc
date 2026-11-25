@@ -16,7 +16,7 @@ export const midia = {
   // Abre no modal com o player sem cookies (youtube-nocookie), carregado só ao clicar.
   // Sem id, o botão "Assistir ao filme" fica oculto.
   filmeYoutubeId: 'U25A8c7vOc4' as string | null,
-  citacaoFundo: '/images/sobre-time-sentado-1920.webp',
+  citacaoFundo: '/images/sobre-time-segredo-1920.webp',
 };
 
 export const hero = {
@@ -30,7 +30,8 @@ export const hero = {
 
 export const numeros = [
   { valor: 180, rotulo: 'Colaboradores' },
-  { valor: 1600, rotulo: 'Clientes' },
+  { valor: 1750, rotulo: 'Clientes' },
+  // Usuários: aguardando o número atualizado (Leo).
   { valor: 8000, rotulo: 'Usuários' },
   // O pacote trazia 390 cidades; o site usa 420+ cidades (390 são as funções do sistema). Confirmar.
   { valor: 420, rotulo: 'Cidades' },
@@ -47,15 +48,18 @@ export const historia = {
     'O Sisloc é o sistema mais completo para gestão das locadoras de equipamentos e é o software de locação mais vendido do Brasil!',
   ano: '1991',
   anoTexto: 'Mais de 35 anos de liderança nacional',
+  // Fotos enviadas pelo marketing (docs/melhorias site). A primeira ocupa a coluna alta.
   fotos: [
     {
-      src: `${IMG}historia-minas.jpg`,
-      alt: 'Vista aérea de Belo Horizonte, cidade sede da Sisloc, com as montanhas ao fundo',
-      legenda: 'De Minas para o Brasil',
+      src: `${IMG}historia-patio.jpg`,
+      alt: 'Gestor de costas, com capacete na mão, diante do pátio de plataformas elevatórias ao pôr do sol',
     },
-    { src: `${IMG}obra.jpg`, alt: 'Canteiro de obras com máquinas em operação, visto do alto' },
-    { src: `${IMG}escavadeira.jpg`, alt: 'Vista aérea de uma escavadeira' },
-  ],
+    {
+      src: `${IMG}historia-fundadores.jpg`,
+      alt: 'Fundadores da Sisloc revisando anotações diante dos computadores nos primeiros anos da empresa',
+    },
+    { src: `${IMG}historia-logo.jpg`, alt: 'Logo iluminado da Sisloc na parede da sede' },
+  ] as { src: string; alt: string; legenda?: string }[],
 };
 
 export const citacao = {
@@ -79,7 +83,7 @@ export const valores = {
     {
       titulo: 'Pessoas',
       texto: 'Orgulho do que fazemos e de termos as melhores pessoas em nosso time.',
-      img: `${IMG}time-terraco.jpg`,
+      img: `${IMG}time-terraco-centro.jpg`,
     },
     {
       titulo: 'Comprometimento com o cliente',
@@ -92,16 +96,16 @@ export const valores = {
       img: `${IMG}codigo.jpg`,
     },
     {
-      titulo: 'Resultados',
-      texto:
-        'Resultados sustentáveis como forma de garantir a perpetuidade da empresa e a parceria com nossos clientes.',
-      img: `${IMG}escritorio-laranja.jpg`,
-    },
-    {
       titulo: 'Empatia',
       texto:
         'Se colocar no lugar do outro, construindo relacionamentos baseados no respeito e na transparência, dizendo sempre o que pensa, de forma construtiva.',
       img: `${IMG}reuniao.jpg`,
+    },
+    {
+      titulo: 'Resultados',
+      texto:
+        'Resultados sustentáveis como forma de garantir a perpetuidade da empresa e a parceria com nossos clientes.',
+      img: `${IMG}escritorio-laranja.jpg`,
     },
   ],
 };
@@ -122,7 +126,7 @@ export const cta = {
   botao: 'Quero conhecer o Sisloc',
   href: ERP_PATH,
   foto: {
-    src: `${IMG}logo-parede.jpg`,
-    alt: 'Leo, CEO da Sisloc, de braços abertos diante do logo iluminado na sede',
+    src: `${IMG}stand.jpg`,
+    alt: 'Estande da Sisloc em feira do setor de locação, com o time de camiseta laranja atendendo os visitantes',
   },
 };

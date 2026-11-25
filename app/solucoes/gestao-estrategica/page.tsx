@@ -5,16 +5,22 @@ import Image from 'next/image';
 import {
   ArrowRight,
   BadgeCheck,
+  BellRing,
   ChartPie,
   CheckCheck,
   CircleDollarSign,
   Clock,
+  FileText,
+  Gauge,
   Hammer,
   KeyRound,
   MapPin,
+  MessageCircle,
+  MonitorSmartphone,
   Package,
   Receipt,
   ShoppingCart,
+  Target,
   Smartphone,
   TrendingUp,
   UserCheck,
@@ -27,7 +33,8 @@ import HeroGradient from '@/components/home/HeroGradient';
 import HomeEffects from '@/components/home/HomeEffects';
 import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
-import { Approvals, BiDashboard } from '@/components/solucoes/visuals';
+import { BiDashboard } from '@/components/solucoes/visuals';
+import { Motion } from '@/components/solucoes/Motion';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { company } from '@/content/company';
@@ -85,6 +92,22 @@ const SPARKS = [
   'M0 20 L20 22 L40 14 L60 12 L80 10 L100 6',
   'M0 12 L20 10 L40 16 L60 14 L80 18 L100 16',
 ];
+// Vantagens do Gestão à Vista (grid de 6 cards, priorizando IA e recursos modernos)
+const VANTAGENS_GAV = [
+  {
+    icon: MessageCircle,
+    t: 'Consulte os dados da sua locadora por voz ou texto direto no WhatsApp com a ISA',
+  },
+  { icon: FileText, t: 'Relatórios automáticos em PDF com a ISA sem custo adicional' },
+  { icon: BellRing, t: 'Alertas inteligentes e agendados no WhatsApp com a ISA Avisa' },
+  { icon: Target, t: 'Decisões mais assertivas e sem "achismo", baseadas em dados reais' },
+  {
+    icon: Gauge,
+    t: 'Mais de 100 gráficos prontos e indicadores personalizados em um só lugar',
+  },
+  { icon: MonitorSmartphone, t: 'Acesso Web e Mobile com modos Light e Dark' },
+];
+
 const VANTAGENS = [
   {
     icon: CheckCheck,
@@ -173,14 +196,14 @@ export default function GestaoEstrategicaPage() {
         <div className="wrap">
           <div className={`sec-head ${s.center} rv`}>
             <span className="eyebrow" data-scramble>
-              Dois aplicativos
+              Duas aplicações
             </span>
             <h2 id="apps-title">
-              Aplicativos para <em>Gestão Estratégica</em>
+              Soluções para <em>Gestão Estratégica</em>
             </h2>
             <p className="lead">
               O Gestão à Vista e o Sisloc Gerencia foram desenvolvidos para dar a você, gestor,
-              autonomia e facilidade no dia a dia. São dois aplicativos que irão possibilitar que
+              autonomia e facilidade no dia a dia. São duas aplicações que irão possibilitar que
               você foque naquilo que mais importa: os clientes e o crescimento da sua locadora.
             </p>
           </div>
@@ -220,7 +243,7 @@ export default function GestaoEstrategicaPage() {
 
       {/* Gestão à Vista */}
       <section className={`sec ${s.anchor}`} id="gestao-a-vista" aria-labelledby="gav-title">
-        <div className={`wrap ${s.split}`}>
+        <div className={`wrap ${s.split} ${s.splitWide}`}>
           <div className="rv">
             <span className="eyebrow" data-scramble>
               Gestão à Vista
@@ -236,18 +259,26 @@ export default function GestaoEstrategicaPage() {
               Com ele, você consegue tomar decisões mais assertivas e baseada em dados para a sua
               locadora.
             </p>
-            <a className="btn btn-primary" href="#contato">
+            <a className={`btn btn-primary ${s.btnGap}`} href="#contato">
               Fale com um especialista
             </a>
           </div>
-          <div className={`${s.shot} rv`} data-glow style={d(2)}>
-            <Image
-              src="/images/ge-gestao-a-vista.webp"
-              width={609}
-              height={377}
-              alt="Gestão à Vista aberto no notebook, no tablet e no celular, com gráficos de indicadores da locadora"
-              sizes="(min-width: 980px) 560px, 100vw"
-            />
+          <div className={`${s.shot} ${s.shotWide} rv`} data-glow style={d(2)}>
+            <Motion
+              caption="Ilustração · dados fictícios"
+              chips={[
+                { label: 'Faturamento do mês', value: '+12%', top: '0', left: '0' },
+                { label: 'Ocupação da frota', value: '87%', tone: 'ok', bottom: '10%', right: '0' },
+              ]}
+            >
+              <Image
+                src="/images/ge-gestao-a-vista.webp"
+                width={609}
+                height={377}
+                alt="Gestão à Vista aberto no notebook, no tablet e no celular, com gráficos de indicadores da locadora"
+                sizes="(min-width: 980px) 640px, 100vw"
+              />
+            </Motion>
           </div>
         </div>
       </section>
@@ -295,9 +326,37 @@ export default function GestaoEstrategicaPage() {
         </div>
       </section>
 
+      {/* Vantagens do Gestão à Vista */}
+      <section className="sec" aria-labelledby="vantagens-gav-title">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <span className="eyebrow" data-scramble>
+              Por que usar
+            </span>
+            <h2 id="vantagens-gav-title">
+              Vantagens do <em>Sisloc Gestão à Vista</em>
+            </h2>
+          </div>
+          <ul className={s.adv}>
+            {VANTAGENS_GAV.map(({ icon: Icon, t }, i) => (
+              <li key={t} className="rv" style={d(i)}>
+                <span className={s.benefitIc}>
+                  <Icon size={20} aria-hidden />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Sisloc Gerencia */}
-      <section className={`sec ${s.anchor}`} id="sisloc-gerencia" aria-labelledby="gerencia-title">
-        <div className={`wrap ${s.split}`}>
+      <section
+        className={`sec ${s.anchor} ${s.soft}`}
+        id="sisloc-gerencia"
+        aria-labelledby="gerencia-title"
+      >
+        <div className={`wrap ${s.split} ${s.splitWide}`}>
           <div className="rv">
             <span className="eyebrow" data-scramble>
               Sisloc Gerencia
@@ -310,18 +369,37 @@ export default function GestaoEstrategicaPage() {
               contas a pagar de qualquer lugar, de forma ágil, em um aplicativo amigável e simples
               de operar.
             </p>
-            <a className="btn btn-primary" href="#contato">
+            <a className={`btn btn-primary ${s.btnGap}`} href="#contato">
               Fale com um especialista
             </a>
           </div>
-          <div className={`${s.shot} rv`} data-glow style={d(2)}>
-            <Approvals />
+          <div className={`${s.shot} ${s.shotWide} rv`} data-glow style={d(2)}>
+            <Motion
+              className={s.motionPhone}
+              chips={[
+                {
+                  label: 'Solicitação 018045',
+                  value: 'Aprovada ✓',
+                  tone: 'ok',
+                  bottom: '14%',
+                  left: '0',
+                },
+              ]}
+            >
+              <Image
+                src="/images/ge-gerencia-tela.webp"
+                width={475}
+                height={475}
+                alt="Tela de Autorização de Compras do aplicativo Sisloc Gerencia, com solicitações aguardando aprovação"
+                sizes="(min-width: 980px) 440px, 90vw"
+              />
+            </Motion>
           </div>
         </div>
       </section>
 
       {/* Vantagens */}
-      <section className={`sec ${s.soft}`} aria-labelledby="vantagens-title">
+      <section className="sec" aria-labelledby="vantagens-title">
         <div className="wrap">
           <div className="sec-head rv">
             <span className="eyebrow" data-scramble>

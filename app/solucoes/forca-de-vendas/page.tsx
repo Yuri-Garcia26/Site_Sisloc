@@ -51,6 +51,8 @@ const PROCESSOS = [
   'Controle do funil de vendas',
   'Gestão de atividades',
   'Controle de assinatura',
+  'Integração com Sisloc',
+  'Menos retrabalho',
 ];
 const RECURSOS = [
   {
@@ -137,7 +139,6 @@ export default function ForcaDeVendasPage() {
           </div>
           <div className={s.heroVis}>
             <CrmPipeline />
-            <span className={s.tagIllus}>Ilustração · dados fictícios</span>
           </div>
         </div>
       </section>
@@ -203,7 +204,7 @@ export default function ForcaDeVendasPage() {
               Facilite sua gestão com o <em>Força de Vendas</em>
             </h2>
             <p className="lead">Otimize os processos de vendas da sua locadora com o nosso CRM</p>
-            <a className="btn btn-primary" href="#contato">
+            <a className={`btn btn-primary ${s.btnGap}`} href="#contato">
               Quero saber mais
             </a>
           </div>

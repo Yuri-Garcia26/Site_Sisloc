@@ -128,9 +128,6 @@ export function HeroVideo() {
                 Assistir ao filme
               </button>
             )}
-            <a className={`${s.btn} ${s.btnGhost}`} href="#historia">
-              Conheça nossa história <span className={s.arr}>→</span>
-            </a>
           </div>
         </div>
 
@@ -139,8 +136,8 @@ export function HeroVideo() {
             {numeros.map((n) => (
               <div className={s.stat} key={n.rotulo}>
                 <b>
-                  <StatCounter valor={n.valor} />
                   <span>+</span>
+                  <StatCounter valor={n.valor} />
                 </b>
                 <small>{n.rotulo}</small>
               </div>

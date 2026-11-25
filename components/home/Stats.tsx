@@ -2,7 +2,6 @@
 const STATS = [
   { to: 1600, text: 'Locadoras que usam o melhor sistema de gestão do Brasil.' },
   { to: 8000, text: 'Usuários que realizam as tarefas de forma fácil e eficiente' },
-  { to: 390, text: 'Funções que facilitam o dia a dia dos profissionais de locação' },
   { to: 35, text: 'Anos de experiência em gestão para locadoras de equipamentos' },
 ];
 

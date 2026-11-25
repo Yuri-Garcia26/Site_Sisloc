@@ -221,7 +221,13 @@
 .nav-mega a:hover {
   background: var(--surface);
 }
-/* Itens com descrição (Sistema de Gestão: Sisloc ERP e Locsis) */
+/* Soluções: itens com descrição, em duas colunas como no site atual */
+.nav-mega ul:has(a[data-desc]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  width: min(640px, calc(100vw - 48px));
+}
 .nav-mega a[data-desc] {
   flex-direction: column;
   align-items: flex-start;

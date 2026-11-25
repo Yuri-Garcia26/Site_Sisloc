@@ -787,7 +787,16 @@ h3 {
 }
 @media (min-width: 760px) {
   .stats ul {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* 3 números: no celular o último ocupa a linha inteira */
+.stats li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 760px) {
+  .stats li:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 .stats li {

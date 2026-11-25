@@ -7,7 +7,6 @@ import { externalLinks } from '@/content/company';
 import {
   CONTACT_PATH,
   ISA_PATH,
-  erpMenu,
   isaLink,
   mainLinks,
   solutionsMenu,
@@ -30,8 +29,17 @@ function MegaMenu({ id, label, links }: { id: string; label: string; links: NavL
           {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} {...linkProps(link.href)} data-desc={link.desc ? '' : undefined}>
-                {link.desc ? <b>{link.label}</b> : link.label}
-                {link.badge && <span className="badge-ia">{link.badge}</span>}
+                {link.desc ? (
+                  <b>
+                    {link.label}
+                    {link.badge && <span className="badge-ia">{link.badge}</span>}
+                  </b>
+                ) : (
+                  <>
+                    {link.label}
+                    {link.badge && <span className="badge-ia">{link.badge}</span>}
+                  </>
+                )}
                 {link.desc && <small>{link.desc}</small>}
               </a>
             </li>
@@ -88,20 +96,20 @@ export function SiteHeader() {
         <a className="logo" href="/" aria-label="Sisloc, página inicial">
           <Image
             className="logo-color"
-            src="/logos/sisloc.svg"
+            src="/logos/sisloc-site.svg"
             alt="Sisloc"
-            width={117}
-            height={34}
+            width={158}
+            height={44}
             priority
             unoptimized
           />
           {onDark && (
             <Image
               className="logo-light"
-              src="/logos/sisloc-branco.svg"
+              src="/logos/sisloc-site-branco.svg"
               alt="Sisloc"
-              width={117}
-              height={34}
+              width={158}
+              height={44}
               priority
               unoptimized
             />
@@ -109,7 +117,6 @@ export function SiteHeader() {
         </a>
         <nav className="nav" aria-label="Principal">
           <ul>
-            <MegaMenu id="menu-sistema" label="Sistema de Gestão" links={erpMenu} />
             <MegaMenu id="menu-solucoes" label="Soluções" links={solutionsMenu} />
             <li>
               <a href={isaLink.href} {...active(isaLink.href)}>
@@ -148,7 +155,6 @@ export function SiteHeader() {
       </div>
       <div id="menu-mobile" data-drawer hidden className="mmenu">
         <nav aria-label="Menu móvel">
-          <MobileGroup label="Sistema de Gestão" links={erpMenu} />
           <MobileGroup label="Soluções" links={solutionsMenu} />
           <a href={isaLink.href}>
             {isaLink.label}

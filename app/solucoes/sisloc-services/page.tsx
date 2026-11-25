@@ -23,6 +23,7 @@ import HomeEffects from '@/components/home/HomeEffects';
 import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
 import { ReturnCheck, PhoneStatus } from '@/components/solucoes/visuals';
+import { Motion } from '@/components/solucoes/Motion';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { company } from '@/content/company';
@@ -83,6 +84,8 @@ type Detalhe = {
   itens: string[];
   chips?: string[];
   img?: { src: string; w: number; h: number; alt: string };
+  /** pontos que pulsam sobre a imagem (posição em %) */
+  dots?: { x: string; y: string }[];
   visual?: ReactNode;
 };
 
@@ -97,6 +100,14 @@ const DETALHES: Detalhe[] = [
       'Campos de textos customizados',
       'Informações de não-conformidade',
       'Levantamento de avarias',
+    ],
+    dots: [
+      { x: '56%', y: '28.8%' },
+      { x: '56%', y: '34.9%' },
+      { x: '56%', y: '44.6%' },
+      { x: '56%', y: '59.8%' },
+      { x: '56%', y: '80.5%' },
+      { x: '56%', y: '90.5%' },
     ],
     img: {
       src: '/images/services-checklist.webp',
@@ -194,7 +205,7 @@ export default function SislocServicesPage() {
         <div className="hero-bg" aria-hidden="true">
           <HeroGradient />
         </div>
-        <div className={`wrap hero-body ${e.heroBody}`}>
+        <div className={`wrap hero-body ${e.heroBody} ${s.heroWide}`}>
           <div>
             <span className={`eyebrow ${e.heroEyebrow}`}>Serviços operacionais</span>
             <h1 className={e.heroTitle} id="sv-title">
@@ -217,15 +228,23 @@ export default function SislocServicesPage() {
             </div>
           </div>
           <div className={s.heroVis}>
-            <Image
-              className={s.heroImg}
-              src="/images/services-apps.webp"
-              width={588}
-              height={332}
-              alt="Telas do aplicativo Sisloc Services em cinco celulares: checklist, manutenção, rotas, parte diária e devolução"
-              sizes="(min-width: 980px) 600px, 100vw"
-              priority
-            />
+            <Motion
+              className={s.motionHero}
+              chips={[
+                { label: 'Checklist', value: 'Concluído ✓', tone: 'ok', top: '4%', left: '2%' },
+                { label: 'Rota do dia', value: '6 visitas', tone: 'ok', bottom: '6%', right: '2%' },
+              ]}
+            >
+              <Image
+                className={s.heroImg}
+                src="/images/services-apps.webp"
+                width={588}
+                height={332}
+                alt="Telas do aplicativo Sisloc Services em cinco celulares: checklist, manutenção, rotas, parte diária e devolução"
+                sizes="(min-width: 980px) 700px, 100vw"
+                priority
+              />
+            </Motion>
           </div>
         </div>
       </section>
@@ -235,10 +254,10 @@ export default function SislocServicesPage() {
         <div className="wrap">
           <div className={`sec-head ${s.center} rv`}>
             <span className="eyebrow" data-scramble>
-              5 módulos
+              Funcionalidades
             </span>
             <h2 id="modulos-title">
-              5 módulos para facilitar o dia a dia da sua <em>equipe de campo</em>
+              5 soluções integradas para facilitar o dia a dia da sua <em>equipe de campo</em>
             </h2>
             <p className="lead">
               Conheça os 5 módulos do Sisloc Services que irão trazer praticidade e eficiência para
@@ -346,13 +365,15 @@ export default function SislocServicesPage() {
               </div>
               <div className={`${s.shot} rv`} data-glow style={d(2)}>
                 {m.img ? (
-                  <Image
-                    src={m.img.src}
-                    width={m.img.w}
-                    height={m.img.h}
-                    alt={m.img.alt}
-                    sizes="(min-width: 980px) 480px, 90vw"
-                  />
+                  <Motion className={s.motionMod} dots={m.dots}>
+                    <Image
+                      src={m.img.src}
+                      width={m.img.w}
+                      height={m.img.h}
+                      alt={m.img.alt}
+                      sizes="(min-width: 980px) 520px, 90vw"
+                    />
+                  </Motion>
                 ) : (
                   m.visual
                 )}

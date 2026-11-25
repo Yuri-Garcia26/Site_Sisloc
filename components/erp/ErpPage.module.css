@@ -87,7 +87,8 @@
 /* ---------- Logo 3D (símbolo oficial em camadas) ---------- */
 .markStage {
   --h: clamp(210px, 25vw, 320px);
-  --gap: 44px;
+  /* camadas começam pouco afastadas: a junção fica suave, sem "estalo" */
+  --gap: 16px;
   position: relative;
   display: grid;
   place-items: center;
@@ -111,16 +112,17 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateY(-75deg) scale(0.6);
+  /* entrada suave: giro curto, escala próxima do final e curva sem arranque brusco */
+  transform: rotateY(-32deg) translateY(16px) scale(0.88);
   opacity: 0;
   transition:
-    transform 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.9s ease;
+    transform 2.4s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 1.4s ease-out;
 }
 .markStage[data-ready] .markSpin {
   transform: none;
   opacity: 1;
-  animation: markIdle 7s ease-in-out 2.2s infinite alternate;
+  animation: markIdle 7s ease-in-out 2.6s infinite alternate;
 }
 @keyframes markIdle {
   from {
@@ -138,7 +140,7 @@
   overflow: visible;
   fill: color-mix(in srgb, #9c3c00, #ee6608 calc(var(--i) / var(--n) * 100%));
   transform: translateZ(calc((var(--i) - var(--n) / 2) * var(--gap)));
-  transition: transform 1.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 35ms);
+  transition: transform 2.2s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--i) * 25ms);
 }
 .markShadow {
   position: absolute;
@@ -504,7 +506,8 @@
 .moreNote {
   margin-top: auto;
   padding-top: 18px;
-  color: var(--brand-strong);
+  /* só texto, não é link: mesma cor dos itens para não parecer clicável */
+  color: var(--ink-soft);
   font-size: 14px;
   font-weight: 700;
 }
@@ -1131,9 +1134,7 @@
     background 0.35s,
     transform 0.35s var(--ease);
 }
-.versions li:nth-child(4) {
-  grid-column: 2 / span 2;
-}
+/* 6 versões: duas linhas de 3 */
 .versions li::after {
   content: '';
   position: absolute;

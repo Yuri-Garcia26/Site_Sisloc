@@ -94,8 +94,8 @@ export function CrmPipeline() {
           <b>24%</b>
         </span>
         <span>
-          <small>Propostas digitais</small>
-          <b>100%</b>
+          <small>Qualificações</small>
+          <b>42</b>
         </span>
       </div>
       <div key={i} className={s.toast}>

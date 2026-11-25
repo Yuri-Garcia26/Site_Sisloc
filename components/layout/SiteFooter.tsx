@@ -19,7 +19,13 @@ export function SiteFooter() {
         <div className="f-grid">
           <div className="f-brand">
             <span className="logo">
-              <Image src="/logos/sisloc-branco.svg" alt="Sisloc" width={117} height={34} unoptimized />
+              <Image
+                src="/logos/sisloc-site-branco.svg"
+                alt="Sisloc"
+                width={158}
+                height={44}
+                unoptimized
+              />
             </span>
             <span>Fale com nossa equipe</span>
             <a

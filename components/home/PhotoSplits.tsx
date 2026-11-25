@@ -38,21 +38,6 @@ export default function PhotoSplits() {
               utilizado para atualizarmos nossas soluções, com o objetivo de oferecer o que existe
               de <strong>mais moderno em gestão e tecnologia</strong> para a sua locadora.
             </p>
-            <div className="mini-stats">
-              <div>
-                <strong>1991</strong>
-                <span>desde o começo da história</span>
-              </div>
-              <div>
-                <strong>
-                  <span className="cnt" data-to="180">
-                    180
-                  </span>
-                  +
-                </strong>
-                <span>colaboradores</span>
-              </div>
-            </div>
           </div>
         </div>
         <div className="split flip">

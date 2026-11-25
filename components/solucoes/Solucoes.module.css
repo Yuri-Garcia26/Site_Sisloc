@@ -594,6 +594,10 @@
   align-items: center;
   gap: 40px;
 }
+/* Respiro entre o texto e o botão (o .lead não tem margem embaixo) */
+.btnGap {
+  margin-top: 28px;
+}
 .steps {
   position: relative;
   display: grid;
@@ -1014,4 +1018,221 @@
     stroke-dashoffset: 0;
     transition: none;
   }
+}
+
+/* =========================================================
+   Motion das imagens de produto (components/solucoes/Motion.tsx)
+   ========================================================= */
+.motion {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  perspective: 1100px;
+}
+.motionTilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.motionStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  animation: motionFloat 6.5s ease-in-out infinite;
+}
+.motionStage img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: auto;
+}
+.motion .heroImg {
+  animation: none;
+}
+/* brilho que atravessa a imagem de tempos em tempos */
+.motionSheen {
+  position: absolute;
+  inset: -20% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 58%
+  );
+  mix-blend-mode: soft-light;
+  transform: translateX(-70%);
+  animation: motionSheen 6s ease-in-out 1.2s infinite;
+}
+/* pontos que pulsam em sequência (ex.: chamadas da tela do checklist) */
+.motionDot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--brand, #ff7200);
+  box-shadow: 0 0 0 0 rgba(255, 114, 0, 0.55);
+  opacity: 0.25;
+  animation: motionPing calc(var(--n) * 1.1s) ease-out calc(var(--k) * 1.1s) infinite;
+}
+/* chips de indicadores que entram e ficam flutuando */
+.motionChip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 36px -18px rgba(50, 43, 42, 0.45);
+  transform: translateZ(40px);
+  animation:
+    motionChipIn 0.8s cubic-bezier(0.33, 1, 0.68, 1) calc(0.5s + var(--k) * 0.35s) backwards,
+    motionChipBob 5s ease-in-out calc(var(--k) * -1.6s) infinite alternate;
+}
+.motionChip small {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8e8784);
+}
+.motionChip b {
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.motionChip[data-tone='up'] b::after {
+  content: ' ▲';
+  font-size: 11px;
+  color: #15803d;
+}
+.motionChip[data-tone='down'] b::after {
+  content: ' ▼';
+  font-size: 11px;
+  color: #15803d;
+}
+.motionChip[data-tone='ok'] b {
+  color: #15803d;
+}
+.motionCaption {
+  margin-top: 18px;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-3, #8e8784);
+}
+@keyframes motionFloat {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes motionSheen {
+  0% {
+    transform: translateX(-70%);
+  }
+  45%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+@keyframes motionPing {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(255, 114, 0, 0.55);
+  }
+  12% {
+    opacity: 1;
+    box-shadow: 0 0 0 14px rgba(255, 114, 0, 0);
+  }
+  30%,
+  100% {
+    opacity: 0.25;
+    box-shadow: 0 0 0 0 rgba(255, 114, 0, 0);
+  }
+}
+@keyframes motionChipIn {
+  from {
+    opacity: 0;
+    transform: translateZ(40px) translateY(16px) scale(0.92);
+  }
+}
+@keyframes motionChipBob {
+  to {
+    transform: translateZ(40px) translateY(-8px);
+  }
+}
+/* Cartão com mais espaço para o motion (Gestão à Vista, Gerencia) */
+.shotWide {
+  padding: 48px 36px 36px;
+}
+@media (min-width: 980px) {
+  .splitWide {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+@media (max-width: 640px) {
+  .motionChip {
+    padding: 8px 10px;
+  }
+  .motionChip b {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motionStage,
+  .motionSheen,
+  .motionDot,
+  .motionChip {
+    animation: none !important;
+  }
+  .motionSheen {
+    display: none;
+  }
+}
+/* Tela real do Sisloc Gerencia (imagem quadrada com o celular) */
+.motionPhone {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.motionPhone .motionStage {
+  border-radius: 32px;
+}
+/* Sisloc Services: hero com mais espaço para o motion e telas dos módulos */
+@media (min-width: 980px) {
+  :global(.hero-body).heroWide {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+.motionHero {
+  max-width: 720px;
+}
+.motionHero .heroImg {
+  max-width: none;
+}
+.motionHero .motionStage {
+  overflow: visible;
+}
+.motionHero .motionSheen {
+  display: none;
+}
+.motionMod {
+  max-width: 520px;
+  margin-inline: auto;
+}
+.motionMod .motionStage img {
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+}
+/* o palco abraça a imagem, para os pontos (em %) caírem no lugar certo */
+.motionMod .motionStage {
+  width: fit-content;
+  margin-inline: auto;
 }

@@ -5,26 +5,40 @@ export type NavLink = { label: string; href: string; badge?: string; desc?: stri
 export const ERP_PATH = '/solucoes/sisloc-sistema-de-gestao/';
 export const ISA_PATH = '/solucoes/isa/';
 
-// Submenu "Sistema de Gestão": os dois produtos, como no site atual. O Locsis abre no site próprio.
-export const erpMenu: NavLink[] = [
+// Menu "Soluções": reúne o antigo "Sistema de Gestão" (Sisloc ERP e Locsis) e os demais produtos,
+// cada um com a descrição curta do site atual. O Locsis abre no site próprio.
+export const solutionsMenu: NavLink[] = [
   {
-    label: 'Sisloc ERP',
+    label: 'ERP Sisloc',
     href: ERP_PATH,
-    desc: 'Sistema robusto e completo, com soluções que crescem junto com a sua locadora.',
+    desc: 'ERP especializado em gestão para locadoras de todos os portes e grupos de equipamentos.',
   },
   {
     label: 'Locsis',
     href: externalLinks.locsis,
     desc: 'Sistema 100% online, para simplificar a gestão de micro e pequenas locadoras.',
   },
-];
-
-export const solutionsMenu: NavLink[] = [
-  { label: 'ERP', href: ERP_PATH },
-  { label: 'CRM de Vendas', href: '/solucoes/forca-de-vendas/' },
-  { label: 'Gestão Estratégica', href: '/solucoes/gestao-estrategica/' },
-  { label: 'Serviços Operacionais', href: '/solucoes/sisloc-services/' },
-  { label: 'ISA', href: ISA_PATH, badge: 'IA' },
+  {
+    label: 'CRM de Vendas',
+    href: '/solucoes/forca-de-vendas/',
+    desc: 'Gestão completa do processo de vendas e relacionamento com o cliente potencial.',
+  },
+  {
+    label: 'Gestão Estratégica',
+    href: '/solucoes/gestao-estrategica/',
+    desc: 'Ferramentas desenvolvidas para dar ao gestor autonomia e facilidade no dia a dia.',
+  },
+  {
+    label: 'Serviços Operacionais',
+    href: '/solucoes/sisloc-services/',
+    desc: 'Módulos para trazer eficiência e praticidade ao time operacional.',
+  },
+  {
+    label: 'ISA',
+    href: ISA_PATH,
+    badge: 'IA',
+    desc: 'A inteligência artificial da Sisloc, direto no WhatsApp.',
+  },
 ];
 
 export const mainLinks: NavLink[] = [

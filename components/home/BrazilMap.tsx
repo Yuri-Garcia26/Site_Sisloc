@@ -65,7 +65,7 @@ export default function BrazilMap() {
             Estamos presentes em <em>todo o Brasil</em>
           </h2>
           <p className="lead map-lead">
-            São mais de 1.600 empresas, em mais de 420 cidades e em todos os estados do Brasil.
+            São mais de 1.600 locadoras, em mais de 420 cidades e em todos os estados do Brasil.
           </p>
           <a className="btn btn-primary mag" href="#contato">
             Solicite uma apresentação

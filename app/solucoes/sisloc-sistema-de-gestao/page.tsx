@@ -66,7 +66,7 @@ const DESTAQUES = [
   {
     icon: Boxes,
     titulo: '12 módulos integrados',
-    texto: 'Do orçamento à cobrança, sem planilhas paralelas.',
+    texto: 'Sem planilhas paralelas.',
   },
   {
     icon: Building2,
@@ -85,13 +85,16 @@ const DESTAQUES = [
   },
 ];
 
-// Versões do Sisloc (logos de docs/site_sisloc_images-02, recoloridas para fundo escuro), na ordem do arquivo.
+// Versões do Sisloc (logos de docs/site_sisloc_images-02, recoloridas para fundo escuro).
+// O Locsis vem logo depois do Start; o custom substitui o premium (logo gerado a partir do premium).
+// O logo do Locsis é provisório (texto) até chegar o arquivo oficial.
 const VERSOES = [
   { nome: 'start', cor: '#d9d5d2' },
+  { nome: 'Locsis', cor: '#ff7200', arquivo: 'locsis' },
   { nome: 'light', cor: '#94c356' },
   { nome: 'sys', cor: '#3ea3dc' },
   { nome: 'platinum', cor: '#999da2' },
-  { nome: 'premium', cor: '#d7a700' },
+  { nome: 'custom', cor: '#d7a700' },
 ];
 
 function Plus() {
@@ -134,8 +137,7 @@ export default function SistemaDeGestaoPage() {
             </h1>
             <p className="lead">
               Software de gestão para <strong>locadoras de equipamentos</strong> tem nome:{' '}
-              <strong>Sisloc</strong>. Tudo o que a sua locadora precisa em um único lugar, do
-              orçamento à cobrança.
+              <strong>Sisloc</strong>. Tudo o que a sua locadora precisa em um único lugar.
             </p>
             <div className="ctas">
               <a className="btn btn-primary mag" href="#contato">
@@ -222,10 +224,10 @@ export default function SistemaDeGestaoPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`/logos/versoes/sisloc-${v.nome}.webp`}
+                    src={`/logos/versoes/${v.arquivo ?? `sisloc-${v.nome}`}.webp`}
                     width={440}
                     height={220}
-                    alt={`Sisloc ${v.nome}`}
+                    alt={v.arquivo ? v.nome : `Sisloc ${v.nome}`}
                     loading="lazy"
                     decoding="async"
                   />
@@ -324,7 +326,7 @@ export default function SistemaDeGestaoPage() {
               Ecossistema Sisloc
             </span>
             <h2 id="alem-title">
-              Vá <em>além do ERP</em>
+              Além do <em>ERP</em>
             </h2>
             <p className="lead">Os outros produtos da Sisloc já nascem conectados ao Sisloc ERP.</p>
           </div>

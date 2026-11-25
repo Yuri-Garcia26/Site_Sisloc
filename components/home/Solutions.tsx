@@ -134,10 +134,7 @@ export default function Solutions() {
           <a className="card b-isa rv" href={ISA_PATH} style={{ '--d': '.16s' } as CSSProperties}>
             <span className="kicker">Novidade · Inteligência Artificial</span>
             <h3>ISA, a 1ª IA para locadoras</h3>
-            <p>
-              Revolucione a sua rotina comercial com uma assistente de vendas que trabalha junto com
-              o seu time.
-            </p>
+            <p>Revolucione a sua rotina com uma assistente que trabalha junto com o seu time.</p>
             <IsaChat />
             <span className="more">
               Conhecer a ISA <span>→</span>

@@ -68,11 +68,10 @@ export const MODULOS_GERENCIAIS: Modulo[] = [
     icon: KeyRound,
     itens: ['Remessas / Devoluções', 'Faturamento em lote', 'Complementos de locação'],
   },
-  // TODO: no site atual a Manutenção repete os itens do Fiscal; confirmar a lista correta com o produto.
   {
     nome: 'Manutenção',
     icon: Wrench,
-    itens: ['Emissão de notas fiscais', 'Exportações fiscais', 'Fatura de locação'],
+    itens: ['Controle de peças e serviços', 'Orçamentos', 'Manutenções de terceiros'],
   },
 ];
 

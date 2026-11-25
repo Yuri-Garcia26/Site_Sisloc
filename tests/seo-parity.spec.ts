@@ -375,23 +375,27 @@ test('demo da ISA não duplica mensagens ao trocar de situação', async ({ page
 test('menu suspenso legível sobre o hero escuro da ISA', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/solucoes/isa/');
-  await page.getByRole('button', { name: 'Sistema de Gestão' }).click();
-  const link = page.locator('#menu-sistema a').first();
+  await page.getByRole('button', { name: 'Soluções' }).click();
+  const link = page.locator('#menu-solucoes a').first();
   await expect(link).toBeVisible();
   expect(await link.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(26, 29, 38)');
 });
 
-test('menu Sistema de Gestão só com Sisloc ERP e Locsis', async ({ page }) => {
+test('menu Soluções reúne ERP Sisloc e Locsis, sem Sistema de Gestão nem Academy', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Sistema de Gestão' }).click();
-  const links = page.locator('#menu-sistema a');
-  await expect(links).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Sistema de Gestão' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Soluções' }).click();
+  const links = page.locator('#menu-solucoes a');
+  await expect(links).toHaveCount(6);
   await expect(links.nth(0)).toHaveAttribute('href', '/solucoes/sisloc-sistema-de-gestao/');
-  await expect(links.nth(0)).toContainText('Sisloc ERP');
+  await expect(links.nth(0)).toContainText('ERP Sisloc');
   await expect(links.nth(1)).toHaveAttribute('href', 'https://locsis.com/');
   await expect(links.nth(1)).toHaveAttribute('target', '_blank');
-  await expect(links.nth(1)).toContainText('Locsis');
+  await expect(links.filter({ hasText: 'Academy' })).toHaveCount(0);
+  await expect(links.locator('small')).toHaveCount(6);
 });
 
 test('fotos novas com o layout de destaque', async ({ page }) => {
@@ -508,10 +512,13 @@ test('ISA: clicar em cada ISA abre os exemplos dela no WhatsApp', async ({ page 
 
 test('logos oficiais em SVG no header e no footer', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#site-header .logo img').first()).toHaveAttribute('src', /sisloc.svg/);
+  await expect(page.locator('#site-header .logo img').first()).toHaveAttribute(
+    'src',
+    /sisloc-site.svg/,
+  );
   await expect(page.locator('#site-footer img').first()).toHaveAttribute(
     'src',
-    /sisloc-branco.svg/,
+    /sisloc-site-branco.svg/,
   );
   const loaded = await page
     .locator('#site-header .logo img')
