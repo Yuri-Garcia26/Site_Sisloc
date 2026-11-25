@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre Nós - SISLOC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens do novo site (teste-site) */
+  :root{
+    --laranja:#ff7200;
+    --laranja-esc:#e66700;
+    --amber:#ffc27a;
+    --ink:#1a1d26;
+    --ardosia:#4b5160;      /* ink-soft */
+    --cinza:#f7f6f4;        /* surface */
+    --linha:#e7e3de;
+    --preto:#322b2a;        /* navy (marrom-escuro da marca) */
+    --rodape:#2a2423;
+    --on-dark:#f3efee;
+    --on-dark-soft:#c9c1bf;
+    --branco:#FFFFFF;
+    --radius:20px;
+    --max:1200px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sh-card:0 1px 2px rgba(50,43,42,.04),0 10px 30px -18px rgba(50,43,42,.18);
+    --sh-card-hover:0 2px 4px rgba(50,43,42,.04),0 28px 60px -28px rgba(204,91,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ardosia);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja)}
+  .eyebrow::before{content:"";width:24px;height:1.5px;background:currentColor}
+  h1,h2,h3{color:var(--ink);line-height:1.08;letter-spacing:-.03em}
+  h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;margin:14px 0 20px}
+  .lead{font-size:1.12rem}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .2s,box-shadow .2s;font-family:inherit;white-space:nowrap}
+  .btn .arr{display:inline-block;transition:transform .2s}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn-laranja{background:var(--laranja);color:#fff;box-shadow:0 8px 22px -8px rgba(255,114,0,.6)}
+  .btn-laranja:hover{background:var(--laranja-esc);transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(255,114,0,.7)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-branco{background:#fff;color:var(--laranja);box-shadow:0 14px 30px -18px rgba(80,30,5,.5)}
+  .btn-branco:hover{transform:translateY(-2px)}
+
+  /* ---------- Header ---------- */
+  header.top{position:absolute;inset:0 0 auto;z-index:20;padding:22px 0}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between}
+  header.top img{height:34px;width:auto}
+  header.top nav{display:flex;gap:28px;font-size:15px;font-weight:500;color:rgba(243,239,238,.85)}
+  header.top nav a{text-decoration:none;position:relative;padding-bottom:4px}
+  header.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--laranja);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+  header.top nav a:hover{color:#fff}
+  header.top nav a:hover::after,header.top nav a.ativo::after{transform:scaleX(1)}
+  header.top nav a.ativo{color:#fff;font-weight:700}
+
+  /* ---------- Hero com vídeo ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--preto)}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:heroZoom 18s var(--ease) forwards}
+  @keyframes heroZoom{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(90deg,rgba(50,43,42,.94) 0%,rgba(50,43,42,.64) 45%,rgba(50,43,42,.18) 100%),
+      linear-gradient(0deg,rgba(42,36,35,.96) 0%,rgba(42,36,35,0) 45%)}
+  .hero-content{position:relative;z-index:2;padding-top:160px;padding-bottom:56px;width:100%}
+  .hero h1{color:#fff;font-size:clamp(2.5rem,5.6vw,4.3rem);font-weight:800;letter-spacing:-.04em;line-height:1.01;max-width:800px;margin:18px 0 22px}
+  .hero h1 em{font-style:normal;color:var(--laranja)}
+  .hero p{max-width:560px;font-size:1.15rem;color:var(--on-dark-soft)}
+  .hero .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .play-ico{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .play-ico::after{content:"";border-left:7px solid var(--laranja);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+  .stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.1);background:rgba(42,36,35,.55);backdrop-filter:blur(12px)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:26px 8px;text-align:left}
+  .stat + .stat{border-left:1px solid rgba(255,255,255,.1);padding-left:28px}
+  .stat b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+  .stat b i{font-style:normal}
+  .stat b span{color:var(--laranja);margin-left:1px}
+  .stat small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-soft);font-weight:500}
+  .video-toggle{position:absolute;z-index:3;right:24px;top:96px;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);color:#fff;cursor:pointer;font-size:13px;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+  .video-toggle:hover{background:var(--laranja);border-color:var(--laranja);transform:translateY(-3px)}
+
+  /* ---------- Seções ---------- */
+  section{padding:110px 0}
+  .historia .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+  .historia p + p{margin-top:16px}
+  .historia strong{color:var(--ink)}
+  .ano{display:flex;align-items:baseline;gap:14px;margin-top:34px;padding-top:28px;border-top:1px solid var(--linha)}
+  .ano b{font-size:3.6rem;font-weight:800;letter-spacing:-.04em;color:var(--laranja);line-height:1}
+  .ano span{font-weight:600;color:var(--ink);max-width:220px;line-height:1.35}
+  .mosaico{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+  .mosaico figure:first-child{grid-row:span 2}
+
+  /* Fotos: sombra quente + revelação em cortina (transição do novo site) */
+  .photo{border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:0 40px 80px -40px rgba(50,43,42,.55)}
+  .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease)}
+  .photo.pre{clip-path:inset(0 0 100% 0 round 20px)}
+  .photo.in{clip-path:inset(0 round 20px);transition:clip-path 1.2s var(--ease)}
+  .photo.in img{transform:scale(1)}
+  .photo:hover img{transform:scale(1.05)}
+  .photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(50,43,42,.8);backdrop-filter:blur(6px);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+
+  /* Citação com parallax */
+  .citacao{position:relative;padding:150px 0;color:#fff;background:var(--preto) url(frames/time-sentado.jpg) center/cover fixed;text-align:center;overflow:hidden}
+  .citacao::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(50,43,42,.88),rgba(50,43,42,.74))}
+  .citacao blockquote{position:relative;font-size:clamp(1.9rem,4.2vw,3.2rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;max-width:900px;margin:0 auto}
+  .citacao blockquote em{font-style:normal;color:var(--laranja)}
+  .citacao cite{position:relative;display:block;margin-top:24px;font-style:normal;color:var(--on-dark-soft);font-weight:500}
+
+  /* Cards: borda fina, sombra quente, hover com elevação e brilho que segue o mouse */
+  .card{position:relative;background:#fff;border:1px solid var(--linha);border-radius:var(--radius);padding:40px 34px;overflow:hidden;box-shadow:var(--sh-card);transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,114,0,.1),transparent 60%);transition:opacity .4s}
+  .card:hover{border-color:#f6c9a9;transform:translateY(-4px);box-shadow:var(--sh-card-hover)}
+  .card:hover::after{opacity:1}
+  .card .num{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--laranja)}
+  .card h3{font-size:1.6rem;font-weight:800;margin:12px 0 14px}
+  .card.escuro{background:var(--preto);border-color:#3d3534;color:var(--on-dark-soft);box-shadow:0 16px 30px -12px rgba(50,43,42,.5)}
+  .card.escuro h3{color:#fff}
+  .card.escuro:hover{border-color:rgba(255,114,0,.5)}
+
+  /* Missão / Visão */
+  .mv{background:var(--cinza)}
+  .mv .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:stretch}
+  .mv .photo{min-height:380px}
+
+  /* Valores */
+  .valores-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+  .valores-head p{max-width:420px}
+  .valores{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .valor{grid-column:span 2;position:relative;border-radius:var(--radius);overflow:hidden;min-height:400px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;isolation:isolate;box-shadow:var(--sh-card);transition:transform .3s var(--ease),box-shadow .3s}
+  .valor:nth-child(4),.valor:nth-child(5){grid-column:span 3}
+  .valor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.1s var(--ease)}
+  .valor::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(42,36,35,.96) 10%,rgba(42,36,35,.25) 65%,rgba(42,36,35,.05));transition:background .4s}
+  .valor:hover{transform:translateY(-4px);box-shadow:0 30px 60px -20px rgba(80,30,5,.45)}
+  .valor:hover img{transform:scale(1.06)}
+  .valor:hover::before{background:linear-gradient(0deg,rgba(42,36,35,.96) 20%,rgba(255,114,0,.32) 100%)}
+  .valor .n{position:absolute;top:22px;left:26px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--laranja);background:rgba(42,36,35,.6);backdrop-filter:blur(6px);padding:6px 11px;border-radius:99px}
+  .valor h3{color:#fff;font-size:1.35rem;font-weight:800;margin-bottom:8px}
+  .valor p{font-size:.95rem;color:var(--on-dark-soft);line-height:1.5}
+
+  /* Sislocker */
+  .sislocker{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--preto)}
+  .sislocker .grid{display:grid;grid-template-columns:1fr 1.15fr;min-height:560px}
+  .sislocker .txt{padding:96px 64px 96px max(24px,calc((100vw - var(--max))/2 + 24px));display:flex;flex-direction:column;justify-content:center}
+  .sislocker h2{color:#fff}
+  .sislocker h2 span{color:var(--laranja)}
+  .sislocker p{color:var(--on-dark-soft);max-width:440px;margin-bottom:32px}
+  .sislocker .img{position:relative}
+  .sislocker .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sislocker .img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--preto),transparent 30%)}
+  .tag{position:absolute;z-index:2;right:28px;bottom:28px;background:var(--laranja);color:#fff;font-weight:800;padding:10px 18px;border-radius:99px;font-size:.95rem;box-shadow:0 8px 22px -8px rgba(255,114,0,.6)}
+
+  /* CTA final */
+  .cta{background:var(--laranja);color:#fff;padding:0;overflow:hidden;position:relative}
+  .cta::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:-160px;bottom:-280px;background:radial-gradient(circle,rgba(255,194,122,.55),transparent 65%);pointer-events:none}
+  .cta .grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;position:relative}
+  .cta .txt{padding:90px 0}
+  .cta h2{color:#fff;margin-top:0}
+  .cta p{font-size:1.15rem;margin-bottom:30px;color:rgba(255,255,255,.92)}
+  .cta .eyebrow{color:#fff}
+  .cta .img{align-self:stretch;margin-right:calc(-1 * max(24px,(100vw - var(--max))/2 + 24px));clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+  .cta .img img{width:100%;height:100%;object-fit:cover}
+
+  /* Rodapé (igual ao novo site) */
+  footer{color:var(--on-dark-soft);background:var(--rodape);padding-block:64px 32px;font-size:14.5px}
+  .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .f-grid h2{color:#fff;font-family:var(--mono);font-size:13px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px;font-weight:500}
+  .f-grid ul{list-style:none;display:grid;gap:4px}
+  .f-grid a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;transition:color .2s}
+  .f-grid a:hover{color:#fff}
+  .f-brand{grid-column:1/-1}
+  .f-brand .logo img{height:34px;width:auto;margin-bottom:14px}
+  .f-brand > span{display:block}
+  .f-grid .f-phone{display:block;min-height:0;color:#fff;font-size:22px;font-weight:700;letter-spacing:-.01em;margin:4px 0 14px}
+  .f-grid .f-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .f-social a{display:grid;place-items:center;width:40px;min-height:40px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+  .f-social a:hover{background:var(--laranja);border-color:var(--laranja);transform:translateY(-3px)}
+  .f-social svg{width:18px;height:18px}
+  .f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+  .f-bottom a{text-decoration:none}
+  .f-bottom a:hover{color:#fff}
+  @media (min-width:900px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}.f-brand{grid-column:auto}}
+
+  /* Modal do filme */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(42,36,35,.92);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+  .modal.aberto{opacity:1;pointer-events:auto}
+  .modal video{width:min(1200px,100%);max-height:85vh;border-radius:16px;background:#000;transform:scale(.94);transition:transform .45s var(--ease)}
+  .modal.aberto video{transform:none}
+  .modal button{position:absolute;top:20px;right:24px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer;line-height:1}
+  .modal button:hover{background:var(--laranja)}
+
+  /* Revelação ao rolar (novo site: opacidade + blur + subida) */
+  .rv{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+  .rv.pre{opacity:0;filter:blur(4px);transform:translateY(34px)}
+  .card.rv,.valor.rv{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease),border-color .3s,box-shadow .3s}
+
+  @media (max-width:960px){
+    header.top nav{display:none}
+    section{padding:80px 0}
+    .historia .grid,.mv .grid,.sislocker .grid,.cta .grid{grid-template-columns:1fr}
+    .historia .grid{gap:44px}
+    .mv .photo{min-height:260px}
+    .valores-head{flex-direction:column;align-items:start}
+    .valores{grid-template-columns:1fr}
+    .valor,.valor:nth-child(4),.valor:nth-child(5){grid-column:auto;min-height:320px}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stats .stat{padding:22px 0}
+    .stats .stat:nth-child(odd){border-left:0;padding-left:0}
+    .stats .stat:nth-child(even){border-left:1px solid rgba(255,255,255,.1);padding-left:24px}
+    .stats .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+    .sislocker .txt{padding:72px 24px}
+    .sislocker .img{min-height:320px}
+    .cta .img{display:none}
+    .citacao{background-attachment:scroll}
+    .hero::after{background:linear-gradient(0deg,rgba(42,36,35,.96) 0%,rgba(50,43,42,.72) 50%,rgba(50,43,42,.48) 100%)}
+    .hero-content{padding-top:130px}
+  }
+  @media (max-width:899px){
+    footer{padding-block:44px 24px}
+    .f-grid{grid-template-columns:1fr;gap:0}
+    .f-brand{padding-bottom:22px}
+    .f-grid .f-phone{font-size:20px;margin:2px 0 8px}
+    .f-grid > div:not(.f-brand){border-top:1px solid rgba(255,255,255,.08);padding-block:16px}
+    .f-grid h2{margin-bottom:6px;font-size:12px}
+    .f-grid > div:not(.f-brand) ul{display:flex;flex-wrap:wrap;gap:0 20px}
+    .f-bottom{flex-direction:column;gap:6px;margin-top:0;padding-top:18px;font-size:12.5px}
+  }
+  @media (max-width:520px){
+    .mosaico{grid-template-rows:170px 170px}
+    .stats .stat{padding-block:18px}
+    .stats .stat:nth-child(even){padding-left:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .rv.pre{opacity:1;transform:none;filter:none}
+    .photo.pre{clip-path:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://sisloc.com/"><img src="assets/sisloc-branco.svg" alt="Sisloc" width="117" height="34"></a>
+    <nav>
+      <a href="#">Soluções</a><a href="#">Segmentos</a><a href="#">Clientes</a><a class="ativo" href="#">Sobre nós</a><a href="#">Blog</a><a href="#">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO: loop de b-roll silencioso ao fundo -->
+<section class="hero" style="padding:0">
+  <!-- 1080p em telas largas / alta densidade, 720p no celular (escolhido no script abaixo) -->
+  <video id="bg" autoplay muted loop playsinline preload="auto" poster="frames/escritorio.jpg"
+         data-hd="media/hero-loop-1080.mp4" data-sd="media/hero-loop-720.mp4"></video>
+  <button class="video-toggle" id="toggle" aria-label="Pausar vídeo de fundo">❚❚</button>
+
+  <div class="wrap hero-content">
+    <span class="eyebrow rv pre">Sobre nós · desde 1991</span>
+    <h1 class="rv pre" style="--d:.08s">Somos líderes em <em>gestão para locadoras</em> no Brasil.</h1>
+    <p class="rv pre" style="--d:.16s">Há mais de três décadas, de Minas para o país, construímos o sistema que move as empresas que movem a construção civil e a indústria.</p>
+    <div class="acoes rv pre" style="--d:.24s">
+      <button class="btn btn-laranja" id="abrirFilme"><span class="play-ico"></span>Assistir ao filme</button>
+      <a class="btn btn-ghost" href="#historia">Conheça nossa história <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b><i data-n="180">180</i><span>+</span></b><small>Colaboradores</small></div>
+      <div class="stat"><b><i data-n="1600">1.600</i><span>+</span></b><small>Clientes</small></div>
+      <div class="stat"><b><i data-n="8000">8.000</i><span>+</span></b><small>Usuários</small></div>
+      <div class="stat"><b><i data-n="390">390</i><span>+</span></b><small>Cidades</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="historia" id="historia">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow rv pre">Nossa história</span>
+      <h2 class="rv pre" style="--d:.06s">A base sólida de quem constrói o futuro.</h2>
+      <p class="lead rv pre" style="--d:.12s">Desde o começo da nossa história, em 1991, participamos do desenvolvimento da construção civil e industrial em nosso país, por meio do nosso sistema para empresas de locação de equipamentos que movimentam o segmento.</p>
+      <p class="rv pre" style="--d:.18s">Oferecemos soluções de gerenciamento eficazes, com total domínio nas regras de negócios das locadoras de pequeno, médio e grande porte e com expertise em diversos grupos de equipamento.</p>
+      <p class="rv pre" style="--d:.24s"><strong>O Sisloc é o sistema mais completo para gestão das locadoras de equipamentos e é o software de locação mais vendido do Brasil!</strong></p>
+      <div class="ano rv pre" style="--d:.3s"><b>1991</b><span>Mais de 35 anos de liderança nacional</span></div>
+    </div>
+    <div class="mosaico">
+      <figure class="photo pre"><img src="frames/historia-minas.jpg" alt="Colaborador com camiseta Sisloc e as bandeiras do Brasil e de Minas Gerais" loading="lazy"><figcaption>De Minas para o Brasil</figcaption></figure>
+      <figure class="photo pre" style="transition-delay:.15s"><img src="frames/obra.jpg" alt="Canteiro de obras com máquinas em operação" loading="lazy"></figure>
+      <figure class="photo pre" style="transition-delay:.3s"><img src="frames/escavadeira.jpg" alt="Vista aérea de uma escavadeira" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CITAÇÃO -->
+<section class="citacao">
+  <div class="wrap">
+    <blockquote class="rv pre">“O nosso segredo nunca foi software. <em>Sempre foram as pessoas.</em>”</blockquote>
+    <cite class="rv pre" style="--d:.15s">Leo, CEO Sisloc</cite>
+  </div>
+</section>
+
+<!-- MISSÃO E VISÃO -->
+<section class="mv">
+  <div class="wrap">
+    <div class="grid">
+      <figure class="photo pre"><img src="frames/missao-parede.jpg" alt="Parede da sede Sisloc com missão e valores" loading="lazy"></figure>
+      <div class="card rv pre" style="--d:.1s">
+        <span class="num">01 · MISSÃO</span>
+        <h3>Nossa Missão</h3>
+        <p>Contribuir com a melhoria dos resultados das empresas locadoras de bens móveis através da utilização de soluções tecnológicas inovadoras e aperfeiçoamento dos processos de gestão.</p>
+      </div>
+      <div class="card escuro rv pre" style="--d:.2s">
+        <span class="num">02 · VISÃO</span>
+        <h3>Nossa Visão</h3>
+        <p>Ser a maior empresa de software para locadoras da América Latina e estar entre as melhores empresas para se trabalhar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section>
+  <div class="wrap">
+    <div class="valores-head">
+      <div><span class="eyebrow rv pre">Nossos valores</span><h2 class="rv pre" style="--d:.06s;margin-bottom:0">O que nos move todos os dias.</h2></div>
+      <p class="rv pre" style="--d:.12s">Cinco princípios que guiam cada linha de código, cada atendimento e cada parceria com nossos clientes.</p>
+    </div>
+    <div class="valores">
+      <article class="valor rv pre"><img src="frames/time-terraco.jpg" alt="" loading="lazy"><span class="n">01</span><h3>Pessoas</h3><p>Orgulho do que fazemos e de termos as melhores pessoas em nosso time.</p></article>
+      <article class="valor rv pre" style="--d:.08s"><img src="frames/atendimento.jpg" alt="" loading="lazy"><span class="n">02</span><h3>Comprometimento com o cliente</h3><p>Trabalhar com amor e honrar os compromissos que temos com nossos clientes.</p></article>
+      <article class="valor rv pre" style="--d:.16s"><img src="frames/codigo.jpg" alt="" loading="lazy"><span class="n">03</span><h3>Inovação</h3><p>Liberdade com responsabilidade para poder inovar sempre.</p></article>
+      <article class="valor rv pre"><img src="frames/escritorio-laranja.jpg" alt="" loading="lazy"><span class="n">04</span><h3>Resultados</h3><p>Resultados sustentáveis como forma de garantir a perpetuidade da empresa e a parceria com nossos clientes.</p></article>
+      <article class="valor rv pre" style="--d:.08s"><img src="frames/reuniao.jpg" alt="" loading="lazy"><span class="n">05</span><h3>Empatia</h3><p>Se colocar no lugar do outro, construindo relacionamentos baseados no respeito e na transparência, dizendo sempre o que pensa, de forma construtiva.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SEJA UM SISLOCKER -->
+<section class="sislocker">
+  <div class="grid">
+    <div class="txt">
+      <span class="eyebrow rv pre">Carreiras</span>
+      <h2 class="rv pre" style="--d:.06s">Seja um <span>#sislocker</span></h2>
+      <p class="rv pre" style="--d:.12s">Quer fazer parte dessa empresa que não para de crescer? Confira nossas vagas e cadastre seu currículo!</p>
+      <div class="rv pre" style="--d:.18s"><a class="btn btn-laranja" href="#">Ver vagas abertas <span class="arr">→</span></a></div>
+    </div>
+    <div class="img"><img src="frames/aereo-time.jpg" alt="Time Sisloc reunido no terraço, visto de cima" loading="lazy"><span class="tag">#sislocker</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap grid">
+    <div class="txt">
+      <span class="eyebrow rv pre">Ainda não é cliente Sisloc?</span>
+      <h2 class="rv pre" style="--d:.06s">Sisloc ERP é o sistema #1 para Gestão de Locadoras.</h2>
+      <p class="rv pre" style="--d:.12s">Descubra por que mais de 1.600 locadoras confiam no Sisloc.</p>
+      <div class="rv pre" style="--d:.18s"><a class="btn btn-branco" href="#">Quero conhecer o Sisloc <span class="arr">→</span></a></div>
+    </div>
+    <div class="img"><img src="frames/logo-parede.jpg" alt="Logo Sisloc iluminado na parede da sede" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- RODAPÉ (mesmo conteúdo e estilo do novo site) -->
+<footer id="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <span class="logo"><img src="assets/sisloc-branco.svg" alt="Sisloc" width="117" height="34" loading="lazy"></span>
+        <span>Fale com nossa equipe</span>
+        <a class="f-phone" href="tel:+553132696600">+55 31 3269-6600</a>
+        <span>Rua Sergipe, 1087, Funcionários, Belo Horizonte, MG, 30130-174</span>
+        <ul class="f-social" aria-label="Redes sociais da Sisloc">
+          <li><a href="https://www.instagram.com/sislocsoftwares" target="_blank" rel="noopener" aria-label="Sisloc no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/sisloc-softwares/" target="_blank" rel="noopener" aria-label="Sisloc no LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a></li>
+          <li><a href="https://www.facebook.com/sislocsoftwares" target="_blank" rel="noopener" aria-label="Sisloc no Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.8-6 5.9-6 .4 0 1 0 1.5.1l1.1.2v3.3h-1.4c-.7 0-1.3.1-1.7.3-.3.2-.5.4-.7.6-.3.4-.4 1-.4 1.8V12h3.9l-.4 2.1-.3 1.6h-3.2v8.2C19.4 23.2 24 18.2 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.4 9.1 11.7Z"/></svg></a></li>
+          <li><a href="https://www.youtube.com/user/sislocoficial" target="_blank" rel="noopener" aria-label="Sisloc no YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a></li>
+        </ul>
+      </div>
+      <div><h2>Produtos</h2><ul><li><a href="#">Sisloc</a></li><li><a href="#">Locsis</a></li></ul></div>
+      <div><h2>Soluções</h2><ul><li><a href="#">Sistema de gestão - ERP</a></li><li><a href="#">CRM de Vendas</a></li><li><a href="#">Gestão Estratégica</a></li><li><a href="#">Serviços Operacionais</a></li><li><a href="#">ISA · Inteligência Artificial</a></li></ul></div>
+      <div><h2>Recursos</h2><ul><li><a href="#">Blog</a></li><li><a href="#">Reforma Tributária</a></li><li><a href="#">Seja um #sislocker</a></li><li><a href="#">Sisloc Academy</a></li><li><a href="#" style="color:#fff">Sobre Nós</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© Copyright 1991 – <span id="ano">2026</span> | Sisloc Softwares. Todos os direitos reservados.</span><a href="#">Política de Privacidade</a></div>
+  </div>
+</footer>
+
+<!-- Filme institucional completo (com áudio e legendas) -->
+<div class="modal" id="modal" role="dialog" aria-label="Filme institucional Sisloc">
+  <button id="fechar" aria-label="Fechar">×</button>
+  <video id="filme" controls preload="none" poster="frames/historia-bh.jpg">
+    <source src="media/sobre-nos-1080p.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Vídeo de fundo: respeita "reduzir movimento" e pode ser pausado
+  const bg = document.getElementById('bg'), toggle = document.getElementById('toggle');
+  // escolhe a resolução pela largura real em pixels da tela
+  const economia = navigator.connection && navigator.connection.saveData;
+  const querHD = () => !economia && Math.max(innerWidth, screen.width || 0) * Math.min(devicePixelRatio || 1, 2) > 1400;
+  bg.src = querHD() ? bg.dataset.hd : bg.dataset.sd;
+  // se a janela crescer depois (ex.: celular girado, janela maximizada), sobe para 1080p sem reiniciar o vídeo
+  addEventListener('resize', () => {
+    if (bg.src.endsWith(bg.dataset.hd) || !querHD()) return;
+    const t = bg.currentTime, tocando = !bg.paused;
+    bg.src = bg.dataset.hd;
+    bg.addEventListener('loadedmetadata', () => { bg.currentTime = t; if (tocando) bg.play(); }, { once: true });
+  });
+  bg.addEventListener('ended', () => { bg.currentTime = 0; bg.play(); });
+  if (reduz) { bg.removeAttribute('autoplay'); bg.pause(); toggle.textContent = '▶'; }
+  toggle.onclick = () => { if (bg.paused) { bg.play(); toggle.textContent = '❚❚'; } else { bg.pause(); toggle.textContent = '▶'; } };
+
+  // Modal do filme
+  const modal = document.getElementById('modal'), filme = document.getElementById('filme');
+  document.getElementById('abrirFilme').onclick = () => { modal.classList.add('aberto'); bg.pause(); filme.play(); };
+  const fechar = () => { if (!modal.classList.contains('aberto')) return; modal.classList.remove('aberto'); filme.pause(); if (toggle.textContent === '❚❚') bg.play(); };
+  document.getElementById('fechar').onclick = fechar;
+  modal.onclick = e => { if (e.target === modal) fechar(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+
+  // Brilho laranja que segue o mouse nos cards
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Revelações: .rv (fade + blur + subida) e .photo (cortina)
+  if (reduz) document.querySelectorAll('.pre').forEach(el => el.classList.remove('pre'));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.remove('pre'); el.classList.add('in'); io.unobserve(el);
+    // depois da entrada, hover sem atraso
+    el.addEventListener('transitionend', ev => { if (ev.propertyName === 'opacity') el.style.setProperty('--d', '0s'); }, { once: false });
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.pre').forEach(el => io.observe(el));
+  // rede de segurança para rolagem muito rápida: revela o que já passou da tela
+  let tick = false;
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+    document.querySelectorAll('.pre').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.9) { el.classList.remove('pre'); el.classList.add('in'); io.unobserve(el); } });
+    tick = false; }); }, { passive: true });
+
+  // Contadores
+  const fmt = n => n.toLocaleString('pt-BR');
+  const contar = el => { const alvo = +el.dataset.n, t0 = performance.now(), d = 1600;
+    const step = t => { const p = Math.min((t - t0) / d, 1); el.textContent = fmt(Math.round(alvo * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  if (!reduz) {
+    const ioN = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { contar(e.target); ioN.unobserve(e.target); } }));
+    document.querySelectorAll('[data-n]').forEach(el => { el.textContent = '0'; ioN.observe(el); });
+  }
+</script>
+</body>
+</html>

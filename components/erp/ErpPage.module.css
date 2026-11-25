@@ -112,16 +112,14 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  /* entrada suave: giro curto, escala próxima do final e curva sem arranque brusco */
+  /* entrada suave: giro curto, escala próxima do final e curva sem arranque brusco.
+     Sem opacity aqui: opacidade < 1 num elemento preserve-3d achata o símbolo (fica 2D)
+     e ele "pula" para 3D quando chega a 1. Quem aparece aos poucos são as camadas. */
   transform: rotateY(-32deg) translateY(16px) scale(0.88);
-  opacity: 0;
-  transition:
-    transform 2.4s cubic-bezier(0.33, 1, 0.68, 1),
-    opacity 1.4s ease-out;
+  transition: transform 2.4s cubic-bezier(0.33, 1, 0.68, 1);
 }
 .markStage[data-ready] .markSpin {
   transform: none;
-  opacity: 1;
   animation: markIdle 7s ease-in-out 2.6s infinite alternate;
 }
 @keyframes markIdle {
@@ -140,7 +138,23 @@
   overflow: visible;
   fill: color-mix(in srgb, #9c3c00, #ee6608 calc(var(--i) / var(--n) * 100%));
   transform: translateZ(calc((var(--i) - var(--n) / 2) * var(--gap)));
-  transition: transform 2.2s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--i) * 25ms);
+  /* cada camada é revelada de baixo para cima com borda suave (máscara), já em 3D */
+  -webkit-mask-image: linear-gradient(to top, #000 42%, transparent 58%);
+  mask-image: linear-gradient(to top, #000 42%, transparent 58%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  transition:
+    transform 2.2s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--i) * 25ms),
+    -webkit-mask-position 1.6s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--i) * 30ms),
+    mask-position 1.6s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--i) * 30ms);
+}
+.markStage[data-ready] .markLayer {
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
 }
 .markShadow {
   position: absolute;
