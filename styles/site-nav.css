@@ -1,6 +1,14 @@
 /* Ajustes do projeto sobre o CSS aprovado: mega-menu, logos e botões flutuantes. */
+/* Logo oficial (docs/logo-sisloc.pdf) no tamanho do site atual: 44px de altura no desktop, 36px no celular */
 .logo img {
   display: block;
+  width: auto;
+  height: 44px;
+}
+@media (max-width: 760px) {
+  .site-header .logo img {
+    height: 36px;
+  }
 }
 
 :root {

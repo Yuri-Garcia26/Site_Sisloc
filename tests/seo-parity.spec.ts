@@ -512,13 +512,10 @@ test('ISA: clicar em cada ISA abre os exemplos dela no WhatsApp', async ({ page 
 
 test('logos oficiais em SVG no header e no footer', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#site-header .logo img').first()).toHaveAttribute(
-    'src',
-    /sisloc-site.svg/,
-  );
+  await expect(page.locator('#site-header .logo img').first()).toHaveAttribute('src', /sisloc.svg/);
   await expect(page.locator('#site-footer img').first()).toHaveAttribute(
     'src',
-    /sisloc-site-branco.svg/,
+    /sisloc-branco.svg/,
   );
   const loaded = await page
     .locator('#site-header .logo img')

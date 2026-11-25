@@ -20,9 +20,9 @@ export function SiteFooter() {
           <div className="f-brand">
             <span className="logo">
               <Image
-                src="/logos/sisloc-site-branco.svg"
+                src="/logos/sisloc-branco.svg"
                 alt="Sisloc"
-                width={158}
+                width={152}
                 height={44}
                 unoptimized
               />

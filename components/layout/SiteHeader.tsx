@@ -96,9 +96,9 @@ export function SiteHeader() {
         <a className="logo" href="/" aria-label="Sisloc, página inicial">
           <Image
             className="logo-color"
-            src="/logos/sisloc-site.svg"
+            src="/logos/sisloc.svg"
             alt="Sisloc"
-            width={158}
+            width={152}
             height={44}
             priority
             unoptimized
@@ -106,9 +106,9 @@ export function SiteHeader() {
           {onDark && (
             <Image
               className="logo-light"
-              src="/logos/sisloc-site-branco.svg"
+              src="/logos/sisloc-branco.svg"
               alt="Sisloc"
-              width={158}
+              width={152}
               height={44}
               priority
               unoptimized
