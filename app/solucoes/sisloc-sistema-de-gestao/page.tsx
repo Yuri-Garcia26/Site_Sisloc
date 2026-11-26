@@ -88,9 +88,11 @@ const DESTAQUES = [
 // Versões do Sisloc (logos de docs/site_sisloc_images-02, recoloridas para fundo escuro).
 // O Locsis vem logo depois do Start; o custom substitui o premium (logo gerado a partir do premium).
 // O logo do Locsis é provisório (texto) até chegar o arquivo oficial.
-const VERSOES = [
+// Logos das versões em public/logos/versoes (440x220). A Locsis usa o logo oficial em SVG
+// (public/logos/locsis.svg), na versão branca para o fundo escuro.
+const VERSOES: { nome: string; cor: string; svg?: string }[] = [
   { nome: 'start', cor: '#d9d5d2' },
-  { nome: 'Locsis', cor: '#ff7200', arquivo: 'locsis' },
+  { nome: 'Locsis', cor: '#ff7200', svg: '/logos/locsis-branco.svg' },
   { nome: 'light', cor: '#94c356' },
   { nome: 'sys', cor: '#3ea3dc' },
   { nome: 'platinum', cor: '#999da2' },
@@ -222,15 +224,28 @@ export default function SistemaDeGestaoPage() {
                   className="rv"
                   style={{ '--d': `${0.1 + i * 0.1}s`, '--c': v.cor } as CSSProperties}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/logos/versoes/${v.arquivo ?? `sisloc-${v.nome}`}.webp`}
-                    width={440}
-                    height={220}
-                    alt={v.arquivo ? v.nome : `Sisloc ${v.nome}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {v.svg ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className={s.versionSvg}
+                      src={v.svg}
+                      width={180}
+                      height={29}
+                      alt={v.nome}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`/logos/versoes/sisloc-${v.nome}.webp`}
+                      width={440}
+                      height={220}
+                      alt={`Sisloc ${v.nome}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </li>
               ))}
             </ul>

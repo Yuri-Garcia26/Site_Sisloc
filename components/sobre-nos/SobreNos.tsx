@@ -126,7 +126,7 @@ export function SobreNos() {
                 key={v.titulo}
                 style={d(i < 3 ? i * 0.08 : (i - 3) * 0.08)}
               >
-                <Image src={v.img} alt="" fill sizes="(max-width: 960px) 100vw, 600px" />
+                <Image src={v.img} alt={v.alt} fill sizes="(max-width: 960px) 100vw, 600px" />
                 <h3>{v.titulo}</h3>
                 <p>{v.texto}</p>
               </article>

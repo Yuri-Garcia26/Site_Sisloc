@@ -10,7 +10,7 @@ export function NotClient({ label = 'Conheça o Sisloc' }: { label?: string }) {
       <div className={`wrap ${s.notClientIn} rv`}>
         <span className={s.notClientMark} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/sisloc-simbolo.svg" width={34} height={40} alt="" />
+          <img src="/logos/sisloc-simbolo.svg" width={34} height={40} alt="" aria-hidden="true" />
         </span>
         <div>
           <h2 id="nao-cliente-title">Ainda não é cliente Sisloc?</h2>

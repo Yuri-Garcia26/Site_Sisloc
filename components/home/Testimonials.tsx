@@ -9,19 +9,22 @@ const QUOTES = [
     text: 'Sabíamos que, para continuar crescendo, precisávamos cada vez mais de organização. O Sisloc conosco proporcionou a abertura de mais filiais.',
     name: 'Cristiano Zambolini',
     company: 'Conceito Locadora',
-    img: '/home/av-cristiano.webp',
+    img: '/images/avatar-depoimento-cliente-cristiano-sisloc.webp',
+    alt: 'Foto de perfil de Cristiano, cliente usuário do sistema Sisloc',
   },
   {
     text: 'A Sisloc nos mostrou que já tinha expertise naquilo que a gente procurava, com conhecimento e muito tempo de mercado. Optamos pela Sisloc também por ser uma empresa especializada no setor de locação e, na minha opinião, é, sem dúvida, o melhor sistema disponível atualmente.',
     name: 'Daniel Ascari',
     company: 'Big Rental',
-    img: '/home/av-daniel.webp',
+    img: '/images/avatar-depoimento-cliente-daniel-sisloc.webp',
+    alt: 'Foto de perfil de Daniel, cliente usuário do sistema Sisloc',
   },
   {
     text: 'O Sisloc auxilia na gestão de toda a empresa, nas tomadas de decisão e na implantação dos processos. Temos certeza de que a Sisloc nos ajudou e acompanhou todo o nosso crescimento, por isso está conosco desde sempre.',
     name: 'Bárbara Penido',
     company: 'Original Locações',
-    img: '/home/av-barbara.webp',
+    img: '/images/avatar-depoimento-cliente-barbara-sisloc.webp',
+    alt: 'Foto de perfil de Bárbara, cliente usuária do sistema Sisloc',
   },
 ];
 
@@ -49,7 +52,7 @@ export default function Testimonials() {
             >
               <blockquote>{q.text}</blockquote>
               <figcaption className="who">
-                <Image src={q.img} width={60} height={60} alt={`Foto de ${q.name}`} />
+                <Image src={q.img} width={60} height={60} sizes="60px" alt={q.alt} />
                 <div>
                   <b>{q.name}</b>
                   <span>{q.company}</span>

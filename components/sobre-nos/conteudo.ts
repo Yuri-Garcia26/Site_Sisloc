@@ -1,22 +1,23 @@
 // Todo o texto e as mídias da página ficam aqui, para editar sem mexer no layout.
-// Pacote original em docs/sobre-nos-nextjs; fotos em assets/images/sobre-*.jpg (o site gera os tamanhos).
+// Pacote original em docs/sobre-nos-nextjs; fotos em assets/images/ (o site gera os tamanhos).
+// Nomes e alt das fotos seguem a planilha do marketing (docs: "[Site] Imagens").
 import { externalLinks } from '@/content/company';
 import { ERP_PATH } from '@/content/navigation';
 // Os textos vêm da página atual sisloc.com/sobre-nos; a citação e os números vêm do filme institucional.
 
-const IMG = '/images/sobre-';
+const IMG = '/images/';
 const VIDEO = '/sobre-nos/video';
 
 export const midia = {
   heroLoopHD: `${VIDEO}/hero-loop-1080.mp4`, // 1920x1080, 23.976 fps, ~19 MB, sem áudio/legendas
   heroLoopSD: `${VIDEO}/hero-loop-720.mp4`, // 1280x720, ~7,6 MB (celular / economia de dados)
   // <video poster> e background-image não passam pelo next/image: usam direto um tamanho gerado.
-  heroPoster: '/images/sobre-escritorio-1440.webp',
+  heroPoster: '/images/1440/sobre-escritorio.webp',
   // Filme institucional completo no YouTube (https://www.youtube.com/watch?v=U25A8c7vOc4).
   // Abre no modal com o player sem cookies (youtube-nocookie), carregado só ao clicar.
   // Sem id, o botão "Assistir ao filme" fica oculto.
   filmeYoutubeId: 'U25A8c7vOc4' as string | null,
-  citacaoFundo: '/images/sobre-time-segredo-1920.webp',
+  citacaoFundo: '/images/1920/equipe-sislockers-cultura-organizacional-sisloc.webp',
 };
 
 export const hero = {
@@ -51,14 +52,17 @@ export const historia = {
   // Fotos enviadas pelo marketing (docs/melhorias site). A primeira ocupa a coluna alta.
   fotos: [
     {
-      src: `${IMG}historia-patio.jpg`,
-      alt: 'Gestor de costas, com capacete na mão, diante do pátio de plataformas elevatórias ao pôr do sol',
+      src: `${IMG}operador-patio-plataformas-elevatorias-locadora.jpg`,
+      alt: 'Profissional de locadora com capacete observa frota de plataformas elevatórias no pátio',
     },
     {
-      src: `${IMG}historia-fundadores.jpg`,
-      alt: 'Fundadores da Sisloc revisando anotações diante dos computadores nos primeiros anos da empresa',
+      src: `${IMG}atendimento-consultivo-especialistas-sisloc.jpg`,
+      alt: 'Especialistas da Sisloc realizam atendimento consultivo e planejamento com cliente',
     },
-    { src: `${IMG}historia-logo.jpg`, alt: 'Logo iluminado da Sisloc na parede da sede' },
+    {
+      src: `${IMG}logotipo-sisloc-painel-madeira-sede.jpg`,
+      alt: 'Logotipo da Sisloc iluminado em painel de madeira na recepção da sede da empresa',
+    },
   ] as { src: string; alt: string; legenda?: string }[],
 };
 
@@ -69,7 +73,11 @@ export const citacao = {
 };
 
 export const missaoVisao = {
-  foto: { src: `${IMG}missao-parede.jpg`, alt: 'Parede da sede Sisloc com missão e valores' },
+  // Aguardando a foto nova do marketing (gestor-tablet-patio-equipamentos-locacao).
+  foto: {
+    src: `${IMG}sobre-missao-parede.jpg`,
+    alt: 'Parede da sede da Sisloc com a missão e os valores da empresa',
+  },
   missao:
     'Contribuir com a melhoria dos resultados das empresas locadoras de bens móveis através da utilização de soluções tecnológicas inovadoras e aperfeiçoamento dos processos de gestão.',
   visao:
@@ -83,29 +91,36 @@ export const valores = {
     {
       titulo: 'Pessoas',
       texto: 'Orgulho do que fazemos e de termos as melhores pessoas em nosso time.',
-      img: `${IMG}time-terraco-centro.jpg`,
+      img: `${IMG}sobre-time-terraco-centro.jpg`,
+      alt: 'Colaboradores da Sisloc sorrindo juntos no terraço da sede',
     },
     {
       titulo: 'Comprometimento com o cliente',
       texto: 'Trabalhar com amor e honrar os compromissos que temos com nossos clientes.',
-      img: `${IMG}atendimento.jpg`,
+      // Aguardando a foto nova do marketing (equipe-tecnologia-comprometimento-sisloc).
+      img: `${IMG}sobre-atendimento.jpg`,
+      alt: 'Notebook em reunião por vídeo com cliente em mesa do escritório da Sisloc',
     },
     {
       titulo: 'Inovação',
       texto: 'Liberdade com responsabilidade para poder inovar sempre.',
-      img: `${IMG}codigo.jpg`,
+      // Aguardando a foto nova do marketing (inovacao-mascote-isa-evento-sisloc).
+      img: `${IMG}sobre-codigo.jpg`,
+      alt: 'Colaborador da Sisloc em frente ao computador no escritório',
     },
     {
       titulo: 'Empatia',
       texto:
         'Se colocar no lugar do outro, construindo relacionamentos baseados no respeito e na transparência, dizendo sempre o que pensa, de forma construtiva.',
-      img: `${IMG}reuniao.jpg`,
+      img: `${IMG}colaboradores-suporte-empatia-sisloc.jpg`,
+      alt: 'Colaboradores do suporte da Sisloc analisam tela de computador para atendimento ao cliente',
     },
     {
       titulo: 'Resultados',
       texto:
         'Resultados sustentáveis como forma de garantir a perpetuidade da empresa e a parceria com nossos clientes.',
-      img: `${IMG}escritorio-laranja.jpg`,
+      img: `${IMG}sobre-escritorio-laranja.jpg`,
+      alt: 'Escritório da Sisloc com parede laranja, logotipo e equipe trabalhando nos computadores',
     },
   ],
 };
@@ -116,7 +131,10 @@ export const sislocker = {
     'Quer fazer parte dessa empresa que não para de crescer? Confira nossas vagas e cadastre seu currículo!',
   botao: 'Ver vagas abertas',
   href: externalLinks.careers,
-  foto: { src: `${IMG}aereo-time.jpg`, alt: 'Time Sisloc reunido no terraço, visto de cima' },
+  foto: {
+    src: `${IMG}foto-aerea-time-completo-sislockers-sisloc.jpg`,
+    alt: 'Vista aérea de toda a equipe de colaboradores da Sisloc reunida em área externa',
+  },
 };
 
 export const cta = {
@@ -126,7 +144,7 @@ export const cta = {
   botao: 'Quero conhecer o Sisloc',
   href: ERP_PATH,
   foto: {
-    src: `${IMG}stand.jpg`,
-    alt: 'Estande da Sisloc em feira do setor de locação, com o time de camiseta laranja atendendo os visitantes',
+    src: `${IMG}estande-sisloc-erp-feira-analoc-locacao.jpg`,
+    alt: 'Estande da Sisloc ERP com visitantes e demonstrações de sistema em feira do setor de locação',
   },
 };

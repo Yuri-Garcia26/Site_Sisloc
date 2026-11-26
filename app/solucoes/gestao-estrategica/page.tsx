@@ -272,10 +272,10 @@ export default function GestaoEstrategicaPage() {
               ]}
             >
               <Image
-                src="/images/ge-gestao-a-vista.webp"
+                src="/images/dashboard-bi-gestao-a-vista-multiplataforma-sisloc.webp"
                 width={609}
                 height={377}
-                alt="Gestão à Vista aberto no notebook, no tablet e no celular, com gráficos de indicadores da locadora"
+                alt="Interface do sistema Gestão à Vista da Sisloc exibindo indicadores gráficos em notebook, tablet e celular"
                 sizes="(min-width: 980px) 640px, 100vw"
               />
             </Motion>

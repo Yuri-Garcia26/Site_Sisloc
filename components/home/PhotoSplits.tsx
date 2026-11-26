@@ -7,8 +7,8 @@ export default function PhotoSplits() {
       <div className="wrap">
         <div className="split">
           <PhotoShowcase
-            src="/images/home-necessidade.jpg"
-            alt="Profissional de locadora com capacete e colete laranja usando o celular no galpão de equipamentos"
+            src="/images/gestor-locadora-acessando-sistema-celular-estoque.jpg"
+            alt="Gestor de locadora com capacete e colete utiliza aplicativo no celular em galpão de equipamentos"
             focus="50% 12%"
             notes={[
               { tag: 'Remessa #10482', text: 'Escavadeira 320 · entregue' },
@@ -42,8 +42,8 @@ export default function PhotoSplits() {
         </div>
         <div className="split flip">
           <PhotoShowcase
-            src="/images/home-atendimento.jpg"
-            alt="Cliente e profissional da Sisloc se cumprimentando com aperto de mão em um galpão"
+            src="/images/atendimento-consultivo-parceria-locadora-sisloc.jpg"
+            alt="Especialista e gestor de locadora apertam as mãos em galpão de equipamentos durante atendimento consultivo"
             focus="65% 40%"
             notes={[
               { tag: 'Chamado #8841', text: 'Resolvido em 12 min' },

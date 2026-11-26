@@ -61,7 +61,14 @@ export function IntegrationHub() {
         <i />
         <i />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.hubLogo} src="/logos/sisloc-simbolo.svg" width={34} height={40} alt="" />
+        <img
+          className={s.hubLogo}
+          src="/logos/sisloc-simbolo.svg"
+          width={34}
+          height={40}
+          alt=""
+          aria-hidden="true"
+        />
       </span>
     </div>
   );

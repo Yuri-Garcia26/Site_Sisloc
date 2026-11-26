@@ -93,8 +93,8 @@ export function PinnedStory() {
 
         <div className={`${s.storyStage} rv`} style={{ '--d': '.12s' } as CSSProperties}>
           <Image
-            src="/images/erp-cada-negocio.jpg"
-            alt="Profissional de locadora com capacete e colete laranja, segurando um tablet, diante de máquinas e da equipe em campo"
+            src="/images/gestora-equipamentos-pesados-construcao-sisloc-erp.jpg"
+            alt="Gestora com capacete e colete de segurança diante de máquinas pesadas em operação gerida pelo Sisloc ERP"
             fill
             sizes="(min-width: 980px) 600px, 100vw"
             className={s.storyPhoto}

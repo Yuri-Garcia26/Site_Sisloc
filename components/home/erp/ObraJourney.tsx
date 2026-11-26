@@ -216,7 +216,7 @@ function SceneSisloc() {
         <i className={styles.ring} style={{ animationDelay: '0.9s' }} />
         <span className={styles.hubCore}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/sisloc-simbolo.svg" width={37} height={44} alt="" />
+          <img src="/logos/sisloc-simbolo.svg" width={37} height={44} alt="" aria-hidden="true" />
         </span>
         <b className={styles.hubLabel}>Sisloc em ação</b>
       </div>
