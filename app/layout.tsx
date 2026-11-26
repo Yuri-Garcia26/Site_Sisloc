@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
-import { IsaBar } from '@/components/layout/IsaBar';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <GtmNoScript />
         <ScrollProgress />
-        <IsaBar />
         <SiteHeader />
         <main id="top">{children}</main>
         <SiteFooter />

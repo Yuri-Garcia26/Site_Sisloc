@@ -199,38 +199,6 @@ h3 {
   background: linear-gradient(90deg, #ffc27a, #ff7200, #ff7200);
 }
 
-/* Barra ISA */
-.isa-bar {
-  background: var(--navy);
-  color: #f3f1ee;
-  font-size: 13px;
-  position: relative;
-  z-index: 31;
-}
-.isa-bar .wrap {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  padding-block: 8px;
-  flex-wrap: wrap;
-  text-align: center;
-}
-.chip-new {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  background: var(--brand-strong);
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 99px;
-}
-.isa-bar a {
-  color: #ff7200;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 /* Header */
 .site-header {
   position: sticky;

@@ -75,9 +75,11 @@ test('click_contact dispara no WhatsApp com o nome exato', async ({ page, contex
 });
 
 test('UTMs da sessão acompanham o link para a página da ISA', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?utm_source=google&utm_campaign=teste');
   await page.waitForFunction(() => document.cookie.includes('sisloc_lt'));
-  await page.locator('.isa-bar a').click();
+  // link ISA do menu principal (a barra de novidade saiu do topo)
+  await page.locator('#site-header .nav > ul > li > a[href^="/solucoes/isa/"]').click();
   await page.waitForURL('**/solucoes/isa/**');
   const url = new URL(page.url());
   expect(url.pathname).toBe('/solucoes/isa/');
@@ -227,13 +229,18 @@ test('chip da ISA usa o avatar oficial', async ({ page }) => {
   await expect(page.locator('.isa-chip .orb-s')).toHaveCount(0);
 });
 
-test('barra da ISA aparece na Home e some só na página da ISA', async ({ page }) => {
+test('sem a barra de novidade da ISA no topo das páginas', async ({ page }) => {
+  for (const path of [
+    '/',
+    '/sobre-nos/',
+    '/solucoes/sisloc-sistema-de-gestao/',
+    '/solucoes/isa/',
+  ]) {
+    const html = await (await page.request.get(path)).text();
+    expect(html, path).not.toContain('isa-bar');
+  }
   await page.goto('/');
-  await expect(page.locator('.isa-bar')).toHaveCount(1);
-  await page.goto('/solucoes/isa/');
   await expect(page.locator('.isa-bar')).toHaveCount(0);
-  const html = await (await page.request.get('/solucoes/isa/')).text();
-  expect(html).not.toContain('class="isa-bar"');
 });
 
 test('header fica claro sobre o hero escuro até rolar', async ({ page }) => {
