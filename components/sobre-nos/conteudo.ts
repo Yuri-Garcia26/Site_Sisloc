@@ -73,10 +73,9 @@ export const citacao = {
 };
 
 export const missaoVisao = {
-  // Aguardando a foto nova do marketing (gestor-tablet-patio-equipamentos-locacao).
   foto: {
-    src: `${IMG}sobre-missao-parede.jpg`,
-    alt: 'Parede da sede da Sisloc com a missão e os valores da empresa',
+    src: `${IMG}gestor-tablet-patio-equipamentos-locacao.jpg`,
+    alt: 'Gestor de locadora consulta tablet no pátio diante de plataformas elevatórias e máquinas',
   },
   missao:
     'Contribuir com a melhoria dos resultados das empresas locadoras de bens móveis através da utilização de soluções tecnológicas inovadoras e aperfeiçoamento dos processos de gestão.',
@@ -97,16 +96,14 @@ export const valores = {
     {
       titulo: 'Comprometimento com o cliente',
       texto: 'Trabalhar com amor e honrar os compromissos que temos com nossos clientes.',
-      // Aguardando a foto nova do marketing (equipe-tecnologia-comprometimento-sisloc).
-      img: `${IMG}sobre-atendimento.jpg`,
-      alt: 'Notebook em reunião por vídeo com cliente em mesa do escritório da Sisloc',
+      img: `${IMG}equipe-tecnologia-comprometimento-sisloc.jpg`,
+      alt: 'Equipe técnica da Sisloc colaborando nos computadores durante desenvolvimento de software',
     },
     {
       titulo: 'Inovação',
       texto: 'Liberdade com responsabilidade para poder inovar sempre.',
-      // Aguardando a foto nova do marketing (inovacao-mascote-isa-evento-sisloc).
-      img: `${IMG}sobre-codigo.jpg`,
-      alt: 'Colaborador da Sisloc em frente ao computador no escritório',
+      img: `${IMG}inovacao-mascote-isa-evento-sisloc.jpg`,
+      alt: 'Visitantes interagem com a mascote Isa no estande da Sisloc em feira de tecnologia',
     },
     {
       titulo: 'Empatia',
