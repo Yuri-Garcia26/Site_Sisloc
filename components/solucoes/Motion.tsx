@@ -63,6 +63,7 @@ export function RouteFx({
  * "Motion" das imagens de produto: a imagem flutua, inclina com o ponteiro, recebe um brilho
  * que passa de tempos em tempos e ganha chips/pontos animados por cima.
  * Com "reduzir movimento" ligado, tudo fica parado (CSS em Solucoes.module.css).
+ * still: a imagem fica parada (sem flutuar nem inclinar); só o conteúdo da tela se mexe.
  */
 export function Motion({
   children,
@@ -72,6 +73,7 @@ export function Motion({
   fxDur = 9,
   overlay,
   caption,
+  still = false,
   className = '',
 }: {
   children: ReactNode;
@@ -81,13 +83,14 @@ export function Motion({
   fxDur?: number;
   overlay?: ReactNode;
   caption?: string;
+  still?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el || still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(hover: hover)').matches) return;
     const target = { x: 0, y: 0 };
     const cur = { x: 0, y: 0 };
@@ -123,10 +126,10 @@ export function Motion({
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [still]);
 
   return (
-    <figure className={`${s.motion} ${className}`}>
+    <figure className={`${s.motion} ${still ? s.motionStill : ''} ${className}`}>
       <div ref={ref} className={s.motionTilt}>
         <div className={s.motionStage}>
           {children}

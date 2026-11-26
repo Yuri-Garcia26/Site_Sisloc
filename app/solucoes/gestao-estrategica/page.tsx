@@ -34,6 +34,7 @@ import HomeEffects from '@/components/home/HomeEffects';
 import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
 import { BiDashboard } from '@/components/solucoes/visuals';
+import { GavCharts } from '@/components/solucoes/GavCharts';
 import { Motion } from '@/components/solucoes/Motion';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -265,6 +266,8 @@ export default function GestaoEstrategicaPage() {
           </div>
           <div className={`${s.shot} ${s.shotWide} rv`} data-glow style={d(2)}>
             <Motion
+              still
+              overlay={<GavCharts />}
               caption="Ilustração · dados fictícios"
               chips={[
                 { label: 'Faturamento do mês', value: '+12%', top: '0', left: '0' },
