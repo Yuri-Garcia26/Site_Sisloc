@@ -1256,20 +1256,23 @@
   animation-name: fxCoverSlow;
   animation-timing-function: linear;
 }
+/* o bloco recolhe para a direita: o conteúdo vai aparecendo da esquerda para a direita
+   (mesmo efeito dos gráficos do Gestão à Vista) */
 @keyframes fxCover {
   0% {
     opacity: 1;
     transform: scaleX(1);
   }
-  7% {
-    opacity: 0;
-    transform: scaleX(0.96) translateY(-4px);
+  9%,
+  80% {
+    opacity: 1;
+    transform: scaleX(0);
   }
-  78% {
+  80.1% {
     opacity: 0;
-    transform: scaleX(0.96) translateY(-4px);
+    transform: scaleX(1);
   }
-  86%,
+  88%,
   100% {
     opacity: 1;
     transform: scaleX(1);
@@ -1399,14 +1402,36 @@
   }
 }
 /* Devolução: celular desenhado no mesmo tamanho das telas dos outros módulos */
+/* cards dos módulos com a mesma altura; o celular da Devolução (HTML) é reduzido para ficar
+   do tamanho dos celulares das imagens (CELULAR = 170px em sisloc-services/page.tsx) */
+.modShot {
+  min-height: 520px;
+}
 .shotCompact .phone {
-  width: min(100%, 256px);
-  min-height: 400px;
-  border-radius: 40px;
+  width: 256px;
+  min-height: 536px;
+  border-radius: 44px;
+  zoom: 0.664;
 }
 .shotCompact .checks li {
   padding: 9px 10px;
   font-size: 13px;
+}
+@media (max-width: 760px) {
+  .modShot {
+    min-height: 0;
+  }
+}
+/* largura da imagem para o celular ficar com CELULAR px; em telas estreitas todas encolhem na mesma
+   proporção (a maior imagem, Rotas com 402px, cabe em 100vw - 90px) */
+.motionMod .motionStage img.modImg {
+  width: min(calc(var(--w) * 1px), calc(var(--w) * (100vw - 90px) / 402));
+  max-width: none;
+}
+@media (max-width: 492px) {
+  .shotCompact .phone {
+    zoom: calc(0.664 * 0.74);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .fxCover,

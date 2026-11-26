@@ -77,13 +77,17 @@ const DIFERENCIAIS = [
   { icon: Smartphone, t: 'Compatível com Android e iOS' },
 ];
 
+// Todos os celulares dos módulos aparecem com a mesma largura na tela (px CSS).
+const CELULAR = 170;
+
 type Detalhe = {
   id: string;
   t: string;
   p: ReactNode;
   itens: string[];
   chips?: string[];
-  img?: { src: string; w: number; h: number; alt: string };
+  /** phone = largura do celular dentro da imagem, em px da imagem (no Rotas, o equivalente do celular deitado) */
+  img?: { src: string; w: number; h: number; phone: number; alt: string };
   /** pontos que pulsam sobre a imagem (posição em %) */
   dots?: { x: string; y: string }[];
   /** animação do conteúdo da tela (ver ScreenFx em components/solucoes/Motion.tsx) */
@@ -172,6 +176,7 @@ const DETALHES: Detalhe[] = [
     img: {
       src: '/images/services-checklist.webp',
       w: 402,
+      phone: 195,
       h: 410,
       alt: 'Tela do Checklist do Sisloc Services com estado do equipamento, foto e assinatura do responsável',
     },
@@ -188,6 +193,7 @@ const DETALHES: Detalhe[] = [
     img: {
       src: '/images/services-manutencao.webp',
       w: 460,
+      phone: 207,
       h: 519,
       alt: 'Tela de Manutenção do Sisloc Services com ordens preventivas e corretivas',
     },
@@ -206,6 +212,7 @@ const DETALHES: Detalhe[] = [
     img: {
       src: '/images/services-rotas.webp',
       w: 620,
+      phone: 262,
       h: 428,
       alt: 'Celular com o mapa de rotas do Sisloc Services e os pontos de atendimento marcados',
     },
@@ -223,6 +230,7 @@ const DETALHES: Detalhe[] = [
     img: {
       src: '/images/services-diaria.webp',
       w: 433,
+      phone: 185,
       h: 477,
       alt: 'Tela de Apontamento Parte Diária do Sisloc Services com horários da máquina',
     },
@@ -426,15 +434,23 @@ export default function SislocServicesPage() {
                   Quero saber mais
                 </a>
               </div>
-              <div className={`${s.shot} ${m.img ? '' : s.shotCompact} rv`} data-glow style={d(2)}>
+              <div
+                className={`${s.shot} ${s.modShot} ${m.img ? '' : s.shotCompact} rv`}
+                data-glow
+                style={d(2)}
+              >
                 {m.img ? (
-                  <Motion className={s.motionMod} dots={m.dots} fx={m.fx} overlay={m.overlay}>
+                  <Motion still className={s.motionMod} dots={m.dots} fx={m.fx} overlay={m.overlay}>
                     <Image
                       src={m.img.src}
                       width={m.img.w}
                       height={m.img.h}
                       alt={m.img.alt}
-                      sizes="(min-width: 980px) 520px, 90vw"
+                      sizes="(min-width: 980px) 440px, 90vw"
+                      className={s.modImg}
+                      style={
+                        { '--w': Math.round((m.img.w * CELULAR) / m.img.phone) } as CSSProperties
+                      }
                     />
                   </Motion>
                 ) : (
