@@ -1,7 +1,8 @@
 'use client';
 
 // "Cada negócio é único": vitrine com as 3 etapas à esquerda (a ativa se abre e mostra o progresso)
-// e a foto à direita, com um selo da etapa ativa que troca junto. Avança sozinha com a seção na tela, sem prender
+// e a foto à direita (mesmo estilo do PhotoShowcase da Home: placa laranja, zoom lento e selo de vidro
+// com a linha de progresso), com o selo da etapa ativa que troca junto. Avança sozinha com a seção na tela, sem prender
 // a rolagem; clicar numa etapa escolhe ela. Com "reduzir movimento" não troca sozinha.
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
@@ -91,16 +92,31 @@ export function PinnedStory() {
           </a>
         </div>
 
-        <div className={`${s.storyStage} rv`} style={{ '--d': '.12s' } as CSSProperties}>
-          <Image
-            src="/images/gestora-equipamentos-pesados-construcao-sisloc-erp.jpg"
-            alt="Gestora com capacete e colete de segurança diante de máquinas pesadas em operação gerida pelo Sisloc ERP"
-            fill
-            sizes="(min-width: 980px) 600px, 100vw"
-            className={s.storyPhoto}
-          />
-          <div key={active} className={s.storyChip} aria-hidden="true">
-            <b>{STEPS[active].titulo}</b>
+        <div className={`${s.storyShow} rv`} style={{ '--d': '.12s' } as CSSProperties}>
+          <div className={s.storyPlate} aria-hidden="true" />
+          <div className={s.storyStage}>
+            <span className={s.storyZoom}>
+              <Image
+                src="/images/gestora-equipamentos-pesados-construcao-sisloc-erp.jpg"
+                alt="Gestora com capacete e colete de segurança diante de máquinas pesadas em operação gerida pelo Sisloc ERP"
+                fill
+                sizes="(min-width: 980px) 600px, 100vw"
+                className={s.storyPhoto}
+              />
+            </span>
+            <div className={s.storyNote} aria-hidden="true">
+              <div key={active} className={s.storyNoteIn}>
+                <i />
+                <b>Etapa {String(active + 1).padStart(2, '0')}</b>
+                <span>{STEPS[active].titulo}</span>
+              </div>
+              <span
+                key={`t-${active}-${run}-${visible}`}
+                className={s.storyTimer}
+                data-run={visible || undefined}
+                style={{ animationDuration: `${STEP_MS}ms` }}
+              />
+            </div>
           </div>
         </div>
       </div>
