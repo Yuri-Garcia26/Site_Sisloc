@@ -1,3 +1,4 @@
+/* Cena do card do ERP (Home): 3 cards empilhados ligados por uma linha do tempo. */
 .stage {
   --o: #ff7200;
   --o-l: #ffe6d1;
@@ -9,80 +10,209 @@
   --blue: #3b82f6;
   --blue-l: #e0ecff;
   --shadow: 0 6px 18px rgba(138, 74, 31, 0.13);
+  --head-h: 44px;
 
-  position: relative;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  justify-content: center;
+  padding: 28px 30px 32px;
+  border-top: 1px solid #e7e3de;
   background: linear-gradient(180deg, #fffaf6, #fff0e5);
 }
-/* Área da cena: 600×316 (o desenho original menos a barra de etapas). */
-.view {
-  position: relative;
-  margin-block: auto;
-  aspect-ratio: 600 / 316;
-  overflow: hidden;
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 660px; /* = FLOW_MAX no componente */
+  margin: 0 auto;
+  padding-left: 44px; /* = recuo de FLOW_INDENT no componente */
+  align-content: start;
 }
 
-.frame {
+/* ---------- linha do tempo ---------- */
+.step {
+  position: relative;
+  min-width: 0;
+}
+/* etapas que ainda não chegaram ficam fora do layout (entram logo abaixo da anterior) */
+.pending {
+  display: none;
+}
+/* ao concluir, a linha desce do nó até o próximo card (trilho cinza + preenchimento laranja) */
+.done:not(:last-child)::before,
+.done:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 38px;
+  bottom: -24px; /* espaço entre cards (16) + topo do próximo nó (8) */
+  width: 2px;
+  border-radius: 2px;
+  background: #f0e2d6;
+}
+.done:not(:last-child)::after {
+  background: linear-gradient(#ffb066, var(--o));
+  transform-origin: top;
+  animation: lineDown 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes lineDown {
+  from {
+    transform: scaleY(0);
+  }
+}
+.node {
+  position: absolute;
+  left: -44px;
+  top: 8px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--o);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--o);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 0 0 5px rgba(255, 114, 0, 0.12);
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    color 0.4s,
+    box-shadow 0.4s;
+}
+.nodeCheck {
+  display: none;
+}
+.done .node {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+  box-shadow: none;
+}
+.done .nodeNum {
+  display: none;
+}
+.done .nodeCheck {
+  display: block;
+}
+
+/* ---------- card de cada etapa ---------- */
+.card {
+  overflow: hidden;
+  border: 1px solid #f3e4d8;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 40px -28px rgba(138, 74, 31, 0.45);
+}
+.play .card {
+  animation: cardIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.97;
+  }
+}
+.out .step {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--head-h); /* fixa: o componente lê esse valor para reservar a altura da animação */
+  padding: 0 16px;
+  border-bottom: 1px solid #f6ebe2;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.collapsed .cardHead {
+  border-bottom-color: transparent;
+}
+.cardHead small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--o);
+  font: 600 10px/1 var(--mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* resumo da etapa concluída, no lugar da etiqueta */
+.cardHead .summary {
+  color: var(--green);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  animation: fade 0.4s ease both;
+}
+
+/* cena desenhada em 560 px e escalada pelo componente; recolhe quando a etapa vira resumo */
+.view {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* a cena nova abre no mesmo ritmo em que a anterior recolhe: a soma das alturas não passa da reservada */
+.play .view {
+  animation: viewIn 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes viewIn {
+  from {
+    height: 0;
+  }
+}
+.scene {
   position: absolute;
   top: 0;
   left: 0;
-  width: 600px;
-  height: 360px;
+  width: 560px;
   transform-origin: 0 0;
-  font-size: 11px;
   color: var(--ink);
+  font-size: 11px;
 }
-.frame b {
+.scene b {
   font-weight: 700;
 }
-.frame small {
+.scene small {
   display: block;
   color: var(--mu);
   font-size: 9.5px;
   font-weight: 500;
 }
-.frame p {
+.scene p {
   margin: 0;
 }
 
-.blobA,
-.blobB {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--o);
-  pointer-events: none;
+/* ---------- animações base: só rodam com o card em .play ---------- */
+.rise,
+.pop,
+.fade {
+  opacity: 0;
 }
-.blobA {
-  width: 260px;
-  height: 260px;
-  right: -90px;
-  top: -80px;
-  opacity: 0.06;
-}
-.blobB {
-  width: 220px;
-  height: 220px;
-  left: -80px;
-  bottom: -110px;
-  opacity: 0.05;
-}
-
-.scene {
-  position: absolute;
-  inset: 0;
-  animation: fade 0.45s ease both;
-}
-
-/* ---------- Animações base (só "from": sem animação, fica no estado final) ---------- */
-.rise {
+.play .rise {
+  opacity: 1;
   animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0s) both;
 }
-.pop {
+.play .pop {
+  opacity: 1;
   animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) both;
 }
-.fade {
+.play .fade {
+  opacity: 1;
   animation: fade 0.5s ease var(--d, 0s) both;
 }
 @keyframes rise {
@@ -103,112 +233,25 @@
   }
 }
 
-/* ---------- Barra de etapas ---------- */
-.steps {
-  position: relative;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 0 18px;
-  background: rgba(255, 255, 255, 0.8);
-  border-bottom: 1px solid var(--line);
-  z-index: 5;
-}
-.step {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--mu);
-  cursor: pointer;
-}
-.stepDot {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #f3ebe5;
-  font-size: 10.5px;
-  font-weight: 800;
-}
-.step[data-state='on'] {
-  color: var(--ink);
-}
-.step[data-state='on'] .stepDot {
-  background: var(--o);
-  color: #fff;
-  box-shadow: 0 0 0 4px var(--o-l);
-}
-.step[data-state='done'] .stepDot {
-  background: var(--green);
-  color: #fff;
-}
-.stepBar {
+/* ---------- cena 1: contrato ---------- */
+.sheet {
   position: absolute;
-  left: 0;
-  bottom: -14px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--o);
-  animation: grow linear both;
-}
-@keyframes grow {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-.logo {
-  margin-left: auto;
-  flex: none;
-  width: 52px;
-  height: auto;
-}
-
-/* ---------- Cena 1: contrato ---------- */
-.phone {
-  position: absolute;
-  left: 52px;
-  top: 58px;
-  width: 172px;
-  height: 330px;
-  padding: 26px 12px 0;
-  box-sizing: border-box;
-  border-radius: 26px;
+  left: 14px;
+  top: 14px;
+  width: 200px;
+  padding: 12px;
+  border-radius: 16px;
   background: #fff;
-  border: 5px solid #2f2622;
   box-shadow: var(--shadow);
-  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
-.notch {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 46px;
-  height: 8px;
-  translate: -50% 0;
-  border-radius: 6px;
-  background: #2f2622;
-}
-.phoneTitle {
+.sheetTitle {
   font-size: 12px;
   font-weight: 800;
 }
-.phoneSub {
-  font-size: 9px;
-  color: var(--mu);
+.sheetSub {
   margin-top: 2px !important;
+  color: var(--mu);
+  font-size: 9px;
 }
 .item {
   display: flex;
@@ -223,8 +266,8 @@
 }
 .itemIcon {
   display: grid;
-  place-items: center;
   flex: none;
+  place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -238,8 +281,8 @@
   padding: 6px 2px;
   border-top: 1px dashed var(--line);
   border-bottom: 1px dashed var(--line);
-  font-size: 10px;
   color: var(--mu);
+  font-size: 10px;
 }
 .total b {
   color: var(--ink);
@@ -247,14 +290,17 @@
 }
 .signBox {
   margin-top: 8px;
-  padding: 6px 8px 2px;
-  border-radius: 10px;
+  padding: 5px 8px 1px;
   border: 1px dashed #e6d6ca;
+  border-radius: 10px;
+}
+.signBox small {
+  font-size: 8.5px !important;
 }
 .signBox svg {
   display: block;
   width: 100%;
-  height: 34px;
+  height: 26px;
 }
 .signature {
   fill: none;
@@ -262,23 +308,29 @@
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.play .signature {
   animation: draw 0.9s ease-in-out 1.8s both;
 }
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
   }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 .signBtn {
   position: relative;
   overflow: hidden;
+  height: 30px;
   margin-top: 8px;
-  height: 32px;
   border-radius: 10px;
   background: var(--o);
   color: #fff;
-  font-weight: 700;
   font-size: 10.5px;
+  font-weight: 700;
 }
 .signBtn > span {
   position: absolute;
@@ -290,6 +342,10 @@
 }
 .signBtnDone {
   background: var(--green);
+  opacity: 0;
+}
+.play .signBtnDone {
+  opacity: 1;
   animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) 2.6s both;
 }
 .tap {
@@ -302,6 +358,8 @@
   border-radius: 50%;
   background: #fff;
   opacity: 0;
+}
+.play .tap {
   animation: tap 0.6s ease-out 1.65s both;
 }
 @keyframes tap {
@@ -316,25 +374,27 @@
 }
 .finger {
   position: absolute;
-  left: 70px;
-  top: 236px;
+  left: 103px;
+  top: 211px;
   width: 22px;
   height: 22px;
+  border: 2px solid #fff;
   border-radius: 50%;
   background: rgba(43, 33, 28, 0.25);
-  border: 2px solid #fff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   opacity: 0;
+}
+.play .finger {
   animation: finger 2s ease 0.4s both;
 }
 @keyframes finger {
   0% {
     opacity: 0;
-    translate: 60px 70px;
+    translate: 60px 40px;
   }
   25% {
     opacity: 1;
-    translate: 60px 70px;
+    translate: 60px 40px;
   }
   60% {
     opacity: 1;
@@ -353,17 +413,14 @@
     translate: 0 0;
   }
 }
-
 .client {
   position: absolute;
-  left: 258px;
-  top: 62px;
-  width: 318px;
+  left: 240px;
+  top: 40px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  box-sizing: border-box;
+  padding: 8px 14px 8px 8px;
   border-radius: 14px;
   background: #fff;
   box-shadow: var(--shadow);
@@ -372,92 +429,51 @@
 .avatar {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--blue-l);
   color: var(--blue);
-  font-weight: 800;
   font-size: 11px;
+  font-weight: 800;
 }
 .bubble {
   position: absolute;
-  max-width: 230px;
+  max-width: 240px;
   padding: 9px 12px !important;
   border-radius: 14px;
+  box-shadow: var(--shadow);
   font-size: 11px;
   line-height: 1.4;
-  box-shadow: var(--shadow);
 }
 .bubbleIn {
-  left: 258px;
-  top: 124px;
-  background: #fff;
+  left: 240px;
+  top: 94px;
   border-bottom-left-radius: 4px;
+  background: #fff;
 }
 .bubbleOut {
-  right: 24px;
-  top: 186px;
+  right: 16px;
+  top: 150px;
+  border-bottom-right-radius: 4px;
   background: var(--o);
   color: #fff;
-  border-bottom-right-radius: 4px;
 }
 
-.toast,
-.badge {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 10px;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 10px 26px rgba(138, 74, 31, 0.18);
-  font-size: 12px;
-}
-.toast {
-  left: 318px;
-  top: 266px;
-}
-.toastLow {
-  left: auto;
-  right: 18px;
-  top: 304px;
-  padding: 8px 14px 8px 8px;
-  font-size: 11px;
-}
-.toastCheck {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--green);
-  color: #fff;
-}
-.badge {
-  padding: 8px 14px 8px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-.badge .toastCheck {
-  width: 24px;
-  height: 24px;
-}
-
-/* ---------- Cena 2: Sisloc agindo ---------- */
+/* ---------- cena 2: Sisloc automatiza ---------- */
 .wires {
   position: absolute;
   inset: 0;
-  width: 600px;
-  height: 360px;
+  width: 560px;
+  height: 204px;
 }
 .wire {
   fill: none;
   stroke: #f6b48a;
   stroke-width: 2;
   stroke-dasharray: 5 5;
+}
+.play .wire {
   animation: flow 0.7s linear infinite;
 }
 @keyframes flow {
@@ -465,14 +481,12 @@
     stroke-dashoffset: -10;
   }
 }
-
 .mini {
   position: absolute;
-  left: 24px;
-  top: 160px;
-  width: 140px;
+  left: 14px;
+  top: 58px;
+  width: 128px;
   padding: 10px 12px;
-  box-sizing: border-box;
   border-radius: 14px;
   background: #fff;
   box-shadow: var(--shadow);
@@ -496,21 +510,25 @@
   font-size: 9.5px;
   font-weight: 700;
 }
-
 .hub {
   position: absolute;
-  left: 196px;
-  top: 161px;
-  width: 90px;
-  height: 90px;
+  left: 176px;
+  top: 52px;
+  width: 80px;
+  height: 80px;
 }
 .ring {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
   border: 2px solid var(--o);
+  border-radius: 50%;
   opacity: 0;
+}
+.play .ring {
   animation: ring 1.8s ease-out infinite;
+}
+.play .ring + .ring {
+  animation-delay: 0.9s;
 }
 @keyframes ring {
   from {
@@ -532,6 +550,8 @@
   box-shadow:
     0 10px 30px rgba(255, 114, 0, 0.3),
     0 0 0 6px rgba(255, 114, 0, 0.08);
+}
+.play .hubCore {
   animation: breathe 1.8s ease-in-out infinite;
 }
 @keyframes breathe {
@@ -542,43 +562,30 @@
 .hubLabel {
   position: absolute;
   left: 50%;
-  top: 102px;
+  top: 90px;
   translate: -50% 0;
-  white-space: nowrap;
-  font-size: 11px;
   color: var(--o);
+  font-size: 11px;
+  white-space: nowrap;
 }
-
 .tasks {
   position: absolute;
-  left: 322px;
-  top: 68px;
-  width: 258px;
-  padding: 12px;
-  box-sizing: border-box;
+  left: 296px;
+  top: 12px;
+  width: 250px;
+  padding: 10px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.75);
   box-shadow: var(--shadow);
-}
-.tasksTitle {
-  height: 26px;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 800;
-}
-.tasksTitle small {
-  display: inline;
 }
 .task {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 10px;
-  margin-bottom: 6px;
-  border-radius: 10px;
+  height: 28px;
+  margin-bottom: 5px;
+  padding: 0 8px;
+  border-radius: 9px;
   background: #fff;
   font-size: 10.5px;
   font-weight: 600;
@@ -588,10 +595,10 @@
 }
 .taskCheck {
   display: grid;
-  place-items: center;
   flex: none;
-  width: 20px;
-  height: 20px;
+  place-items: center;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--green);
   color: #fff;
@@ -599,8 +606,8 @@
 .taskText {
   flex: 1;
   min-width: 0;
-  white-space: nowrap;
   overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 .taskMod {
@@ -613,14 +620,14 @@
   font-weight: 700;
 }
 
-/* ---------- Cena 3: entrega ---------- */
+/* ---------- cena 3: entrega ---------- */
 .site {
   position: absolute;
   inset: 0;
-  width: 600px;
-  height: 360px;
+  width: 560px;
+  height: 200px;
 }
-.drive {
+.play .drive {
   animation: drive 1.7s cubic-bezier(0.15, 0.7, 0.25, 1) var(--d, 0s) both;
 }
 @keyframes drive {
@@ -628,7 +635,7 @@
     translate: -220px 0;
   }
 }
-.roadLine {
+.play .roadLine {
   animation: road 1.7s cubic-bezier(0.15, 0.7, 0.25, 1) both;
 }
 @keyframes road {
@@ -637,6 +644,10 @@
   }
 }
 .unload {
+  opacity: 0;
+}
+.play .unload {
+  opacity: 1;
   animation: unload 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0s) both;
 }
 @keyframes unload {
@@ -648,6 +659,8 @@
 .raise {
   transform-box: fill-box;
   transform-origin: 50% 100%;
+}
+.play .raise {
   animation: raise 0.9s ease-in-out var(--d, 0s) both;
 }
 @keyframes raise {
@@ -661,16 +674,14 @@
   stroke-dasharray: 3 4;
   opacity: 0.6;
 }
-
 .tag {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 140px;
+  width: 150px;
   height: 40px;
   padding: 0 8px;
-  box-sizing: border-box;
   border-radius: 12px;
   background: #fff;
   box-shadow: var(--shadow);
@@ -678,13 +689,12 @@
   line-height: 1.25;
 }
 .tag small {
-  font-size: 8.5px;
+  font-size: 8.5px !important;
 }
 .tagIcon {
-  position: relative;
   display: grid;
-  place-items: center;
   flex: none;
+  place-items: center;
   width: 24px;
   height: 24px;
   border-radius: 7px;
@@ -709,12 +719,6 @@
   background: var(--blue);
 }
 .tagIcon[data-tone='green'] {
-  background: var(--green-l);
-}
-.tagIcon[data-tone='green']::after {
-  background: var(--green);
-}
-.tagIcon[data-tone='green']:not(:empty) {
   background: var(--green);
 }
 .tagSwap {
@@ -727,30 +731,70 @@
   border-radius: 12px;
   background: #fff;
 }
+.toast {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(138, 74, 31, 0.18);
+  font-size: 11px;
+}
+.toastCheck {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .stage *,
-  .stage *::before,
-  .stage *::after {
-    animation: none !important;
+@media (max-width: 640px) {
+  .stage {
+    --head-h: 58px;
+    padding: 22px 12px 26px;
+  }
+  /* no celular a etiqueta/resumo fica sempre na segunda linha: todo cabeçalho tem a mesma altura */
+  .cardHead {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 5px;
+    padding: 0 14px;
+  }
+  .cardHead small {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .flow {
+    padding-left: 36px;
+  }
+  .node {
+    left: -36px;
+    width: 26px;
+    height: 26px;
+  }
+  .done:not(:last-child)::before,
+  .done:not(:last-child)::after {
+    left: -24px;
+    top: 34px;
   }
 }
 
-/* Celular: a barra de etapas mostra só os números e o nome da etapa atual. */
-@media (max-width: 640px) {
-  .steps {
-    gap: 12px;
-    padding: 0 14px;
+/* Com "reduzir movimento" tudo aparece já no estado final. */
+@media (prefers-reduced-motion: reduce) {
+  .view,
+  .node {
+    transition: none !important;
   }
-  .step {
-    font-size: 0;
-    gap: 0;
-  }
-  .step[data-state='on'] {
-    font-size: 12.5px;
-    gap: 6px;
-  }
-  .stepBar {
-    bottom: -14px;
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }

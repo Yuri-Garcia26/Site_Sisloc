@@ -1,21 +1,17 @@
 'use client';
 
-// Animação do card do ERP (Home) em 3 atos: cliente fecha contrato → Sisloc automatiza → entrega na obra.
-// Veio de docs/sisloc-erp-card, adaptada à paleta e aos logos oficiais do site. Ilustração com dados fictícios.
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+// Animação do card do ERP (Home): 3 cards empilhados que entram um depois do outro —
+// cliente fecha contrato → Sisloc automatiza → entrega na obra — ligados por uma linha do tempo.
+// Cada cena é desenhada em 560 px de largura e escalada para caber no card. Ilustração com dados fictícios.
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, FileSignature } from 'lucide-react';
 import styles from './ObraJourney.module.css';
 
-/** Palco desenhado em 600×360 e escalado para a largura do card. A barra de etapas (os 44px do topo)
- *  fica fora da escala, em HTML normal, para continuar legível no celular. */
-const FRAME_W = 600;
-const NAV_H = 44;
-
-const PHASES = [
-  { label: 'Cliente fecha contrato', duration: 6000 },
-  { label: 'Sisloc automatiza', duration: 5600 },
-  { label: 'Entrega na obra', duration: 7200 },
-];
+const SCENE_W = 560;
+/** Recuo da coluna dos cards (espaço da linha do tempo à esquerda) + bordas do card. Ver .flow no CSS. */
+const FLOW_INDENT = 44 + 2;
+/** Largura máxima de .flow no CSS. */
+const FLOW_MAX = 660;
 
 const TASKS = [
   { text: 'Contrato registrado', module: 'Locação' },
@@ -24,24 +20,69 @@ const TASKS = [
   { text: 'Entrega agendada · 8h', module: 'Transporte' },
   { text: 'Boleto enviado', module: 'Financeiro' },
 ];
-const TASK_START = 0.6;
-const TASK_GAP = 0.7;
+
+/**
+ * Linha do tempo em "fases": cada fase dura `ms` e libera o próximo passo.
+ * 1 card 1 entra · 2 card 1 conclui · 3 card 1 vira resumo e o card 2 entra logo abaixo · 4 card 2 conclui ·
+ * 5 card 2 vira resumo e o card 3 entra · 6 card 3 conclui (segura o final) · 7 some tudo e recomeça.
+ */
+const PHASE_MS = [200, 3200, 400, 3200, 400, 4400, 4300, 700];
+const LAST = PHASE_MS.length - 1;
+
+/** Espaço entre cards — igual ao CSS. A altura do cabeçalho vem de --head-h (lida no componente). */
+const GAP = 16;
+
+const STEPS = [
+  {
+    title: 'Cliente fecha contrato',
+    tag: 'Comercial',
+    summary: 'Contrato LC-4821 assinado',
+    h: 264,
+    show: 1,
+    done: 2,
+  },
+  {
+    title: 'Sisloc automatiza',
+    tag: 'Tudo integrado',
+    summary: '5 tarefas feitas sozinho',
+    h: 204,
+    show: 3,
+    done: 4,
+  },
+  {
+    title: 'Entrega na obra',
+    tag: 'Transporte',
+    summary: 'Entrega concluída',
+    h: 200,
+    show: 5,
+    done: 6,
+  },
+];
+const SCENES = [SceneContract, SceneSisloc, SceneDelivery];
 
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
 export function ObraJourney() {
   const [phase, setPhase] = useState(0);
-  const [run, setRun] = useState(0);
-  const [scale, setScale] = useState(1);
+  const [cycle, setCycle] = useState(0);
   const [visible, setVisible] = useState(false);
-  const viewRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [headH, setHeadH] = useState(46);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = viewRef.current!;
-    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / FRAME_W));
+    const el = ref.current!;
+    // largura útil = palco sem o padding, limitada à largura máxima de .flow
+    const ro = new ResizeObserver(() => {
+      const cs = getComputedStyle(el);
+      const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      setScale(Math.min(1.1, (Math.min(w, FLOW_MAX) - FLOW_INDENT) / SCENE_W));
+      // altura do cabeçalho (--head-h no CSS, muda no celular) + bordas do card
+      setHeadH((parseFloat(cs.getPropertyValue('--head-h')) || 44) + 2);
+    });
     ro.observe(el);
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
-      threshold: 0.25,
+      threshold: 0.2,
     });
     io.observe(el);
     return () => {
@@ -50,57 +91,113 @@ export function ObraJourney() {
     };
   }, []);
 
-  // Só avança com o card na tela; com "reduzir movimento" não troca sozinho (as etapas seguem clicáveis).
+  // Só avança com o card na tela. Com "reduzir movimento" vai direto para o final, sem repetir.
   useEffect(() => {
-    if (!visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setTimeout(() => setPhase((p) => (p + 1) % PHASES.length), PHASES[phase].duration);
+    if (!visible) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = setTimeout(
+      () => {
+        if (reduced) return setPhase(6);
+        if (phase === LAST) {
+          setCycle((c) => c + 1);
+          setPhase(0);
+        } else setPhase(phase + 1);
+      },
+      reduced ? 0 : PHASE_MS[phase],
+    );
     return () => clearTimeout(t);
-  }, [phase, run, visible]);
+  }, [phase, visible]);
 
-  const sceneKey = `${phase}-${run}`;
+  // Reserva a altura do momento mais alto, para o card nunca crescer e voltar durante a animação.
+  // Inclui o início de cada troca: o cabeçalho do card novo já entrou e o anterior ainda está aberto
+  // (as duas cenas trocam de altura juntas, uma encolhe enquanto a outra cresce).
+  const minH = Math.max(
+    headH + STEPS[0].h * scale,
+    2 * headH + GAP + Math.max(STEPS[0].h, STEPS[1].h) * scale,
+    3 * headH + 2 * GAP + Math.max(STEPS[1].h, STEPS[2].h) * scale,
+  );
 
   return (
-    <div className={styles.stage}>
-      <div className={styles.steps} role="group" aria-label="Etapas da demonstração">
-        {PHASES.map((p, i) => (
-          <button
-            key={p.label}
-            type="button"
-            className={styles.step}
-            aria-pressed={i === phase}
-            data-state={i < phase ? 'done' : i === phase ? 'on' : undefined}
-            onClick={() => {
-              setPhase(i);
-              setRun((r) => r + 1);
-            }}
-          >
-            <span className={styles.stepDot}>
-              {i < phase ? <Check size={10} strokeWidth={3.5} /> : i + 1}
-            </span>
-            {p.label}
-            {i === phase && visible && (
-              <span
-                key={sceneKey}
-                className={styles.stepBar}
-                style={{ animationDuration: `${p.duration}ms` }}
-              />
-            )}
-          </button>
-        ))}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.logo} src="/logos/sisloc.svg" width={52} height={15} alt="Sisloc" />
+    <div ref={ref} className={styles.stage}>
+      <div
+        key={cycle}
+        className={`${styles.flow} ${phase === LAST ? styles.out : ''}`}
+        style={{ minHeight: minH }}
+      >
+        {STEPS.map((st, i) => {
+          const Scene = SCENES[i];
+          const next = STEPS[i + 1];
+          const collapsed = !!next && phase >= next.show;
+          const done = phase >= st.done;
+          return (
+            <Step
+              key={st.title}
+              n={i + 1}
+              title={st.title}
+              tag={done ? st.summary : st.tag}
+              h={st.h}
+              scale={scale}
+              reached={phase >= st.show}
+              done={done}
+              collapsed={collapsed}
+            >
+              <Scene />
+            </Step>
+          );
+        })}
       </div>
-      <div ref={viewRef} className={styles.view} aria-hidden="true">
+    </div>
+  );
+}
+
+function Step({
+  n,
+  title,
+  tag,
+  h,
+  scale,
+  reached,
+  done,
+  collapsed,
+  children,
+}: {
+  n: number;
+  title: string;
+  tag: string;
+  h: number;
+  scale: number;
+  reached: boolean;
+  done: boolean;
+  collapsed: boolean;
+  children: ReactNode;
+}) {
+  const cls = [
+    styles.step,
+    reached ? styles.play : styles.pending,
+    done ? styles.done : '',
+    collapsed ? styles.collapsed : '',
+  ].join(' ');
+  return (
+    <div className={cls}>
+      <span className={styles.node}>
+        <span className={styles.nodeNum}>{n}</span>
+        <Check className={styles.nodeCheck} size={14} strokeWidth={3} />
+      </span>
+      <div className={styles.card}>
+        <div className={styles.cardHead}>
+          {title}
+          <small className={done ? styles.summary : undefined}>
+            {done && <Check size={11} strokeWidth={3.5} />}
+            {tag}
+          </small>
+        </div>
         <div
-          className={styles.frame}
-          style={{ transform: `scale(${scale}) translateY(-${NAV_H}px)` }}
+          className={styles.view}
+          style={{ height: collapsed ? 0 : h * scale }}
+          aria-hidden="true"
         >
-          <span className={styles.blobA} />
-          <span className={styles.blobB} />
-          <div key={sceneKey} className={styles.scene}>
-            {phase === 0 && <SceneContract />}
-            {phase === 1 && <SceneSisloc />}
-            {phase === 2 && <SceneDelivery />}
+          <div className={styles.scene} style={{ height: h, transform: `scale(${scale})` }}>
+            {children}
           </div>
         </div>
       </div>
@@ -113,15 +210,17 @@ export function ObraJourney() {
 function SceneContract() {
   return (
     <>
-      <div className={styles.phone}>
-        <div className={styles.notch} />
-        <p className={styles.phoneTitle}>Contrato de locação</p>
-        <p className={styles.phoneSub}>LC-4821 · Construtora Aurora</p>
+      <div className={`${styles.sheet} ${styles.rise}`} style={d(0)}>
+        <p className={styles.sheetTitle}>Contrato de locação</p>
+        <p className={styles.sheetSub}>LC-4821 · Construtora Aurora</p>
 
         <div className={`${styles.item} ${styles.rise}`} style={d(0.2)}>
           <span className={styles.itemIcon}>
-            <svg viewBox="0 0 74 86" width="22" height="26" aria-hidden>
-              <LiftShape />
+            <svg viewBox="0 0 74 86" width="20" height="24" aria-hidden>
+              <g transform="translate(2 62)">
+                <LiftScissor />
+                <LiftBase />
+              </g>
             </svg>
           </span>
           <span>
@@ -155,49 +254,38 @@ function SceneContract() {
           </span>
           <i className={styles.tap} />
         </div>
-        <i className={styles.finger} />
       </div>
+      <i className={styles.finger} />
 
       <div className={`${styles.client} ${styles.rise}`} style={d(0.1)}>
         <span className={styles.avatar}>CA</span>
-        <span>
-          <b>Construtora Aurora</b>
-          <small>Cliente desde 2019 · Obra Residencial</small>
-        </span>
+        <b>Construtora Aurora</b>
       </div>
-
       <p className={`${styles.bubble} ${styles.bubbleIn} ${styles.rise}`} style={d(0.5)}>
         Fechado! Preciso da plataforma amanhã cedo na obra.
       </p>
       <p className={`${styles.bubble} ${styles.bubbleOut} ${styles.rise}`} style={d(1.2)}>
         Perfeito! Enviei o contrato com assinatura digital, pode assinar de onde estiver.
       </p>
-
-      <div className={`${styles.toast} ${styles.pop}`} style={d(2.7)}>
-        <span className={styles.toastCheck}>
-          <Check size={14} strokeWidth={3} />
-        </span>
-        <span>
-          <b>Contrato assinado</b>
-          <small>LC-4821 · agora mesmo</small>
-        </span>
-      </div>
     </>
   );
 }
 
 /* ---------- Cena 2: o Sisloc age sozinho ---------- */
 
+// Fios do Sisloc até cada tarefa: 12 (topo da lista) + 10 (padding) + 14 (meia linha) + 33 por linha.
+const taskY = (i: number) => 36 + i * 33;
+
 function SceneSisloc() {
   return (
     <>
-      <svg className={styles.wires} viewBox="0 0 600 360" aria-hidden>
-        <path className={styles.wire} d="M164,206 C190,206 186,206 196,206" />
+      <svg className={styles.wires} viewBox="0 0 560 204" aria-hidden>
+        <path className={styles.wire} d="M142,92 C160,92 160,92 176,92" />
         {TASKS.map((_, i) => (
           <path
             key={i}
             className={styles.wire}
-            d={`M286,206 C312,206 300,${126 + i * 46} 322,${126 + i * 46}`}
+            d={`M256,92 C280,92 272,${taskY(i)} 296,${taskY(i)}`}
           />
         ))}
       </svg>
@@ -211,25 +299,22 @@ function SceneSisloc() {
         </span>
       </div>
 
-      <div className={styles.hub}>
+      <div className={`${styles.hub} ${styles.pop}`} style={d(0.1)}>
         <i className={styles.ring} />
-        <i className={styles.ring} style={{ animationDelay: '0.9s' }} />
+        <i className={styles.ring} />
         <span className={styles.hubCore}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/sisloc-simbolo.svg" width={37} height={44} alt="" aria-hidden="true" />
+          <img src="/logos/sisloc-simbolo.svg" width={32} height={38} alt="" aria-hidden="true" />
         </span>
         <b className={styles.hubLabel}>Sisloc em ação</b>
       </div>
 
       <div className={`${styles.tasks} ${styles.rise}`} style={d(0.15)}>
-        <p className={styles.tasksTitle}>
-          Tudo integrado <small>no mesmo sistema</small>
-        </p>
         {TASKS.map((t, i) => {
-          const at = TASK_START + i * TASK_GAP;
+          const at = 0.6 + i * 0.45;
           return (
             <div key={t.text} className={`${styles.task} ${styles.rise}`} style={d(at)}>
-              <span className={`${styles.taskCheck} ${styles.pop}`} style={d(at + 0.35)}>
+              <span className={`${styles.taskCheck} ${styles.pop}`} style={d(at + 0.3)}>
                 <Check size={11} strokeWidth={3.5} />
               </span>
               <span className={styles.taskText}>{t.text}</span>
@@ -247,11 +332,11 @@ function SceneSisloc() {
 function SceneDelivery() {
   return (
     <>
-      <svg className={styles.site} viewBox="0 0 600 360" aria-hidden>
-        <path d="M0,274 C120,256 220,268 320,260 S520,250 600,264 V360 H0z" fill="#f4e6da" />
-        <path d="M0,296 H600" stroke="#e3cfbf" strokeWidth="22" />
+      <svg className={styles.site} viewBox="0 0 560 200" aria-hidden>
+        <path d="M0,150 C110,136 210,146 300,140 S480,132 560,144 V200 H0z" fill="#f4e6da" />
+        <path d="M0,172 H560" stroke="#e3cfbf" strokeWidth="22" />
         <path
-          d="M0,296 H600"
+          d="M0,172 H560"
           stroke="#fff"
           strokeWidth="2"
           strokeDasharray="14 12"
@@ -259,56 +344,54 @@ function SceneDelivery() {
         />
 
         <g className={styles.fade} style={d(0)}>
-          <rect x="380" y="120" width="150" height="150" rx="4" fill="#fff" stroke="#eadbd0" />
+          <rect x="392" y="40" width="140" height="120" rx="4" fill="#fff" stroke="#eadbd0" />
           {[0, 1, 2, 3].map((r) =>
             [0, 1, 2].map((c) => (
               <rect
                 key={`${r}${c}`}
-                x={396 + c * 44}
-                y={134 + r * 32}
-                width="30"
-                height="20"
+                x={406 + c * 42}
+                y={54 + r * 26}
+                width="28"
+                height="16"
                 rx="3"
                 fill={r < 2 ? '#e8f1fb' : '#f3ece6'}
               />
             )),
           )}
-          <Scaffold x={352} y={162} />
-        </g>
-
-        <g className={styles.fade} style={d(0.15)} transform="translate(170 230) scale(.95)">
-          <GeneratorShape />
         </g>
 
         <g className={styles.unload} style={d(1.7)}>
-          <g transform="translate(240 248)">
+          <g transform="translate(250 136)">
             <g className={styles.raise} style={d(2.4)}>
               <LiftScissor />
+              <path
+                d="M0,-62 v-14 h70 v14 M0,-69 h70"
+                fill="none"
+                stroke="#f3a271"
+                strokeWidth="2.5"
+              />
             </g>
             <LiftBase />
           </g>
         </g>
 
         <g className={styles.drive} style={d(0)}>
-          <g transform="translate(30 250)">
+          <g transform="translate(30 128)">
             <TruckShape />
           </g>
         </g>
 
         <g className={styles.fade} style={d(0.3)}>
-          <path d="M40,126 V250" className={styles.leader} />
+          <path d="M50,56 V126" className={styles.leader} />
         </g>
         <g className={styles.fade} style={d(2.9)}>
-          <path d="M265,162 V176" className={styles.leader} />
-        </g>
-        <g className={styles.fade} style={d(3.4)}>
-          <path d="M196,208 V230" className={styles.leader} />
+          <path d="M285,50 V58" className={styles.leader} />
         </g>
       </svg>
 
       <div
         className={`${styles.tag} ${styles.pop}`}
-        style={{ ...d(0.3), left: 16, top: 86, width: 168 }}
+        style={{ ...d(0.3), left: 14, top: 14, width: 172 }}
       >
         <span className={styles.tagIcon} data-tone="blue" />
         <span>
@@ -326,7 +409,7 @@ function SceneDelivery() {
         </div>
       </div>
 
-      <div className={`${styles.tag} ${styles.pop}`} style={{ ...d(2.9), left: 196, top: 122 }}>
+      <div className={`${styles.tag} ${styles.pop}`} style={{ ...d(2.9), left: 210, top: 8 }}>
         <span className={styles.tagIcon} data-tone="orange" />
         <span>
           <b>Plataforma 10m</b>
@@ -334,27 +417,9 @@ function SceneDelivery() {
         </span>
       </div>
 
-      <div className={`${styles.tag} ${styles.pop}`} style={{ ...d(3.4), left: 64, top: 168 }}>
-        <span className={styles.tagIcon} data-tone="green" />
-        <span>
-          <b>Gerador 115 kVA</b>
-          <small>Manutenção em dia</small>
-        </span>
-      </div>
-
-      <div className={`${styles.badge} ${styles.pop}`} style={{ ...d(3.9), right: 18, top: 54 }}>
+      <div className={`${styles.toast} ${styles.pop}`} style={{ ...d(3.6), right: 14, top: 14 }}>
         <span className={styles.toastCheck}>
-          <Check size={12} strokeWidth={3} />
-        </span>
-        <span>
-          <b>Obra Residencial</b>
-          <small>4 equipamentos ativos</small>
-        </span>
-      </div>
-
-      <div className={`${styles.toast} ${styles.toastLow} ${styles.pop}`} style={d(4.6)}>
-        <span className={styles.toastCheck}>
-          <Check size={14} strokeWidth={3} />
+          <Check size={13} strokeWidth={3} />
         </span>
         <span>
           <b>Checklist de entrega</b>
@@ -405,73 +470,6 @@ function LiftScissor() {
         </g>
       ))}
       <rect x="-2" y="-62" width="74" height="8" rx="2" fill="#ff7200" />
-      <path d="M0,-62 v-14 h70 v14 M0,-69 h70" fill="none" stroke="#f3a271" strokeWidth="2.5" />
     </>
-  );
-}
-
-function LiftShape() {
-  return (
-    <g transform="translate(2 62)">
-      <LiftScissor />
-      <LiftBase />
-    </g>
-  );
-}
-
-function GeneratorShape() {
-  return (
-    <>
-      <rect x="0" y="0" width="64" height="40" rx="6" fill="#ffd166" />
-      <rect x="0" y="0" width="64" height="9" rx="4" fill="#f2b33d" />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x={8 + i * 7} y="15" width="3" height="16" rx="1.5" fill="#e09b1a" />
-      ))}
-      <rect x="46" y="15" width="11" height="8" rx="2" fill="#fff" opacity=".8" />
-      <rect x="4" y="40" width="10" height="5" fill="#4a3c35" />
-      <rect x="50" y="40" width="10" height="5" fill="#4a3c35" />
-    </>
-  );
-}
-
-function Scaffold({ x, y }: { x: number; y: number }) {
-  const w = 70;
-  const h = 108;
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      {[0, 1, 2, 3].map((i) => (
-        <line
-          key={`v${i}`}
-          x1={(i * w) / 3}
-          y1="0"
-          x2={(i * w) / 3}
-          y2={h}
-          stroke="#9aa3ad"
-          strokeWidth="3"
-        />
-      ))}
-      {[0, 1, 2, 3, 4].map((j) => (
-        <line
-          key={`h${j}`}
-          x1="0"
-          y1={(j * h) / 4}
-          x2={w}
-          y2={(j * h) / 4}
-          stroke="#9aa3ad"
-          strokeWidth="3"
-        />
-      ))}
-      {[1, 2, 3].map((j) => (
-        <rect
-          key={`p${j}`}
-          x="-4"
-          y={(j * h) / 4 - 4}
-          width={w + 8}
-          height="5"
-          rx="2"
-          fill="#d99a63"
-        />
-      ))}
-    </g>
   );
 }
