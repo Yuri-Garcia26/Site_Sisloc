@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { publishedPages } from '../content/seo';
 
-const SITE = 'https://sisloc.com';
+// Mesmo endereço que o build:staging grava em canonical, sitemaps e llms.txt.
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://teste-site.yuri-garciasisloc.workers.dev';
 // Testes não podem gerar hits reais nas propriedades de produção.
 const THIRD_PARTY = /googletagmanager\.com|cloudfront\.net\/js\/loader-scripts/;
 
@@ -304,9 +305,7 @@ test('ISA: sem barra lateral, WhatsApp no contato e links internos', async ({
     location: 'cta_isa',
     page_path: '/solucoes/isa/',
   });
-  expect(await (await request.get('/llms.txt')).text()).toContain(
-    'https://sisloc.com/solucoes/isa/',
-  );
+  expect(await (await request.get('/llms.txt')).text()).toContain(`${SITE}/solucoes/isa/`);
   const hrefs = await page
     .locator('main a[href^="/"]')
     .evaluateAll((els) => els.map((el) => el.getAttribute('href')!.split('#')[0]).filter(Boolean));
@@ -640,4 +639,21 @@ test('arquivos de infraestrutura respondem', async ({ request }) => {
     '/favicon.ico',
   ];
   for (const file of files) expect((await request.get(file)).status(), file).toBe(200);
+});
+
+test('homologação: noindex, nofollow em todas as páginas, sem bloquear o rastreio', async ({
+  page,
+  request,
+}) => {
+  for (const p of publishedPages) {
+    await page.goto(p.path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow',
+    );
+  }
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toMatch(/Allow: \//);
+  expect(robots).not.toMatch(/Disallow: \/\s*$/m);
+  expect(robots).toContain(`Sitemap: ${SITE}/sitemap_index.xml`);
 });

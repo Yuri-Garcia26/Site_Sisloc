@@ -27,7 +27,12 @@ const RD_COOKIE_LOADER =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  robots: isProduction ? undefined : { index: false, follow: false },
+  // noindex, nofollow em qualquer endereço que não seja o domínio oficial (ver lib/env.ts)
+  robots: {
+    index: isProduction,
+    follow: isProduction,
+    googleBot: { index: isProduction, follow: isProduction },
+  },
   verification: {
     google: '4mw1l4ZyspMk-IcrzIl6X4Umksom7mEUZqsHhhNVJmE',
     ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
