@@ -9,3 +9,8 @@ next-env.d.ts
 playwright-report/
 test-results/
 reports/
+
+# Arquivos grandes demais para o GitHub (limite de 100 MB): ficam só no disco
+docs/Video sobrenos.mp4
+docs/site_sisloc_images-02 (1).svg
+docs/sobre-nos-nextjs/public/sobre-nos/video/filme-institucional-1080p.mp4
