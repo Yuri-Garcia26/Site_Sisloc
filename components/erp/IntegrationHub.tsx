@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { ChartColumn, CodeXml, MessagesSquare, PenLine, ShieldCheck, type LucideIcon } from 'lucide-react';
+import {
+  ChartColumn,
+  CodeXml,
+  MessagesSquare,
+  PenLine,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
 import { INTEGRACOES } from './data';
 import s from './ErpPage.module.css';
 

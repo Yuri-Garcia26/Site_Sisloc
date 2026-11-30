@@ -1,71 +1,113 @@
-/* Faixa dos módulos e moldura da cena do card do ERP (paleta do site). */
-.strip {
-  overflow: hidden;
-  padding: 0 0 22px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+/* Destaque do card do ERP: brilho nas cores do Sisloc em volta do card e selo "Solução principal". */
+@property --erp-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
 }
-.track {
+
+/* O invólucro é quem ocupa a grade (2 colunas × 2 linhas no desktop), no lugar do card. */
+.hero {
+  position: relative;
   display: flex;
-  gap: 8px;
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  animation: marquee 40s linear infinite;
+  min-width: 0;
+  isolation: isolate;
 }
-.strip:hover .track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    translate: calc(-50% - 4px) 0;
+@media (min-width: 1080px) {
+  .hero {
+    grid-column: span 2;
+    grid-row: span 2;
   }
 }
-.module {
+
+/* borda em degradê laranja que gira devagar */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: 4;
+  padding: 2px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from var(--erp-a),
+    #ff7200,
+    #ffb066 18%,
+    #fff3e9 30%,
+    #ff9a3c 48%,
+    #ff7200 62%,
+    #ffd2a8 80%,
+    #ff7200
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: erpSpin 8s linear infinite;
+}
+/* luz difusa por trás do card, acompanhando a borda */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  z-index: -1;
+  border-radius: 40px;
+  background: conic-gradient(from var(--erp-a), #ff7200, #ffb066, #ff5a00, #ffc08a, #ff7200);
+  filter: blur(42px);
+  opacity: 0.42;
+  pointer-events: none;
+  animation:
+    erpSpin 8s linear infinite,
+    erpGlow 4s ease-in-out infinite;
+}
+@keyframes erpSpin {
+  to {
+    --erp-a: 360deg;
+  }
+}
+@keyframes erpGlow {
+  50% {
+    opacity: 0.58;
+    inset: 4px;
+  }
+}
+
+.card {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-color: transparent;
+  box-shadow:
+    0 1px 2px rgba(50, 43, 42, 0.04),
+    0 24px 60px -28px rgba(255, 100, 0, 0.45);
+}
+
+/* selo discreto com o símbolo do Sisloc no canto de cima */
+.badge {
+  position: absolute;
+  top: -14px;
+  right: 26px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 13px;
-  border: 1px solid #e7e3de;
-  border-radius: 999px;
-  background: #fafaf9;
-  color: #4b5160;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.module svg {
+  padding: 6px 12px 6px 8px;
+  border: 1px solid #ffd9bd;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgba(255, 100, 0, 0.6);
   color: #ff7200;
+  font: 600 10.5px/1 var(--mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.badge img {
+  width: 14px;
+  height: auto;
 }
 
-/* A cena ocupa a sobra de altura do card (no desktop o ERP tem 2 linhas do grid): etapas no topo,
-   desenho centralizado no espaço que sobra. */
-.stage {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  border-top: 1px solid #e7e3de;
-  background: linear-gradient(180deg, #fffaf6, #fff0e5);
-}
-
-@media (max-width: 720px) {
-  .strip {
-    padding-bottom: 18px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .track {
-    flex-wrap: wrap;
-    width: auto;
-    padding: 0 20px;
+  .hero::before,
+  .hero::after {
     animation: none;
-  }
-  .track > :nth-child(n + 13) {
-    display: none;
-  }
-  .strip {
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }

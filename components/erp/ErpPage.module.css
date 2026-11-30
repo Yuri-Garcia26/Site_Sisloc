@@ -658,7 +658,8 @@
 .orbitCore img {
   width: 96px;
   height: auto;
-  filter: drop-shadow(0 14px 22px rgba(255, 100, 0, 0.45)) drop-shadow(0 2px 3px rgba(150, 50, 0, 0.25));
+  filter: drop-shadow(0 14px 22px rgba(255, 100, 0, 0.45))
+    drop-shadow(0 2px 3px rgba(150, 50, 0, 0.25));
   animation: orbitFloat 4s ease-in-out infinite;
 }
 .orbitChip {
