@@ -1556,7 +1556,7 @@
 }
 
 /* =========================================================
-   Topo do Sisloc Services: animação + celulares flutuando + avisos se revezando (ServicesHeroAnim)
+   Topo do Sisloc Services: animação + zoom final + avisos se revezando (ServicesHeroAnim)
    ========================================================= */
 .svHero {
   position: relative;
@@ -1564,27 +1564,14 @@
   max-width: 720px;
   margin: 0;
 }
-/* depois do fim da animação, os celulares seguem se mexendo devagar */
-.svVivo .svFloat {
-  animation: svFloat 7s ease-in-out infinite;
-}
 /* o zoom lento do vídeo original (2,5 s → 8 s), agora no navegador: mesma escala e posição finais */
 .svZoom {
   transform-origin: 50.1% 49.4%;
 }
 .svZoomOn {
   transform: translateY(-0.93%) scale(1.085);
-  transition: transform 5.4s cubic-bezier(0.45, 0, 0.3, 1);
-}
-/* só sobe e desce, sem girar */
-@keyframes svFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  /* começa na velocidade em que o vídeo termina (sem tranco na emenda) e desacelera até parar */
+  transition: transform 5.4s cubic-bezier(0.3, 0.36, 0.3, 1);
 }
 /* avisos: escondidos até a vez deles; entram subindo e saem descendo */
 .svAviso {
@@ -1612,7 +1599,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .svVivo .svFloat,
   .svAviso {
     animation: none;
   }

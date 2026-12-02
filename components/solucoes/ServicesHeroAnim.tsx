@@ -1,11 +1,10 @@
 'use client';
 
-// Topo do Sisloc Services: a animação do marketing (os 5 celulares entrando) e, quando ela termina,
-// o zoom lento do final do vídeo original continua no navegador (o vídeo foi cortado em 2,5 s: zoom lento
-// gravado em vídeo fica 'picotado'; em CSS ele sai fluido) e,
-// os celulares seguem flutuando devagar (só para cima e para baixo) e os avisos dos módulos se revezam em volta deles,
-// dois por vez (um entra enquanto o mais antigo sai). Com "reduzir movimento", fica tudo parado
-// com os dois primeiros avisos.
+// Topo do Sisloc Services: a animação do marketing (os 5 celulares entrando, vídeo a 60 quadros por segundo).
+// O zoom lento do final do vídeo original continua no navegador: o vídeo foi cortado em 2,5 s, porque zoom
+// lento gravado em vídeo fica "picotado" e em CSS sai fluido. Depois disso os celulares ficam parados e os
+// avisos dos módulos se revezam em volta deles, dois por vez (um entra enquanto o mais antigo sai).
+// Com "reduzir movimento", fica tudo parado com os dois primeiros avisos.
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimVideo } from './AnimVideo';
 import s from './Solucoes.module.css';
@@ -52,7 +51,7 @@ export function ServicesHeroAnim() {
 
   return (
     <figure className={`${s.svHero} ${fim ? s.svVivo : ''}`}>
-      <div className={s.svFloat}>
+      <div>
         <div className={`${s.svZoom} ${zoom ? s.svZoomOn : ''}`}>
           <AnimVideo
             className={s.animVideo}
