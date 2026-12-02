@@ -1,7 +1,7 @@
 'use client';
 
 // Topo do Sisloc Services: a animação do marketing (os 5 celulares entrando) e, quando ela termina,
-// os celulares seguem flutuando devagar e os avisos dos módulos se revezam em volta deles,
+// os celulares seguem flutuando devagar (só para cima e para baixo) e os avisos dos módulos se revezam em volta deles,
 // dois por vez (um entra enquanto o mais antigo sai). Com "reduzir movimento", fica tudo parado
 // com os dois primeiros avisos.
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';

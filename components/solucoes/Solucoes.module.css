@@ -1565,22 +1565,17 @@
   margin: 0;
 }
 /* depois do fim da animação, os celulares seguem se mexendo devagar */
-.svFloat {
-  transform-origin: 50% 80%;
-}
 .svVivo .svFloat {
   animation: svFloat 7s ease-in-out infinite;
 }
+/* só sobe e desce, sem girar */
 @keyframes svFloat {
   0%,
   100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0);
   }
-  30% {
-    transform: translateY(-9px) rotate(-0.6deg);
-  }
-  65% {
-    transform: translateY(-4px) rotate(0.5deg);
+  50% {
+    transform: translateY(-10px);
   }
 }
 /* avisos: escondidos até a vez deles; entram subindo e saem descendo */
