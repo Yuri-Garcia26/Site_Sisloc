@@ -1568,6 +1568,14 @@
 .svVivo .svFloat {
   animation: svFloat 7s ease-in-out infinite;
 }
+/* o zoom lento do vídeo original (2,5 s → 8 s), agora no navegador: mesma escala e posição finais */
+.svZoom {
+  transform-origin: 50.1% 49.4%;
+}
+.svZoomOn {
+  transform: translateY(-0.93%) scale(1.085);
+  transition: transform 5.4s cubic-bezier(0.45, 0, 0.3, 1);
+}
 /* só sobe e desce, sem girar */
 @keyframes svFloat {
   0%,

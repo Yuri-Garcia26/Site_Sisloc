@@ -1,6 +1,8 @@
 'use client';
 
 // Topo do Sisloc Services: a animação do marketing (os 5 celulares entrando) e, quando ela termina,
+// o zoom lento do final do vídeo original continua no navegador (o vídeo foi cortado em 2,5 s: zoom lento
+// gravado em vídeo fica 'picotado'; em CSS ele sai fluido) e,
 // os celulares seguem flutuando devagar (só para cima e para baixo) e os avisos dos módulos se revezam em volta deles,
 // dois por vez (um entra enquanto o mais antigo sai). Com "reduzir movimento", fica tudo parado
 // com os dois primeiros avisos.
@@ -30,10 +32,15 @@ const TROCA_MS = 2600;
 
 export function ServicesHeroAnim() {
   const [fim, setFim] = useState(false);
+  // o zoom só continua depois do vídeo; a imagem do último quadro (Safari, reduzir movimento) já é o final
+  const [zoom, setZoom] = useState(false);
   // aviso mais novo na tela; o anterior continua visível até o próximo entrar
   const [atual, setAtual] = useState(1);
 
-  const terminou = useCallback(() => setFim(true), []);
+  const terminou = useCallback((video: boolean) => {
+    setFim(true);
+    setZoom(video);
+  }, []);
 
   useEffect(() => {
     if (!fim || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -46,14 +53,16 @@ export function ServicesHeroAnim() {
   return (
     <figure className={`${s.svHero} ${fim ? s.svVivo : ''}`}>
       <div className={s.svFloat}>
-        <AnimVideo
-          className={s.animVideo}
-          src="/videos/services-celulares"
-          width={1100}
-          height={718}
-          alt="Telas do aplicativo Sisloc Services em cinco celulares: home, checklist, tela inicial, rotas e inclusão de ordem de manutenção"
-          onEnded={terminou}
-        />
+        <div className={`${s.svZoom} ${zoom ? s.svZoomOn : ''}`}>
+          <AnimVideo
+            className={s.animVideo}
+            src="/videos/services-celulares"
+            width={1100}
+            height={718}
+            alt="Telas do aplicativo Sisloc Services em cinco celulares: home, checklist, tela inicial, rotas e inclusão de ordem de manutenção"
+            onEnded={terminou}
+          />
+        </div>
       </div>
       {AVISOS.map((a, i) => (
         <span

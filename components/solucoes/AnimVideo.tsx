@@ -16,8 +16,9 @@ type Props = {
   alt: string;
   className?: string;
   style?: CSSProperties;
-  /** chamado quando a animação termina (ou logo de cara, quando fica só a imagem do último quadro) */
-  onEnded?: () => void;
+  /** chamado quando a animação termina (video = true) ou logo de cara, quando fica só a imagem do
+   *  último quadro (video = false) */
+  onEnded?: (video: boolean) => void;
 };
 
 const semAlfa = () => {
@@ -59,7 +60,7 @@ export function AnimVideo({ src, width, height, alt, className, style, onEnded }
 
   // a imagem já é o último quadro: avisa quem espera o fim da animação
   useEffect(() => {
-    if (imagem) onEnded?.();
+    if (imagem) onEnded?.(false);
   }, [imagem, onEnded]);
 
   if (imagem) {
@@ -89,7 +90,7 @@ export function AnimVideo({ src, width, height, alt, className, style, onEnded }
       aria-label={alt}
       role="img"
       onError={() => setImagem(true)}
-      onEnded={onEnded}
+      onEnded={() => onEnded?.(true)}
     >
       <source src={`${src}.webm`} type='video/webm; codecs="vp9"' />
     </video>
