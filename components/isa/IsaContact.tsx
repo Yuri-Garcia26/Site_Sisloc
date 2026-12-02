@@ -20,10 +20,6 @@ export default function IsaContact() {
           <h2 id="cta-title">
             Coloque as <em>ISAs</em> para trabalhar com o seu time
           </h2>
-          <p>
-            Fale com o nosso time comercial, agende uma demonstração sem compromisso e veja a ISA
-            funcionando com a realidade da sua locadora.
-          </p>
           <div className="isa-mini">
             <Image src="/isa/isa-face.webp" width={96} height={96} alt="" />
             <p>

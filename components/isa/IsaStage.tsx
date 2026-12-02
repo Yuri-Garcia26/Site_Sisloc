@@ -117,8 +117,7 @@ export default function IsaStage() {
       ))}
       <div className="speech" aria-hidden="true">
         <span className="sp" key={`sp-${run}`}>
-          {index === 0 ? 'Oi! Eu sou a ' : 'Sou a '}
-          <b>{p.speechName}</b>. {p.speechRest}
+          Oi! Eu sou a <b>{p.speechName}</b>. {p.speechRest}
         </span>
       </div>
       <div className="nameplate">
@@ -129,7 +128,7 @@ export default function IsaStage() {
               type="button"
               role="tab"
               aria-selected={i === index}
-              aria-label={x.key === 'avisa' ? 'ISA AVISA' : `ISA ${x.name}`}
+              aria-label={x.key === 'avisa' ? 'ISA Avisa' : `ISA ${x.name}`}
               onClick={() => select(i)}
               onKeyDown={(e) => {
                 if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;

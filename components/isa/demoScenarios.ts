@@ -1,7 +1,8 @@
 // Exemplos das 3 ISAs no WhatsApp, a partir do conteúdo oficial da Sisloc.
 // Cada cenário é uma sequência de mensagens (u = usuário, i = ISA) em HTML curto, tocada pelo demoEngine.
-// Respeita os limites de cada ISA: Vendas só consulta; Analista responde em texto e CSV, sem gráficos;
-// AVISA só envia alertas programados, em texto. DADOS FICTÍCIOS.
+// Respeita os limites de cada ISA: Vendas consulta, monta propostas e cadastra; Analista responde em texto e
+// relatório em PDF (não envia mais CSV), sem gráficos; Avisa só envia alertas programados, em texto, com
+// intervalo mínimo de 12 h entre alertas repetidos. DADOS FICTÍCIOS.
 
 export type DemoStep = { num: string; t: string; p: string };
 export type DemoPersona = {
@@ -23,14 +24,14 @@ const bell =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 
 const alert = (title: string, text: string, urgent = false) =>
-  `<div class="alert-head${urgent ? ' urgent' : ''}"><span class="alert-ic">${bell}</span><b>${title}</b><small>ISA AVISA</small></div><p class="alert-txt">${text}</p>`;
+  `<div class="alert-head${urgent ? ' urgent' : ''}"><span class="alert-ic">${bell}</span><b>${title}</b><small>ISA Avisa</small></div><p class="alert-txt">${text}</p>`;
 
 const table = (head: string, tag: string, rows: [string, string][], foot?: string) =>
   `<div class="c-head">${head} <small>${tag}</small></div><div class="list-m">${rows
     .map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`)
     .join('')}</div>${foot ? `<div class="c-foot">${foot}</div>` : ''}`;
 
-const file = (kind: 'pdf' | 'csv', name: string, detail: string) =>
+const file = (kind: 'pdf', name: string, detail: string) =>
   `<div class="pdf"><span class="ic ${kind}"></span><div><b>${name}</b><small>${detail}</small></div></div>`;
 
 const audio = (seconds: string, transcript: string) =>
@@ -55,6 +56,29 @@ const SC_VENDAS = [
   [
     {
       u: audio(
+        '0:09',
+        'ISA, faz uma proposta para a Construtora Alfa: duas plataformas tesoura de 10 metros, 30 dias, entrega na segunda.',
+      ),
+    },
+    {
+      i: table(
+        'Proposta P-3187 · Construtora Alfa',
+        'PROPOSTA',
+        [
+          ['Equipamento', '2× Plataforma tesoura 10 m'],
+          ['Período', '30 dias'],
+          ['Entrega', 'Segunda · 8h'],
+          ['Valor total', 'R$ 6.960,00'],
+        ],
+        '<b>✓</b> Proposta registrada no Sisloc',
+      ),
+      card: true,
+    },
+    { i: 'Quer que eu envie a proposta para o contato da Alfa?' },
+  ],
+  [
+    {
+      u: audio(
         '0:07',
         'ISA, me dá um resumo da Construtora Alfa. Preciso ver o que eles têm locado antes da reunião.',
       ),
@@ -73,15 +97,15 @@ const SC_VENDAS = [
     { u: placa, scan: true },
     {
       i: table(
-        'Encontrado no Sisloc',
+        'Lido na foto',
         'VISÃO COMPUTACIONAL',
         [
-          ['Empresa', 'Construtora Horizonte'],
+          ['Razão social', 'Construtora Horizonte Ltda.'],
           ['CNPJ', '12.345.678/0001-00'],
-          ['Cliente desde', '2019'],
-          ['Contratos encerrados', '3'],
+          ['Contato', 'Eng. Carla Mendes'],
+          ['No Sisloc', 'Ainda sem cadastro'],
         ],
-        '<b>✓</b> Já é cliente: histórico enviado para você',
+        '<b>✓</b> Cadastro criado no Sisloc',
       ),
       card: true,
     },
@@ -122,10 +146,10 @@ const SC_ANALISTA = [
   [
     { u: 'Me passa todos os contratos ativos por cliente' },
     {
-      i: 'São <b>1.248 contratos ativos</b> em 312 clientes. Os maiores: Construtora Alfa (14), Andaimes Norte (11) e Eventos Prime (9). A lista completa vai no arquivo.',
+      i: 'São <b>1.248 contratos ativos</b> em 312 clientes. Os maiores: Construtora Alfa (14), Andaimes Norte (11) e Eventos Prime (9). A lista completa vai no relatório.',
     },
     {
-      i: file('csv', 'contratos_ativos_por_cliente.csv', '1.248 linhas · abra no Excel ou no BI'),
+      i: file('pdf', 'Contratos_ativos_por_cliente.pdf', 'Relatório completo · 1.248 contratos'),
       card: true,
     },
   ],
@@ -149,16 +173,30 @@ const SC_AVISA = [
     {
       i: alert(
         'Resumo diário · 07:00',
-        'Bom dia! Conforme planejado, aqui está o seu resumo de faturamento e pendências de hoje.',
+        'Bom dia! Aqui estão os indicadores que você escolheu receber neste horário.',
       ),
       card: true,
     },
     {
+      i: table('Seus indicadores', 'SOB MEDIDA', [
+        ['Faturamento de ontem', 'R$ 58,4 mil'],
+        ['Contratos fechados', '12'],
+        ['Equipamentos locados', '3.410'],
+      ]),
+      card: true,
+    },
+  ],
+  [
+    {
+      i: alert('Resumo da manhã · 08:00', 'Tudo o que você pediu, em uma mensagem só.'),
+      card: true,
+    },
+    {
       i: table(
-        'Faturamento de ontem',
-        'FINANCEIRO',
+        'Faturamento e notas',
+        'INFORMAÇÃO COMPOSTA',
         [
-          ['Total faturado', 'R$ 58,4 mil'],
+          ['Faturamento de ontem', 'R$ 58,4 mil'],
           ['NF em aberto · #10482', 'R$ 6,8 mil'],
           ['NF em aberto · #10477', 'R$ 3,1 mil'],
         ],
@@ -166,59 +204,40 @@ const SC_AVISA = [
       ),
       card: true,
     },
-    { i: 'Tudo sob controle para começarmos bem a quarta-feira.' },
+    { i: 'Um único resumo, em vez de dez mensagens soltas.' },
   ],
   [
     {
       i: alert(
-        'Relatório de ativos · 08:00',
+        'Relatório da frota · 08:00',
         'Hoje você tem <b>3.410 equipamentos locados</b>, 87% da frota.',
       ),
       card: true,
     },
     {
-      i: table('Locados por categoria', 'ATIVOS', [
-        ['Andaimes', '1.380'],
-        ['Plataformas', '412'],
-        ['Geradores', '96'],
-        ['Linha amarela', '54'],
-      ]),
+      i: table(
+        'Frota hoje',
+        'CONTROLE DE ATIVOS',
+        [
+          ['Locados', '3.410'],
+          ['Em manutenção', '46'],
+          ['Reparo acima do prazo', '1'],
+        ],
+        '<b>Atenção:</b> plataforma 4471 em manutenção há 52 h (previsto: 48 h)',
+      ),
       card: true,
     },
   ],
   [
     {
       i: alert(
-        'Manutenção · 10:00',
-        'Plataforma 12 m (patrimônio 4471) em manutenção há <b>52 h</b>. Previsto: 48 h.',
-      ),
-      card: true,
-    },
-    {
-      i: alert(
-        'Manutenção · 13:00',
-        'Ainda em manutenção: <b>55 h</b>, 7 h acima do planejado. Vale cobrar agilidade da oficina.',
+        'Fora do esperado · 14:20',
+        'Os contratos fechados hoje estão <b>40% abaixo</b> da média das terças-feiras.',
         true,
       ),
       card: true,
     },
-  ],
-  [
-    {
-      i: table(
-        'Relatório consolidado · segunda',
-        'INFORMAÇÃO COMPOSTA',
-        [
-          ['Faturamento de ontem', 'R$ 58,4 mil'],
-          ['NFs em aberto', '2 · R$ 9,9 mil'],
-          ['Equipamentos locados', '3.410'],
-          ['Manutenção acima do prazo', '1'],
-        ],
-        '<b>Urgente:</b> plataforma 4471 acima do prazo de reparo',
-      ),
-      card: true,
-    },
-    { i: 'Um único resumo, em vez de dez mensagens. Menos surpresas, mais controle.' },
+    { i: 'Vale conferir com o time comercial antes do fim do dia.' },
   ],
 ];
 
@@ -229,31 +248,36 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     chatName: 'ISA · Assistente de Vendas',
     avatar: '/isa/isa-face.webp',
     img: '/isa/isa-vendas.webp',
-    tagline: 'A parceira ideal para aumentar a produtividade e as vendas da sua empresa',
+    tagline: 'A parceira ideal para aumentar a produtividade e vendas da sua locadora',
     intro:
-      'Sua consultora comercial de bolso: leva os dados do Sisloc para o WhatsApp para você responder o cliente na hora, por texto, áudio, foto ou localização.',
+      'Sua consultora comercial de bolso, integrada ao Sisloc. Consulte informações, identifique oportunidades, apoie negociações e dê mais autonomia ao time comercial.',
     slogan: 'Mais produtividade, menos esforço e mais contratos.',
     stepId: 'st',
     steps: [
       {
-        num: '01 · VISÃO 360º',
+        num: '01 · PROPOSTAS',
+        t: 'Criação de proposta',
+        p: 'Diga o cliente, os equipamentos e o período: a ISA monta a proposta e registra no Sisloc, pronta para enviar.',
+      },
+      {
+        num: '02 · VISÃO 360º',
         t: 'Raio-x do cliente',
         p: 'Antes da visita, peça o resumo: faturamento acumulado, contratos ativos, equipamentos locados e pendências, em PDF.',
       },
       {
-        num: '02 · RADAR DE OBRAS',
+        num: '03 · RADAR DE OBRAS',
         t: 'Prospecção por perto',
         p: 'Envie sua localização e veja clientes, obras e prospects em até 10 km, com o link direto para o GPS.',
       },
       {
-        num: '03 · VISÃO COMPUTACIONAL',
-        t: 'Foto da placa ou do cartão',
-        p: 'Fotografe a placa da obra ou um cartão de visitas: a ISA identifica o CNPJ e busca no Sisloc.',
+        num: '04 · VISÃO COMPUTACIONAL',
+        t: 'Da foto ao cadastro',
+        p: 'Tire uma foto e a ISA identifica CNPJ, razão social e contato. Se ainda não tiver cadastro, ela já registra no Sisloc.',
       },
       {
-        num: '04 · CONSULTAS RÁPIDAS',
-        t: 'Estoque e preços',
-        p: 'Disponibilidade na filial e último preço praticado para o cliente, sem ligar para a base.',
+        num: '05 · CONSULTAS RÁPIDAS',
+        t: 'Tudo na palma da mão',
+        p: 'Contratos, equipamentos, disponibilidade, obras, histórico de clientes e preços, na hora e sem ligar para a base.',
       },
     ],
     scenarios: SC_VENDAS,
@@ -277,26 +301,26 @@ export const DEMO_PERSONAS: DemoPersona[] = [
       },
       {
         num: '02 · MEMÓRIA DE CONTEXTO',
-        t: 'Conversa que continua',
-        p: 'Pergunte o faturamento de maio e emende: “e na filial Sul?”. Ela entende do que você está falando.',
+        t: 'Conversa com memória',
+        p: 'Ela lembra do contexto das perguntas anteriores, então você aprofunda a análise sem repetir informações.',
       },
       {
         num: '03 · EXPORTAÇÃO INTELIGENTE',
-        t: 'Resumo e arquivo CSV',
-        p: 'Com muitos dados, você recebe o resumo no WhatsApp e o CSV completo para abrir no Excel ou no BI.',
+        t: 'Exportação para análise',
+        p: 'Quando o volume de dados é grande, ela manda o resumo na conversa e o relatório completo em PDF.',
       },
       {
         num: '04 · VISÃO INTEGRADA',
-        t: 'Financeiro, comercial e ativos',
-        p: 'Uma pergunta cruza contas a receber, orçamentos e disponibilidade da frota.',
+        t: 'Visão completa da operação',
+        p: 'Junta dados do financeiro, do comercial e dos ativos para mostrar a saúde da locadora como um todo.',
       },
     ],
     scenarios: SC_ANALISTA,
   },
   {
     key: 'avisa',
-    name: 'ISA AVISA',
-    chatName: 'ISA AVISA',
+    name: 'ISA Avisa',
+    chatName: 'ISA Avisa',
     avatar: '/isa/isa-avisa-face.webp',
     img: '/isa/isa-avisa.webp',
     tagline: 'O seu Assessor Executivo Pessoal de Alta Performance',
@@ -307,24 +331,24 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     stepId: 'sa',
     steps: [
       {
-        num: '01 · GESTÃO FINANCEIRA',
-        t: 'Faturamento e NFs em aberto',
-        p: 'Todo dia cedo, o faturamento do dia anterior somado às notas fiscais que ainda estão em aberto.',
+        num: '01 · SOB MEDIDA',
+        t: 'Alertas sob medida',
+        p: 'Você escolhe quais indicadores acompanhar e em que horário quer receber cada alerta.',
       },
       {
-        num: '02 · CONTROLE DE ATIVOS',
-        t: 'Máquinas locadas hoje',
-        p: 'Um relatório diário de tudo que está locado, para o controle absoluto do patrimônio.',
+        num: '02 · INFORMAÇÃO COMPOSTA',
+        t: 'Tudo em um só resumo',
+        p: 'Dados combinados em um único relatório organizado, em vez de dez mensagens soltas. Por exemplo, o faturamento do dia anterior junto com as notas fiscais em aberto.',
       },
       {
-        num: '03 · MANUTENÇÃO',
-        t: 'Alerta a cada 3 horas',
-        p: 'Para itens críticos: se o reparo passar do planejado, você é o primeiro a saber.',
+        num: '03 · CONTROLE DE ATIVOS',
+        t: 'Controle da frota',
+        p: 'Relatório das máquinas locadas e acompanhamento das que estão em manutenção. Se o reparo passar do prazo, você é o primeiro a saber.',
       },
       {
-        num: '04 · INFORMAÇÃO COMPOSTA',
-        t: 'Tudo em uma mensagem',
-        p: 'Em vez de dez mensagens, um único relatório consolidado, fácil de ler no celular.',
+        num: '04 · FORA DO ESPERADO',
+        t: 'Aviso fora do esperado',
+        p: 'Se um indicador sair do esperado, ela avisa na hora, para você agir antes que o problema cresça.',
       },
     ],
     scenarios: SC_AVISA,

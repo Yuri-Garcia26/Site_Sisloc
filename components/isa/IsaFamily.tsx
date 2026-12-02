@@ -89,7 +89,7 @@ export default function IsaFamily() {
                 <span className="num">{CARDS[i].num}</span>
                 <span className="fam-t">{f.name}</span>
                 <span className="fam-p">{CARDS[i].p}</span>
-                {f.exclusive && <span className="excl">EXCLUSIVO · ANALISTA DE DADOS</span>}
+                {f.exclusive && <span className="excl">FUNCIONA COM VENDAS E DADOS</span>}
                 <span className="more">
                   {i === active ? 'Exibindo exemplos' : 'Ver exemplos'}{' '}
                   <span aria-hidden="true">{i === active ? '↓' : '→'}</span>

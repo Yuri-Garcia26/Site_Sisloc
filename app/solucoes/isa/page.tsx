@@ -34,12 +34,13 @@ const softwareSchema = {
   featureList: [
     'ISA Assistente de Vendas',
     'ISA Analista de Dados',
-    'ISA AVISA: alertas proativos (exclusivo para usuários da ISA Analista de Dados)',
+    'ISA Avisa: alertas proativos (para usuários da ISA Assistente de Vendas e da ISA Analista de Dados)',
+    'Criação de propostas pelo WhatsApp',
     'Visão 360º do cliente',
     'Prospecção por geolocalização (raio de até 10 km)',
-    'Visão computacional: foto da placa ou do cartão consulta o Sisloc',
+    'Visão computacional: da foto ao cadastro no Sisloc',
     'Relatório Visão 360º do cliente em PDF',
-    'Exportação de dados em CSV',
+    'Relatórios em PDF para análise',
     'Integração com Sisloc ERP e CRM Força de Vendas',
   ],
 };

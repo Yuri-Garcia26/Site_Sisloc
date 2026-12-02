@@ -26,7 +26,9 @@ export default function IsaDemo({ persona }: { persona: DemoPersona }) {
         <h3>{persona.tagline}</h3>
         <p>{persona.intro}</p>
         {persona.exclusive && (
-          <span className="demo-excl">EXCLUSIVO · USUÁRIOS DA ISA ANALISTA DE DADOS</span>
+          <span className="demo-excl">
+            FUNCIONA COM A ISA ASSISTENTE DE VENDAS E A ISA ANALISTA DE DADOS
+          </span>
         )}
       </div>
       <div className="demo">

@@ -710,12 +710,12 @@
   background: rgba(255, 255, 255, 0.16);
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
+/* rosto da ISA (recorte quadrado do avatar oficial), inteiro dentro do círculo */
 .scene-tabs .av img {
   display: block;
   width: 100%;
-  height: auto;
-  transform: scale(2.1);
-  transform-origin: 50% 9%;
+  height: 100%;
+  object-fit: cover;
 }
 .scene-tabs b {
   font-weight: 700;
@@ -869,7 +869,7 @@
   width: auto;
   text-decoration: line-through;
   text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   transition: text-decoration-color 0.7s var(--ease);
   transition-delay: var(--d2, 0.3s);
 }
@@ -878,7 +878,8 @@
 }
 .routine-sec .swaps.go .swap .old,
 .routine-sec .swaps.static .swap .old {
-  text-decoration-color: #ff7200;
+  /* traço fino e na mesma cor do texto riscado */
+  text-decoration-color: currentColor;
 }
 
 /* Selo do WhatsApp da ISA AVISA: menor e encostado no canto do balão, sem cobrir o texto. */

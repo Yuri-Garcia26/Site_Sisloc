@@ -1,8 +1,8 @@
-// Vantagens (as 4 da landing page atual). Os ícones se desenham ao entrar na tela.
+// Vantagens: o que muda na locadora com as ISAs. Os ícones se desenham ao entrar na tela.
 const ADV = [
   {
-    t: 'Mais produtividade',
-    p: 'Menos tempo em tarefas burocráticas e mais tempo vendendo.',
+    t: 'Fim das ligações para a base',
+    p: 'O vendedor consulta estoque, preço e histórico sem depender de ninguém do escritório.',
     icon: (
       <>
         <path d="M3 17l6-6 4 4 8-8" />
@@ -11,8 +11,8 @@ const ADV = [
     ),
   },
   {
-    t: 'Tudo pelo celular',
-    p: 'Fale com a ISA por texto ou por áudio, de onde estiver.',
+    t: 'Visita sem surpresa',
+    p: 'Ele chega à reunião sabendo o tamanho do cliente, o que está locado e se há pendências.',
     icon: (
       <>
         <rect x="7" y="2" width="10" height="20" rx="2" />
@@ -21,8 +21,8 @@ const ADV = [
     ),
   },
   {
-    t: 'Negociações mais ágeis',
-    p: 'Histórico, estoque e último preço na mão no meio da conversa com o cliente.',
+    t: 'Decisão sem esperar relatório',
+    p: 'O gestor pergunta o indicador e recebe a análise na hora.',
     icon: (
       <>
         <circle cx="12" cy="13" r="8" />
@@ -31,8 +31,8 @@ const ADV = [
     ),
   },
   {
-    t: 'Autonomia em campo',
-    p: 'O vendedor resolve na rua o que antes dependia do escritório.',
+    t: 'Dinheiro que não escapa',
+    p: 'Notas em aberto e manutenção atrasada aparecem antes de virar prejuízo.',
     icon: (
       <>
         <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
@@ -51,7 +51,7 @@ export default function Advantages() {
             Vantagens
           </span>
           <h2 id="adv-title">
-            Por que colocar a ISA no seu <em>time comercial</em>
+            O que muda na sua locadora <em>com a ISA</em>
           </h2>
         </div>
         <div className="adv" id="adv">

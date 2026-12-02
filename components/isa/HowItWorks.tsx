@@ -1,4 +1,5 @@
-// "Como a ISA trabalha": 4 etapas com pacotes de dados correndo entre elas (IsaEffects).
+// "Como a ISA trabalha": 3 etapas com pacotes de dados correndo entre elas e o destaque escuro
+// passando de uma etapa para a outra (IsaEffects).
 const NODES = [
   {
     t: 'Você pede',
@@ -9,28 +10,15 @@ const NODES = [
     icon: <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z" />,
   },
   {
-    t: 'A ISA entende',
-    p: 'Interpreta o pedido, lê imagens e decide o que consultar.',
-    tags: ['linguagem natural', 'visão computacional'],
+    t: 'A ISA entende e consulta',
+    p: 'Interpreta o pedido, lê imagens e busca no Sisloc ERP e no CRM o que precisar.',
+    tags: ['linguagem natural', 'visão computacional', 'Sisloc ERP', 'Força de Vendas'],
     core: true,
     stroke: '#ff7200',
     icon: (
       <>
         <path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2" />
         <circle cx="12" cy="12" r="4" />
-      </>
-    ),
-  },
-  {
-    t: 'Consulta o Sisloc',
-    p: 'Busca os dados no ERP e registra no CRM o que precisar.',
-    tags: ['Sisloc ERP', 'Força de Vendas'],
-    core: false,
-    stroke: '#ff7200',
-    icon: (
-      <>
-        <ellipse cx="12" cy="5" rx="8" ry="3" />
-        <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
       </>
     ),
   },

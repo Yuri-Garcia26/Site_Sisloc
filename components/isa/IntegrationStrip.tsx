@@ -35,16 +35,6 @@ const NODES = [
     icon: icon(<path d="M3 4h18l-7 8v6l-4 2v-8Z" />),
   },
   {
-    name: 'Sisloc Services',
-    sub: 'Equipe de campo e operação',
-    icon: icon(
-      <>
-        <rect x="6" y="2" width="12" height="20" rx="2.5" />
-        <path d="M10 18h4M9 8l2 2 4-4" />
-      </>,
-    ),
-  },
-  {
     name: 'WhatsApp',
     sub: 'Onde a ISA conversa com você',
     wa: true,

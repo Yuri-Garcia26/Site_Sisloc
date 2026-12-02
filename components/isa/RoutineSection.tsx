@@ -23,7 +23,7 @@ const TASKS: RoutineTask[] = [
   {
     old: 'Descobrir pendências só quando viram problema',
     neu: 'Resumo de faturamento e pendências antes de você perguntar',
-    isa: 'ISA AVISA',
+    isa: 'ISA Avisa',
   },
 ];
 
@@ -36,13 +36,13 @@ export default function RoutineSection() {
             A rotina da locadora
           </span>
           <h2 id="rot-title">
-            Sua locadora não para. <em>A informação precisa ir junto.</em>
+            Sua locadora não para, <em>a informação precisa ir junto.</em>
           </h2>
           <p className="lead">
             O vendedor perde tempo ligando para a base, o gestor espera o relatório para saber como
             vão os números e as pendências só aparecem quando viram problema. As ISAs levam os dados
             do Sisloc para o WhatsApp: a Assistente de Vendas responde na rua, a Analista de Dados
-            traz os indicadores e a ISA AVISA avisa antes de você perguntar.
+            traz os indicadores e a ISA Avisa avisa antes de você perguntar.
           </p>
         </div>
         <IsaScene />

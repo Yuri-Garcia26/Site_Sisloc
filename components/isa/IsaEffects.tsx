@@ -63,12 +63,31 @@ export default function IsaEffects() {
           }
         };
 
+        // Destaque escuro alternando entre as etapas do "Como a ISA trabalha".
+        let timer = 0;
+        const startHighlight = () => {
+          const nodes = Array.from(pipe?.querySelectorAll<HTMLElement>('.pnode') ?? []);
+          if (nodes.length < 2) return;
+          let cur = Math.max(
+            0,
+            nodes.findIndex((n) => n.classList.contains('core-n')),
+          );
+          timer = window.setInterval(() => {
+            nodes[cur].classList.remove('core-n');
+            cur = (cur + 1) % nodes.length;
+            nodes[cur].classList.add('core-n');
+          }, 2600);
+        };
+
         const io = new IntersectionObserver(
           (es) =>
             es.forEach((e) => {
               if (!e.isIntersecting) return;
               if (e.target === swaps) swaps?.classList.add('go');
-              if (e.target === pipe) startPipe();
+              if (e.target === pipe) {
+                startPipe();
+                startHighlight();
+              }
               io.unobserve(e.target);
             }),
           { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
@@ -77,6 +96,7 @@ export default function IsaEffects() {
         // Ícones das vantagens desenham quando cada card recebe a classe "in" (HomeEffects).
         return () => {
           io.disconnect();
+          window.clearInterval(timer);
           anims.forEach((a) => a.cancel());
         };
       }),

@@ -461,7 +461,7 @@ test('ISA v2: três ISAs no destaque, sincronizadas com o WhatsApp do hero', asy
   await page.goto('/solucoes/isa/');
   const bars = page.getByRole('tablist', { name: 'Escolha uma ISA' }).getByRole('tab');
   await expect(bars).toHaveCount(3);
-  const names = ['ISA Assistente de Vendas', 'ISA Analista de Dados', 'ISA AVISA'];
+  const names = ['ISA Assistente de Vendas', 'ISA Analista de Dados', 'ISA Avisa'];
   for (const [i, name] of names.entries()) {
     await bars.and(page.getByRole('tab', { name, exact: true })).click();
     await expect(bars.nth(i)).toHaveAttribute('aria-selected', 'true');
@@ -499,7 +499,9 @@ test('ISA v2: demonstração continua no estilo WhatsApp', async ({ page }) => {
 
 test('ISA: clicar em cada ISA abre os exemplos dela no WhatsApp', async ({ page }) => {
   await page.goto('/solucoes/isa/');
-  const names = ['ISA · Assistente de Vendas', 'ISA · Analista de Dados', 'ISA AVISA'];
+  const names = ['ISA · Assistente de Vendas', 'ISA · Analista de Dados', 'ISA Avisa'];
+  // a Assistente de Vendas abre com "Criação de proposta" e tem 5 exemplos; as outras, 4
+  const steps = [5, 4, 4];
   await expect(page.locator('#fam-0')).toHaveAttribute('aria-selected', 'true');
   for (const [i, name] of names.entries()) {
     await page.locator(`#fam-${i}`).click();
@@ -507,7 +509,7 @@ test('ISA: clicar em cada ISA abre os exemplos dela no WhatsApp', async ({ page 
     const demo = page.locator('#demo');
     await expect(demo.locator('.phone')).toHaveCount(1);
     await expect(demo.locator('.chat-head b')).toHaveText(name);
-    await expect(demo.locator('.step')).toHaveCount(4);
+    await expect(demo.locator('.step')).toHaveCount(steps[i]);
     await demo.scrollIntoViewIfNeeded();
     await expect(demo.locator('.chat-body > *').first()).toBeVisible({ timeout: 6000 });
   }
@@ -656,4 +658,13 @@ test('homologação: noindex, nofollow em todas as páginas, sem bloquear o rast
   expect(robots).toMatch(/Allow: \//);
   expect(robots).not.toMatch(/Disallow: \/\s*$/m);
   expect(robots).toContain(`Sitemap: ${SITE}/sitemap_index.xml`);
+});
+
+test('ISA: primeiro exemplo da Assistente de Vendas é a criação de proposta', async ({ page }) => {
+  await page.goto('/solucoes/isa/');
+  await expect(page.locator('#demo .step h4').first()).toHaveText('Criação de proposta');
+  await expect(page.locator('.pnode')).toHaveCount(3);
+  await expect(page.locator('#cta-title + p')).toHaveCount(0);
+  await expect(page.locator('.integr .flow-node')).toHaveCount(3);
+  await expect(page.locator('.integr').getByText('Sisloc Services')).toHaveCount(0);
 });
