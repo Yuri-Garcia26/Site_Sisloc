@@ -14,3 +14,5 @@ reports/
 docs/Video sobrenos.mp4
 docs/site_sisloc_images-02 (1).svg
 docs/sobre-nos-nextjs/public/sobre-nos/video/filme-institucional-1080p.mp4
+# Originais das animações do Services (ProRes, centenas de MB): o site usa os WebM em public/videos
+docs/melhorias site/video/*.mov

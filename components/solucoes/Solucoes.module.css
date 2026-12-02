@@ -1519,3 +1519,30 @@
     display: none;
   }
 }
+
+/* =========================================================
+   Animações em vídeo com fundo transparente (AnimVideo)
+   ========================================================= */
+.animVideo,
+.animModulos,
+.animChecklist {
+  display: block;
+  height: auto;
+}
+/* hero: os 5 celulares ocupam a coluna da ilustração */
+.animVideo {
+  width: 100%;
+  max-width: 680px;
+}
+/* "solução definitiva": um celular, na altura do antigo */
+.animModulos {
+  width: min(100%, 250px);
+}
+/* Checklist: o celular com as chamadas dos dois lados precisa da largura toda do card */
+.animChecklist {
+  width: 100%;
+  max-width: 560px;
+}
+.modShot:has(.animChecklist) {
+  padding-inline: 12px;
+}

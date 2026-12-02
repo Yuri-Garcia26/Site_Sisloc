@@ -22,7 +22,8 @@ import HeroGradient from '@/components/home/HeroGradient';
 import HomeEffects from '@/components/home/HomeEffects';
 import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
-import { ReturnCheck, PhoneStatus } from '@/components/solucoes/visuals';
+import { ReturnCheck } from '@/components/solucoes/visuals';
+import { AnimVideo } from '@/components/solucoes/AnimVideo';
 import { Motion, RouteFx, type ScreenFx } from '@/components/solucoes/Motion';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -88,6 +89,8 @@ type Detalhe = {
   chips?: string[];
   /** phone = largura do celular dentro da imagem, em px da imagem (no Rotas, o equivalente do celular deitado) */
   img?: { src: string; w: number; h: number; phone: number; alt: string };
+  /** animação em vídeo com fundo transparente no lugar da imagem (AnimVideo) */
+  anim?: { src: string; w: number; h: number; alt: string };
   /** pontos que pulsam sobre a imagem (posição em %) */
   dots?: { x: string; y: string }[];
   /** animação do conteúdo da tela (ver ScreenFx em components/solucoes/Motion.tsx) */
@@ -173,6 +176,12 @@ const DETALHES: Detalhe[] = [
       { x: '56%', y: '90.5%' },
     ],
     fx: FX_CHECKLIST,
+    anim: {
+      src: '/videos/services-checklist-chamadas',
+      w: 1080,
+      h: 722,
+      alt: 'Checklist do Sisloc Services: registre detalhes, fale pra escrever, personalize os campos, insira fotos do equipamento, colete as assinaturas e envie os dados para o e-mail do cliente',
+    },
     img: {
       src: '/images/services-checklist.webp',
       w: 402,
@@ -299,21 +308,21 @@ export default function SislocServicesPage() {
             </div>
           </div>
           <div className={s.heroVis}>
+            {/* animação do marketing (os 5 celulares entram); still: sem flutuar, o vídeo já se move */}
             <Motion
+              still
               className={s.motionHero}
               chips={[
                 { label: 'Checklist', value: 'Concluído ✓', tone: 'ok', top: '4%', left: '2%' },
                 { label: 'Rota do dia', value: '6 visitas', tone: 'ok', bottom: '6%', right: '2%' },
               ]}
             >
-              <Image
-                className={s.heroImg}
-                src="/images/services-apps.webp"
-                width={588}
-                height={332}
-                alt="Telas do aplicativo Sisloc Services em cinco celulares: checklist, manutenção, rotas, parte diária e devolução"
-                sizes="(min-width: 980px) 700px, 100vw"
-                priority
+              <AnimVideo
+                className={s.animVideo}
+                src="/videos/services-celulares"
+                width={1100}
+                height={718}
+                alt="Telas do aplicativo Sisloc Services em cinco celulares: home, checklist, tela inicial, rotas e inclusão de ordem de manutenção"
               />
             </Motion>
           </div>
@@ -358,16 +367,14 @@ export default function SislocServicesPage() {
       <section className="sec" aria-labelledby="definitiva-title">
         <div className={`wrap ${s.split}`}>
           <div className={`${s.shot} rv`} data-glow>
-            <div className={`${s.phone} ${s.phoneShot}`}>
-              <PhoneStatus dark />
-              <Image
-                src="/images/services-inicio-tela.webp"
-                width={271}
-                height={542}
-                alt="Tela inicial do Sisloc Services com os atalhos de Checklist, Ordem de Manutenção, Rotas, Apontamento e Remessa"
-                sizes="290px"
-              />
-            </div>
+            {/* animação do marketing: os atalhos da tela inicial aparecem um a um */}
+            <AnimVideo
+              className={s.animModulos}
+              src="/videos/services-modulos"
+              width={336}
+              height={720}
+              alt="Tela inicial do Sisloc Services com os atalhos de Checklist, Ordem de Manutenção, Rotas, Movimentação Interna de Materiais, Apontamento de Máquina e Remessa"
+            />
           </div>
           <div className="rv" style={d(2)}>
             <span className="eyebrow" data-scramble>
@@ -439,7 +446,15 @@ export default function SislocServicesPage() {
                 data-glow
                 style={d(2)}
               >
-                {m.img ? (
+                {m.anim ? (
+                  <AnimVideo
+                    className={s.animChecklist}
+                    src={m.anim.src}
+                    width={m.anim.w}
+                    height={m.anim.h}
+                    alt={m.anim.alt}
+                  />
+                ) : m.img ? (
                   <Motion still className={s.motionMod} dots={m.dots} fx={m.fx} overlay={m.overlay}>
                     <Image
                       src={m.img.src}

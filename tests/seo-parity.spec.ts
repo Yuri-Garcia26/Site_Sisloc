@@ -668,3 +668,19 @@ test('ISA: primeiro exemplo da Assistente de Vendas é a criação de proposta',
   await expect(page.locator('.integr .flow-node')).toHaveCount(3);
   await expect(page.locator('.integr').getByText('Sisloc Services')).toHaveCount(0);
 });
+
+test('Services: animações do marketing com fundo transparente tocam no lugar das imagens', async ({
+  page,
+}) => {
+  await page.goto('/solucoes/sisloc-services/');
+  const nomes = ['services-celulares', 'services-modulos', 'services-checklist-chamadas'];
+  const videos = page.locator('video[role="img"]');
+  await expect(videos).toHaveCount(3);
+  for (const [i, nome] of nomes.entries()) {
+    const v = videos.nth(i);
+    await expect(v.locator('source')).toHaveAttribute('src', `/videos/${nome}.webm`);
+    await v.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime > 0)).toBe(true);
+    expect((await page.request.get(`/videos/${nome}.webp`)).ok()).toBe(true);
+  }
+});
