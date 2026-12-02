@@ -16,6 +16,8 @@ type Props = {
   alt: string;
   className?: string;
   style?: CSSProperties;
+  /** chamado quando a animação termina (ou logo de cara, quando fica só a imagem do último quadro) */
+  onEnded?: () => void;
 };
 
 const semAlfa = () => {
@@ -25,7 +27,7 @@ const semAlfa = () => {
   return ios || safari;
 };
 
-export function AnimVideo({ src, width, height, alt, className, style }: Props) {
+export function AnimVideo({ src, width, height, alt, className, style, onEnded }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [imagem, setImagem] = useState(false);
 
@@ -55,6 +57,11 @@ export function AnimVideo({ src, width, height, alt, className, style }: Props) 
     return () => io.disconnect();
   }, []);
 
+  // a imagem já é o último quadro: avisa quem espera o fim da animação
+  useEffect(() => {
+    if (imagem) onEnded?.();
+  }, [imagem, onEnded]);
+
   if (imagem) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -82,6 +89,7 @@ export function AnimVideo({ src, width, height, alt, className, style }: Props) 
       aria-label={alt}
       role="img"
       onError={() => setImagem(true)}
+      onEnded={onEnded}
     >
       <source src={`${src}.webm`} type='video/webm; codecs="vp9"' />
     </video>

@@ -1546,3 +1546,63 @@
 .modShot:has(.animChecklist) {
   padding-inline: 12px;
 }
+
+/* =========================================================
+   Topo do Sisloc Services: animação + celulares flutuando + avisos se revezando (ServicesHeroAnim)
+   ========================================================= */
+.svHero {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+}
+/* depois do fim da animação, os celulares seguem se mexendo devagar */
+.svFloat {
+  transform-origin: 50% 80%;
+}
+.svVivo .svFloat {
+  animation: svFloat 7s ease-in-out infinite;
+}
+@keyframes svFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-9px) rotate(-0.6deg);
+  }
+  65% {
+    transform: translateY(-4px) rotate(0.5deg);
+  }
+}
+/* avisos: escondidos até a vez deles; entram subindo e saem descendo */
+.svAviso {
+  opacity: 0;
+  translate: 0 14px;
+  scale: 0.94;
+  animation: motionChipBob 5s ease-in-out calc(var(--k) * -1.3s) infinite alternate;
+  transition:
+    opacity 0.55s var(--ease),
+    translate 0.7s var(--ease),
+    scale 0.7s var(--ease);
+  white-space: nowrap;
+}
+.svAviso.svOn {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+.svAviso[data-tone='plain'] b {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .svHero {
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svVivo .svFloat,
+  .svAviso {
+    animation: none;
+  }
+}

@@ -24,6 +24,7 @@ import { NotClient } from '@/components/solucoes/NotClient';
 import { ProductContact } from '@/components/solucoes/ProductContact';
 import { ReturnCheck } from '@/components/solucoes/visuals';
 import { AnimVideo } from '@/components/solucoes/AnimVideo';
+import { ServicesHeroAnim } from '@/components/solucoes/ServicesHeroAnim';
 import { Motion, RouteFx, type ScreenFx } from '@/components/solucoes/Motion';
 import s from '@/components/solucoes/Solucoes.module.css';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -308,23 +309,8 @@ export default function SislocServicesPage() {
             </div>
           </div>
           <div className={s.heroVis}>
-            {/* animação do marketing (os 5 celulares entram); still: sem flutuar, o vídeo já se move */}
-            <Motion
-              still
-              className={s.motionHero}
-              chips={[
-                { label: 'Checklist', value: 'Concluído ✓', tone: 'ok', top: '4%', left: '2%' },
-                { label: 'Rota do dia', value: '6 visitas', tone: 'ok', bottom: '6%', right: '2%' },
-              ]}
-            >
-              <AnimVideo
-                className={s.animVideo}
-                src="/videos/services-celulares"
-                width={1100}
-                height={718}
-                alt="Telas do aplicativo Sisloc Services em cinco celulares: home, checklist, tela inicial, rotas e inclusão de ordem de manutenção"
-              />
-            </Motion>
+            {/* animação do marketing; depois do fim, celulares flutuando e avisos se revezando */}
+            <ServicesHeroAnim />
           </div>
         </div>
       </section>
