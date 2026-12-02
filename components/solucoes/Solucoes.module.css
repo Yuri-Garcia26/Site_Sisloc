@@ -1538,13 +1538,21 @@
 .animModulos {
   width: min(100%, 250px);
 }
-/* Checklist: o celular com as chamadas dos dois lados precisa da largura toda do card */
+/* Checklist: o celular com as chamadas dos dois lados precisa de espaço para as chamadas ficarem legíveis:
+   a coluna da animação fica mais larga que a do texto e o card quase sem margem */
 .animChecklist {
-  width: 100%;
-  max-width: 560px;
+  width: calc(100% + 16px);
+  max-width: none;
+  margin-inline: -8px;
 }
 .modShot:has(.animChecklist) {
-  padding-inline: 12px;
+  padding: 16px 8px;
+}
+@media (min-width: 980px) {
+  .modRow:has(.animChecklist) {
+    grid-template-columns: 1.45fr 1fr; /* a animação vem primeiro na tela (ordem invertida nas linhas pares) */
+    gap: 48px;
+  }
 }
 
 /* =========================================================
