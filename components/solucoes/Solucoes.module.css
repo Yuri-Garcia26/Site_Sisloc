@@ -497,7 +497,7 @@
   background: var(--surface);
 }
 
-/* Benefícios em volta do "Alugar +mais" */
+/* Benefícios em volta do "Alugar +" */
 .hub {
   display: grid;
   gap: 14px;
@@ -1525,9 +1525,31 @@
    ========================================================= */
 .animVideo,
 .animModulos,
-.animChecklist {
+.animChecklist,
+.animMod {
   display: block;
   height: auto;
+}
+/* entrada: a mesma revelação do .rv (sobe, ganha nitidez e aparece), mas só quando o vídeo começa a
+   tocar; antes disso o card já está na tela e o motion não "pula" pronto de uma vez */
+.animIn {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(4px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    filter 0.9s var(--ease);
+}
+.animIn[data-pronto] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* módulos com um celular: largura fixa para os celulares ficarem do mesmo tamanho (--w no page.tsx) */
+.animMod {
+  width: min(100%, var(--w));
+  margin-inline: auto;
 }
 /* hero: os 5 celulares ocupam a coluna da ilustração */
 .animVideo {
@@ -1556,22 +1578,13 @@
 }
 
 /* =========================================================
-   Topo do Sisloc Services: animação + zoom final + avisos se revezando (ServicesHeroAnim)
+   Topo do Sisloc Services: animação + avisos se revezando (ServicesHeroAnim)
    ========================================================= */
 .svHero {
   position: relative;
   width: 100%;
   max-width: 720px;
   margin: 0;
-}
-/* o zoom lento do vídeo original (2,5 s → 8 s), agora no navegador: mesma escala e posição finais */
-.svZoom {
-  transform-origin: 50.1% 49.4%;
-}
-.svZoomOn {
-  transform: translateY(-0.93%) scale(1.085);
-  /* começa na velocidade em que o vídeo termina (sem tranco na emenda) e desacelera até parar */
-  transition: transform 5.4s cubic-bezier(0.3, 0.36, 0.3, 1);
 }
 /* avisos: escondidos até a vez deles; entram subindo e saem descendo */
 .svAviso {

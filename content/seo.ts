@@ -67,6 +67,15 @@ export const pages = {
     focusKeyword: 'sisloc',
     published: true,
   },
+  privacidade: {
+    path: '/politica-de-privacidade/',
+    // Mesmo title e description da página do site antigo (WordPress).
+    title: 'Política de Privacidade - SISLOC',
+    description:
+      'A SISLOC respeita a privacidade de usuários do seu site e garante a segurança dos dados pessoais por ventura compartilhados em seus canais de comunicação',
+    focusKeyword: 'política de privacidade sisloc',
+    published: true,
+  },
 } satisfies Record<string, PageSeo>;
 
 export const allPages: PageSeo[] = Object.values(pages);

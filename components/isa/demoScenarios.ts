@@ -74,7 +74,6 @@ const SC_VENDAS = [
       ),
       card: true,
     },
-    { i: 'Quer que eu envie a proposta para o contato da Alfa?' },
   ],
   [
     {
@@ -90,7 +89,9 @@ const SC_VENDAS = [
     { i: file('pdf', 'Visao360_ConstrutoraAlfa.pdf', 'Relatório completo do cliente'), card: true },
   ],
   [
-    { u: `${location}Estou na Av. Afonso Pena. O que tem de cliente ou obra perto daqui?` },
+    {
+      u: `${location}Estou na Av. Afonso Pena. Quais clientes ou prospects estão a até 10 km de distância?`,
+    },
     { i: minimap, card: true, map: true },
   ],
   [

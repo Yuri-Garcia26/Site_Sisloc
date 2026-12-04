@@ -1,9 +1,9 @@
 'use client';
 
 // Topo do Sisloc Services: a animação do marketing (os 5 celulares entrando, vídeo a 60 quadros por segundo).
-// O zoom lento do final do vídeo original continua no navegador: o vídeo foi cortado em 2,5 s, porque zoom
-// lento gravado em vídeo fica "picotado" e em CSS sai fluido. Depois disso os celulares ficam parados e os
-// avisos dos módulos se revezam em volta deles, dois por vez (um entra enquanto o mais antigo sai).
+// O vídeo foi cortado em 2,5 s, sem o zoom lento do final do original (ficava estranho). Depois disso os
+// celulares ficam parados e os avisos dos módulos se revezam em volta deles, dois por vez (um entra
+// enquanto o mais antigo sai).
 // Com "reduzir movimento", fica tudo parado com os dois primeiros avisos.
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimVideo } from './AnimVideo';
@@ -31,15 +31,10 @@ const TROCA_MS = 2600;
 
 export function ServicesHeroAnim() {
   const [fim, setFim] = useState(false);
-  // o zoom só continua depois do vídeo; a imagem do último quadro (Safari, reduzir movimento) já é o final
-  const [zoom, setZoom] = useState(false);
   // aviso mais novo na tela; o anterior continua visível até o próximo entrar
   const [atual, setAtual] = useState(1);
 
-  const terminou = useCallback((video: boolean) => {
-    setFim(true);
-    setZoom(video);
-  }, []);
+  const terminou = useCallback(() => setFim(true), []);
 
   useEffect(() => {
     if (!fim || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -52,21 +47,19 @@ export function ServicesHeroAnim() {
   return (
     <figure className={`${s.svHero} ${fim ? s.svVivo : ''}`}>
       <div>
-        <div className={`${s.svZoom} ${zoom ? s.svZoomOn : ''}`}>
-          <AnimVideo
-            className={s.animVideo}
-            src="/videos/services-celulares"
-            width={1100}
-            height={718}
-            alt="Telas do aplicativo Sisloc Services em cinco celulares: home, checklist, tela inicial, rotas e inclusão de ordem de manutenção"
-            onEnded={terminou}
-          />
-        </div>
+        <AnimVideo
+          className={s.animVideo}
+          src="/videos/services-celulares"
+          width={1100}
+          height={718}
+          alt="Telas do aplicativo Sisloc Services em cinco celulares: home, checklist, tela inicial, rotas e inclusão de ordem de manutenção"
+          onEnded={terminou}
+        />
       </div>
       {AVISOS.map((a, i) => (
         <span
           key={a.label}
-          className={`${s.motionChip} ${s.svAviso} ${i === atual || i === anterior ? s.svOn : ''}`}
+          className={`${s.motionChip} ${s.svAviso} ${fim && (i === atual || i === anterior) ? s.svOn : ''}`}
           data-tone={a.ok ? 'ok' : 'plain'}
           style={{ ...a.pos, '--k': i } as CSSProperties}
           aria-hidden

@@ -12,7 +12,7 @@ const STEPS = [
   {
     titulo: 'Melhores práticas do rental',
     texto:
-      'As soluções do nosso software de gestão para locação foram desenvolvidas com as melhores práticas do mercado de locação.',
+      'As soluções do nosso software de gestão para locação foram desenvolvidas com as melhores práticas do mercado.',
   },
   {
     titulo: 'Locadoras de todos os portes',
@@ -20,9 +20,9 @@ const STEPS = [
       'Total domínio dos processos das locadoras de pequeno, médio e grande porte, com expertise em diversos grupos de equipamentos.',
   },
   {
-    titulo: 'Consultoria plena',
+    titulo: 'Implantação ágil e garantida',
     texto:
-      'Com ampla experiência no setor de locação, realizamos uma consultoria plena para criar soluções de gestão inteligentes, adaptadas a cada locadora.',
+      'Oferecemos uma implantação com agilidade acima da média do mercado, unindo acompanhamento próximo e adaptação real da sua equipe.',
   },
 ];
 const STEP_MS = 5200;

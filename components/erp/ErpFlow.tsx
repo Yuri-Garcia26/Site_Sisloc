@@ -72,7 +72,7 @@ export function ErpFlow() {
           />
         </span>
         <ol className={s.flowSteps}>
-          {FLOW.map(({ etapa, modulo, icon: Icon }, i) => (
+          {FLOW.map(({ etapa, icon: Icon }, i) => (
             <li key={etapa} data-state={i < active ? 'done' : i === active ? 'on' : undefined}>
               <button
                 type="button"
@@ -87,7 +87,6 @@ export function ErpFlow() {
                   <i>{i + 1}</i>
                 </span>
                 <b>{etapa}</b>
-                <small>Módulo {modulo}</small>
               </button>
             </li>
           ))}

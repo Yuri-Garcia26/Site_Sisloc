@@ -86,17 +86,17 @@ const DESTAQUES = [
 ];
 
 // Versões do Sisloc (logos de docs/site_sisloc_images-02, recoloridas para fundo escuro).
-// O Locsis vem logo depois do Start; o custom substitui o premium (logo gerado a partir do premium).
+// Ordem pedida pelo marketing: Locsis, Start, Light, Sys, Custom e Platinum; o custom substitui o premium (logo gerado a partir do premium).
 // O logo do Locsis é provisório (texto) até chegar o arquivo oficial.
 // Logos das versões em public/logos/versoes (440x220). A Locsis usa o logo oficial em SVG
 // (public/logos/locsis.svg), na versão branca para o fundo escuro.
 const VERSOES: { nome: string; cor: string; svg?: string }[] = [
-  { nome: 'start', cor: '#d9d5d2' },
   { nome: 'Locsis', cor: '#ff7200', svg: '/logos/locsis-branco.svg' },
+  { nome: 'start', cor: '#d9d5d2' },
   { nome: 'light', cor: '#94c356' },
   { nome: 'sys', cor: '#3ea3dc' },
-  { nome: 'platinum', cor: '#999da2' },
   { nome: 'custom', cor: '#d7a700' },
+  { nome: 'platinum', cor: '#999da2' },
 ];
 
 function Plus() {

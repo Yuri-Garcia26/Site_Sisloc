@@ -116,8 +116,8 @@ export const valores = {
       titulo: 'Resultados',
       texto:
         'Resultados sustentáveis como forma de garantir a perpetuidade da empresa e a parceria com nossos clientes.',
-      img: `${IMG}sobre-escritorio-laranja.jpg`,
-      alt: 'Escritório da Sisloc com parede laranja, logotipo e equipe trabalhando nos computadores',
+      img: `${IMG}resultados-equipe-indicadores-sisloc.jpg`,
+      alt: 'Colaboradores da Sisloc apontando para o painel de indicadores de manutenção no monitor',
     },
   ],
 };

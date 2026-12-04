@@ -268,7 +268,6 @@ export default function GestaoEstrategicaPage() {
             <Motion
               still
               overlay={<GavCharts />}
-              caption="Ilustração · dados fictícios"
               chips={[
                 { label: 'Faturamento do mês', value: '+12%', top: '0', left: '0' },
                 { label: 'Ocupação da frota', value: '87%', tone: 'ok', bottom: '10%', right: '0' },

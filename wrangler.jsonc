@@ -1,11 +1,15 @@
 // Publicação de teste no Cloudflare Workers (teste-site.yuri-garciasisloc.workers.dev).
 // Uso: gere o build e a pasta reports/cloudflare, depois rode `npx wrangler deploy`.
+// O worker só atende /videos/* (respostas parciais para o Safari do iPhone); o resto são os assets.
 {
   "name": "teste-site",
   "compatibility_date": "2026-11-01",
+  "main": "./infra/cloudflare-videos-worker.js",
   "assets": {
     "directory": "./reports/cloudflare",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/videos/*"]
   }
 }
