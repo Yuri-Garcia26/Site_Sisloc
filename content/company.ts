@@ -28,6 +28,8 @@ export const company = {
 export const externalLinks = {
   locsis: 'https://locsis.com/',
   academy: 'https://sislocacademy.com.br/',
+  // Login da plataforma (botões "Acessar" da Universidade Corporativa)
+  academyLogin: 'https://locadora.sislocacademy.com.br/login/index.php',
   customerArea: 'https://atendimento.sisloc.com.br/hc/pt-br',
   careers: 'https://sisloc.convagas.com.br/',
   reformaTributaria:

@@ -17,12 +17,16 @@ RewriteRule ^ https://sisloc.com%{REQUEST_URI} [R=301,L]
 # Sem acesso direto à pasta: evita conteúdo duplicado
 RewriteRule ^site-next/ - [R=404,L]
 
+# Endereços antigos do WordPress (infra/redirects.csv)
+RewriteRule ^sobre/?$ https://sisloc.com/sobre-nos/ [R=301,L]
+RewriteRule ^sisloc-sistema-de-gestao/?$ https://sisloc.com/solucoes/sisloc-sistema-de-gestao/ [R=301,L]
+
 # Barra final nas rotas institucionais
-RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade)$ https://sisloc.com/$1/ [R=301,L]
+RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade|universidade_corporativa(?:/cursos)?)$ https://sisloc.com/$1/ [R=301,L]
 
 # Home e rotas institucionais
 RewriteRule ^$ /site-next/index.html [END]
-RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade)/$ /site-next/$1/index.html [END]
+RewriteRule ^(solucoes(?:/[a-z0-9-]+)?|sobre-nos|politica-de-privacidade|universidade_corporativa(?:/cursos)?)/$ /site-next/$1/index.html [END]
 
 # Assets e arquivos de SEO
 RewriteRule ^(_next|images|home|isa|logos|og|icons|brand|videos)/(.*)$ /site-next/$1/$2 [END]
@@ -31,6 +35,4 @@ RewriteRule ^(robots\.txt|sitemap_index\.xml|sitemap-pages\.xml|llms\.txt|manife
 # /sitemap-posts.xml aponta para o sitemap do WordPress: preencher quando a URL for confirmada
 # RewriteRule ^sitemap-posts\.xml$ /URL-DO-SITEMAP-DE-POSTS.xml [L]
 
-# Tabela De/Para (infra/redirects.csv). Ativar só se a URL existir no ar:
-# RewriteRule ^sisloc-sistema-de-gestao/?$ https://sisloc.com/solucoes/sisloc-sistema-de-gestao/ [R=301,L]
 </IfModule>

@@ -67,6 +67,32 @@ export const pages = {
     focusKeyword: 'sisloc',
     published: true,
   },
+  // Páginas que existiam no WordPress: title igual ao do site antigo. A description antiga era o começo
+  // do texto da página cortado pelo plugin ("...Acessar Solicitar Inscrição"); aqui vai a frase inteira.
+  solucoes: {
+    path: '/solucoes/',
+    title: 'Soluções - SISLOC',
+    description:
+      'Software de Gestão para Locadoras tem nome: Sisloc, o sistema de gestão mais vendido do Brasil. Conheça o ERP, o CRM de vendas, a gestão estratégica, os serviços operacionais e a ISA.',
+    focusKeyword: 'soluções para locadoras',
+    published: true,
+  },
+  universidade: {
+    path: '/universidade_corporativa/',
+    title: 'Universidade Corporativa - SISLOC',
+    description:
+      'Cliente Sisloc tem um ambiente exclusivo para aprender tudo sobre o nosso sistema e tirar dúvidas sobre seu uso: a Sisloc Academy, plataforma EAD gratuita para clientes.',
+    focusKeyword: 'sisloc academy',
+    published: true,
+  },
+  cursos: {
+    path: '/universidade_corporativa/cursos/',
+    title: 'Cursos - SISLOC',
+    description:
+      'Para garantir que os clientes Sisloc aproveitem ao máximo nossas soluções, oferecemos treinamentos completos na modalidade EAD na Sisloc Academy.',
+    focusKeyword: 'cursos sisloc',
+    published: true,
+  },
   privacidade: {
     path: '/politica-de-privacidade/',
     // Mesmo title e description da página do site antigo (WordPress).

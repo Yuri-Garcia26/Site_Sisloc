@@ -1616,3 +1616,80 @@
     animation: none;
   }
 }
+
+/* =========================================================
+   Soluções (hub) e Universidade Corporativa / Cursos (Sisloc Academy)
+   ========================================================= */
+@media (min-width: 980px) {
+  .feats.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* card inteiro clicável (hub de soluções) com o "Saiba mais" no rodapé */
+.featLink {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.featLink :global(.more) {
+  margin-top: auto;
+  padding-top: 18px;
+}
+/* números da Academy */
+.academyStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+}
+.academyStat {
+  padding: 26px 20px 24px;
+  text-align: center;
+  border-bottom: 4px solid var(--brand);
+}
+.academyStat b {
+  display: block;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.academyStat span {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+@media (min-width: 980px) {
+  .academyStats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* foto da seção "Mais capacitação e treinamento" */
+.academyPhoto {
+  overflow: hidden;
+  border-radius: var(--radius, 22px);
+  box-shadow: 0 30px 60px -28px rgba(50, 43, 42, 0.35);
+}
+.academyPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* cards dos cursos: duração no rodapé */
+.curso {
+  display: flex;
+  flex-direction: column;
+}
+.cursoHoras {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--ink-soft);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.04em;
+}
