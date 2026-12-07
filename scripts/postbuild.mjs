@@ -1,4 +1,4 @@
-import { appendFileSync, copyFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const production = process.env.NEXT_PUBLIC_ENV === 'production';
 
@@ -41,6 +41,24 @@ if (!production) {
       '# Homologação: nunca indexar (gerado pelo scripts/postbuild.mjs)',
       '/*',
       '  X-Robots-Tag: noindex, nofollow',
+      '',
+    ].join('\n'),
+  );
+}
+// Produção no Cloudflare: os cabeçalhos de segurança do .htaccess (que só vale no Apache) vão para o
+// _headers, lidos do próprio infra/apache/site-next.htaccess para as duas versões não se separarem.
+if (production) {
+  const htaccess = readFileSync('infra/apache/site-next.htaccess', 'utf8');
+  const headers = [...htaccess.matchAll(/^\s*Header always set (\S+) "(.*)"\s*$/gm)].map(
+    ([, name, value]) => `  ${name}: ${value}`,
+  );
+  appendFileSync(
+    'out/_headers',
+    [
+      '',
+      '# Segurança (gerado pelo scripts/postbuild.mjs a partir do site-next.htaccess)',
+      '/*',
+      ...headers,
       '',
     ].join('\n'),
   );

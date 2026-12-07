@@ -3,9 +3,11 @@ import { isProduction, SITE_URL } from '@/lib/env';
 export const dynamic = 'force-static';
 
 export function GET() {
-  // O sitemap de posts é do WordPress (blog), que só existe no domínio oficial.
+  // Sitemap de posts do blog (WordPress na TurboCloud): só com o endereço certo. Hoje o /blog/sitemap.xml
+  // do WordPress redireciona para uma página 404; quando o marketing corrigir, pôr o endereço aqui.
+  const BLOG_SITEMAP: string | null = null;
   const entries = (
-    isProduction ? ['sitemap-pages.xml', 'sitemap-posts.xml'] : ['sitemap-pages.xml']
+    isProduction && BLOG_SITEMAP ? ['sitemap-pages.xml', BLOG_SITEMAP] : ['sitemap-pages.xml']
   )
     .map((file) => `<sitemap><loc>${SITE_URL}/${file}</loc></sitemap>`)
     .join('');

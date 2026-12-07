@@ -1,0 +1,20 @@
+// Site novo do sisloc.com na conta Cloudflare da Sisloc. Publicar: npm run deploy:producao
+// Publicar NÃO coloca o site no ar no sisloc.com: aqui não há "routes", só o endereço workers.dev da conta
+// (com noindex, ver infra/cloudflare-worker.js), para conferir antes da virada.
+// Virada (só com aprovação): painel do Cloudflare → Workers & Pages → sisloc-site → Settings →
+// Domains & Routes → Add → Route: sisloc.com/* e www.sisloc.com/* (zona sisloc.com).
+// NÃO usar "Custom Domain" e NÃO mexer no DNS: o sisloc.com continua apontando para a TurboCloud com o
+// proxy ligado, que atende blog, EAD e os demais caminhos antigos.
+// Voltar atrás: remover as duas Routes.
+{
+  "name": "sisloc-site",
+  "compatibility_date": "2026-11-01",
+  "main": "./infra/cloudflare-worker.js",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./reports/cloudflare-producao",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/videos/*"]
+  }
+}

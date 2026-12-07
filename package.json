@@ -8,6 +8,7 @@
     "build:staging": "cross-env NEXT_PUBLIC_ENV=staging NEXT_PUBLIC_SITE_URL=https://teste-site.yuri-garciasisloc.workers.dev npm run build",
     "build:production": "cross-env NEXT_PUBLIC_ENV=production NEXT_PUBLIC_SITE_URL=https://sisloc.com npm run build",
     "deploy:teste": "node scripts/deploy-teste.mjs",
+    "deploy:producao": "node scripts/deploy-producao.mjs",
     "assets": "node scripts/generate-brand-assets.mjs",
     "images": "node scripts/optimize-images.mjs",
     "contrast": "node scripts/check-contrast.mjs",
