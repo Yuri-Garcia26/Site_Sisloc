@@ -171,7 +171,10 @@ export default function ForcaDeVendasPage() {
             </div>
             <div className={`${s.hubCore} rv`} aria-hidden="true">
               <span>
-                <b>Alugar +</b>
+                <b>
+                  Alugue
+                  <span className={s.hubPlus}>+</span>
+                </b>
                 <small>com o Força de Vendas</small>
               </span>
             </div>

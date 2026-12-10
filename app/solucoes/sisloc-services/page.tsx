@@ -136,6 +136,7 @@ const DETALHES: Detalhe[] = [
       src: '/videos/services-rotas',
       w: 1280,
       h: 792,
+      largura: 520,
       alt: 'Celular com o mapa de rotas do Sisloc Services: os pontos de atendimento aparecem e a rota liga um ao outro',
     },
   },

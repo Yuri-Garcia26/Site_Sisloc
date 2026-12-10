@@ -17,6 +17,7 @@ docs/sobre-nos-nextjs/public/sobre-nos/video/filme-institucional-1080p.mp4
 # Originais das animações do Services (ProRes, centenas de MB): o site usa os WebM em public/videos
 docs/melhorias site/video/*.mov
 docs/videos/*.mov
+docs/*.mov
 
 # Arquivos locais do wrangler dev
 .wrangler/
