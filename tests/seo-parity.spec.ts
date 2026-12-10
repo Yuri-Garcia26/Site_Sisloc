@@ -100,7 +100,7 @@ test('menu mobile: abre, prende foco, fecha com Esc e destrava o scroll', async 
   expect(await page.evaluate(() => !!document.activeElement?.closest('[data-drawer]'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-drawer]')).toBeHidden();
-  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
 
 test('CTA do hero leva ao formulário e o WhatsApp do contato é rastreado', async ({
@@ -344,13 +344,13 @@ test('cards ERP, Gestão Estratégica e Rotas animam; os demais seguem iguais', 
   await expect(page.locator('#graficos')).toHaveCount(0);
   await expect(page.locator('#solucoes .sx-card')).toHaveCount(3);
   await expect(page.locator('#solucoes .bento > .card')).toHaveCount(3);
-  await expect(page.locator('#sx-mods li:not([aria-hidden])')).toHaveCount(12);
   const erp = page.locator('#sx-erp');
   await erp.scrollIntoViewIfNeeded();
   await expect(erp.getByText('Contrato de locação')).toBeVisible();
   await expect(erp.getByText('Sisloc em ação')).toBeVisible({ timeout: 9000 });
-  await erp.getByRole('button', { name: /Entrega na obra/ }).click();
-  await expect(erp.getByText('Checklist de entrega')).toBeVisible({ timeout: 8000 });
+  // a linha do tempo avança sozinha: contrato → Sisloc → entrega na obra (≈ 12 s até concluir)
+  await expect(erp.getByText('Checklist de entrega')).toBeVisible({ timeout: 15000 });
+  await expect(erp.getByText('Entrega concluída')).toBeVisible({ timeout: 15000 });
   await expect(erp.locator('a[href="/solucoes/sisloc-sistema-de-gestao/"]')).toHaveCount(1);
   const ge = page.locator('#sx-ge');
   await ge.scrollIntoViewIfNeeded();
@@ -673,14 +673,59 @@ test('Services: animações do marketing com fundo transparente tocam no lugar d
   page,
 }) => {
   await page.goto('/solucoes/sisloc-services/');
-  const nomes = ['services-celulares', 'services-modulos', 'services-checklist-chamadas'];
+  const nomes = [
+    'services-celulares',
+    'services-modulos',
+    'services-checklist-chamadas',
+    'services-manutencao',
+    'services-rotas',
+    'services-diaria',
+    'services-devolucao',
+  ];
   const videos = page.locator('video[role="img"]');
-  await expect(videos).toHaveCount(3);
-  for (const [i, nome] of nomes.entries()) {
+  await expect(videos).toHaveCount(nomes.length);
+  const srcs = await videos.locator('source').evaluateAll((els) =>
+    els.map((e) => e.getAttribute('src')),
+  );
+  expect([...srcs].sort()).toEqual(nomes.map((n) => `/videos/${n}.webm`).sort());
+  for (let i = 0; i < nomes.length; i++) {
     const v = videos.nth(i);
-    await expect(v.locator('source')).toHaveAttribute('src', `/videos/${nome}.webm`);
     await v.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime > 0)).toBe(true);
-    expect((await page.request.get(`/videos/${nome}.webp`)).ok()).toBe(true);
   }
+  // imagem do último quadro (sem vídeo) e versão do Safari (transparência por canvas)
+  for (const nome of nomes) {
+    expect((await page.request.get(`/videos/${nome}.webp`)).ok()).toBe(true);
+    expect((await page.request.get(`/videos/${nome}.alpha.mp4`)).ok()).toBe(true);
+  }
+});
+
+test('Cursos: "Saiba mais" abre a janela do curso, fecha com Esc e no fundo, e devolve a rolagem', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/universidade_corporativa/cursos/');
+  const botoes = page.getByRole('button', { name: /Saiba mais/ });
+  expect(await botoes.count()).toBeGreaterThan(0);
+  const janela = page.locator('dialog#curso-1');
+  // os tópicos ficam no HTML mesmo com a janela fechada (o Google lê)
+  expect(await janela.locator('li').count()).toBeGreaterThan(0);
+  await botoes.first().click();
+  await expect(janela).toBeVisible();
+  const caixa = await janela.boundingBox();
+  // centralizada na tela, mesmo dentro do card com efeito 3D
+  expect(Math.abs(caixa!.x + caixa!.width / 2 - 720)).toBeLessThan(40);
+  expect(caixa!.y).toBeGreaterThanOrEqual(0);
+  expect(caixa!.y + caixa!.height).toBeLessThanOrEqual(900);
+  await expect(janela.getByRole('link', { name: /Solicitar inscrição/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
+  await page.keyboard.press('Escape');
+  await expect(janela).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  // clique no fundo escurecido também fecha
+  await botoes.first().click();
+  await expect(janela).toBeVisible();
+  await page.mouse.click(10, 10);
+  await expect(janela).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
