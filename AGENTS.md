@@ -54,10 +54,12 @@ uma imagem, mantenha o nome do arquivo ou atualize a referência no componente; 
 ## Não alterar sem pedido explícito de um desenvolvedor
 
 Pull requests que tocam `azure-pipelines.yml`, `infra/`, `wrangler*`, `scripts/`, `package*.json`,
-`next.config.ts`, `content/seo.ts`, `AGENTS.md` ou `CLAUDE.md` ficam parados até um revisor de TI aprovar.
+`next.config.ts`, `content/seo.ts`, `components/forms/`, `components/tracking/`, `lib/`, `AGENTS.md` ou
+`CLAUDE.md` ficam parados até um revisor de TI aprovar.
 
 - `infra/` (Worker do Cloudflare, redirecionamentos, Apache/nginx), `wrangler*.jsonc`,
   `azure-pipelines.yml`, `scripts/`, `next.config.ts`, `package.json` e `package-lock.json`.
 - Endereços (URLs) das páginas, `content/seo.ts` campos `path` e `published`, sitemaps e `robots.txt`.
 - Formulários e rastreamento (`components/forms/*`, `components/tracking/*`): ligam ao RD Station e ao GTM.
+- `lib/*` (metadados, dados estruturados e configuração do site).
 - Não adicione dependências, não apague páginas e não grave senhas, tokens ou dados pessoais no repositório.
