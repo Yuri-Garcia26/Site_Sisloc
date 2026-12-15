@@ -96,7 +96,8 @@ const worker = {
 };
 export default worker;
 
-// Fora do domínio oficial (workers.dev), nunca indexar: o build de produção também é publicado lá
+// Fora do domínio oficial (workers.dev), nunca indexar o que passa pelo Worker (as páginas estáticas
+// recebem o noindex pelo _headers, ver scripts/postbuild.mjs): o build de produção também é publicado lá
 // para conferência antes da virada.
 function naoIndexar(res, oficial) {
   if (oficial) return res;
