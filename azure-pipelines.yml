@@ -1,0 +1,30 @@
+# Publica o site no Worker "sisloc-site" da conta Cloudflare da Sisloc a cada atualização da main.
+# Enquanto as Routes sisloc.com/* não forem ligadas (ver wrangler.producao.jsonc), o site fica só no
+# workers.dev da conta, com noindex. A variável secreta CLOUDFLARE_API_TOKEN é cadastrada no pipeline
+# (Edit → Variables), com permissão Workers Scripts:Edit na conta Devops@sisloc.com.br.
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '24.x'
+    displayName: Node 24
+
+  - script: npm ci --no-audit --no-fund
+    displayName: Dependências
+
+  - script: npm run typecheck && npm run lint
+    displayName: Typecheck e lint
+
+  - script: node scripts/deploy-producao.mjs
+    displayName: Build de produção e deploy no Cloudflare
+    env:
+      CLOUDFLARE_API_TOKEN: $(CLOUDFLARE_API_TOKEN)

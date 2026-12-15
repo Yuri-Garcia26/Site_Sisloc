@@ -1,5 +1,6 @@
 // Publica o build de PRODUÇÃO do site novo no Worker "sisloc-site" da conta Cloudflare da Sisloc.
-// Uso: npm run deploy:producao   (login na conta da Sisloc: npx wrangler login)
+// Uso: automático pelo azure-pipelines.yml a cada push na main (token em CLOUDFLARE_API_TOKEN).
+// Manual: npm run deploy:producao   (login na conta da Sisloc: npx wrangler login)
 // Isto NÃO coloca o site no ar no sisloc.com: o Worker fica só no endereço workers.dev (com noindex) até
 // alguém ligar a Route sisloc.com/* no painel (ver wrangler.producao.jsonc). Depois da virada, rodar este
 // comando atualiza o site no ar.

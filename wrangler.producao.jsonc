@@ -8,6 +8,8 @@
 // Voltar atrás: remover as duas Routes.
 {
   "name": "sisloc-site",
+  // Conta Devops@sisloc.com.br (a publicação automática roda pelo azure-pipelines.yml)
+  "account_id": "9ce5b9b86283afcb9d78a79ce7abcc60",
   "compatibility_date": "2026-11-01",
   "main": "./infra/cloudflare-worker.js",
   "workers_dev": true,
