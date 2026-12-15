@@ -1,31 +1,88 @@
-# Publica o site no Worker "sisloc-site" da conta Cloudflare da Sisloc a cada atualização da main.
+# Site institucional no Worker "sisloc-site" da conta Cloudflare da Sisloc (Devops@sisloc.com.br).
+# Fluxo (ver AGENTS.md):
+# - push numa branch conteudo/*  → abre o pull request para a main com conclusão automática;
+# - pull request (política de build da main) → typecheck, lint e prévia em pr-<id>-sisloc-site.devops-9ce.workers.dev;
+# - main (após o merge) → build de produção e publicação.
 # Enquanto as Routes sisloc.com/* não forem ligadas (ver wrangler.producao.jsonc), o site fica só no
-# workers.dev da conta, com noindex. A variável secreta CLOUDFLARE_API_TOKEN é cadastrada no pipeline
-# (Edit → Variables), com permissão Workers Scripts:Edit na conta Devops@sisloc.com.br.
+# workers.dev da conta, com noindex. A variável secreta CLOUDFLARE_API_TOKEN está no pipeline (Edit → Variables).
 trigger:
   batch: true
   branches:
     include:
       - main
+      - conteudo/*
 
 pr: none
 
 pool:
   vmImage: ubuntu-latest
 
-steps:
-  - task: NodeTool@0
-    inputs:
-      versionSpec: '24.x'
-    displayName: Node 24
+variables:
+  isPR: ${{ eq(variables['Build.Reason'], 'PullRequest') }}
+  isMain: ${{ and(eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest')) }}
+  isConteudo: ${{ and(startsWith(variables['Build.SourceBranch'], 'refs/heads/conteudo/'), ne(variables['Build.Reason'], 'PullRequest')) }}
 
-  - script: npm ci --no-audit --no-fund
-    displayName: Dependências
+jobs:
+  - job: AbrirPR
+    displayName: Abrir pull request
+    condition: eq(variables.isConteudo, 'True')
+    steps:
+      - checkout: none
+      - bash: |
+          set -euo pipefail
+          api="$(System.CollectionUri)$(System.TeamProject)/_apis/git/repositories/$(Build.Repository.ID)"
+          auth="Authorization: Bearer $SYSTEM_ACCESSTOKEN"
+          src="$(Build.SourceBranch)"
+          existe=$(curl -sf -H "$auth" "$api/pullrequests?searchCriteria.status=active&searchCriteria.sourceRefName=$src&searchCriteria.targetRefName=refs/heads/main&api-version=7.1" | jq '.count')
+          if [ "$existe" != "0" ]; then echo "Pull request já aberto; o push atualiza a prévia."; exit 0; fi
+          titulo=$(printf '%s' "$BUILD_SOURCEVERSIONMESSAGE" | head -n1 | cut -c1-200)
+          pr=$(jq -n --arg s "$src" --arg t "$titulo" \
+            '{sourceRefName:$s, targetRefName:"refs/heads/main", title:$t, description:"Aberto pelo pipeline. Conclui sozinho quando o build passar; a prévia aparece nos comentários."}' \
+            | curl -sf -X POST -H "$auth" -H "Content-Type: application/json" --data @- "$api/pullrequests?api-version=7.1")
+          id=$(jq -r '.pullRequestId' <<<"$pr"); quem=$(jq -r '.createdBy.id' <<<"$pr")
+          jq -n --arg q "$quem" \
+            '{autoCompleteSetBy:{id:$q}, completionOptions:{mergeStrategy:"squash", deleteSourceBranch:true, transitionWorkItems:false}}' \
+            | curl -sf -X PATCH -H "$auth" -H "Content-Type: application/json" --data @- "$api/pullrequests/$id?api-version=7.1" >/dev/null
+          echo "Pull request $id aberto com conclusão automática."
+        displayName: Abrir pull request com conclusão automática
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          BUILD_SOURCEVERSIONMESSAGE: $(Build.SourceVersionMessage)
 
-  - script: npm run typecheck && npm run lint
-    displayName: Typecheck e lint
+  - job: Site
+    displayName: Validar e publicar
+    condition: ne(variables.isConteudo, 'True')
+    steps:
+      - task: NodeTool@0
+        inputs:
+          versionSpec: '24.x'
+        displayName: Node 24
 
-  - script: node scripts/deploy-producao.mjs
-    displayName: Build de produção e deploy no Cloudflare
-    env:
-      CLOUDFLARE_API_TOKEN: $(CLOUDFLARE_API_TOKEN)
+      - script: npm ci --no-audit --no-fund
+        displayName: Dependências
+
+      - script: npm run typecheck && npm run lint
+        displayName: Typecheck e lint
+
+      - script: node scripts/preview.mjs $(System.PullRequest.PullRequestId)
+        displayName: Prévia do pull request
+        condition: and(succeeded(), eq(variables.isPR, 'True'))
+        env:
+          CLOUDFLARE_API_TOKEN: $(CLOUDFLARE_API_TOKEN)
+
+      - bash: |
+          set -euo pipefail
+          api="$(System.CollectionUri)$(System.TeamProject)/_apis/git/repositories/$(Build.Repository.ID)/pullrequests/$(System.PullRequest.PullRequestId)/threads?api-version=7.1"
+          jq -n --arg u "$PREVIEW_URL" --arg c "$(Build.SourceVersion)" \
+            '{comments:[{commentType:1, content:("Prévia (commit " + $c[0:7] + "): " + $u)}], status:"closed"}' \
+            | curl -sf -X POST -H "Authorization: Bearer $SYSTEM_ACCESSTOKEN" -H "Content-Type: application/json" --data @- "$api" >/dev/null
+        displayName: Comentar a prévia no pull request
+        condition: and(succeeded(), eq(variables.isPR, 'True'))
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+
+      - script: node scripts/deploy-producao.mjs
+        displayName: Build de produção e deploy no Cloudflare
+        condition: and(succeeded(), eq(variables.isMain, 'True'))
+        env:
+          CLOUDFLARE_API_TOKEN: $(CLOUDFLARE_API_TOKEN)
