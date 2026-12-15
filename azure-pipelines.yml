@@ -3,6 +3,7 @@
 # workers.dev da conta, com noindex. A variável secreta CLOUDFLARE_API_TOKEN é cadastrada no pipeline
 # (Edit → Variables), com permissão Workers Scripts:Edit na conta Devops@sisloc.com.br.
 trigger:
+  batch: true
   branches:
     include:
       - main
