@@ -63,7 +63,8 @@ if (production) {
       // O build de produção também fica no workers.dev para conferência antes da virada. As páginas
       // estáticas são entregues antes do Worker, então o noindex do Worker não chega a elas: vai aqui.
       '# Endereço workers.dev: nunca indexar',
-      'https://:worker.:subdomain.workers.dev/*',
+      // host explícito: a regra com placeholders (https://:worker.:subdomain.workers.dev/*) não pegou
+      'https://sisloc-site.devops-9ce.workers.dev/*',
       '  X-Robots-Tag: noindex, nofollow',
       '',
     ].join('\n'),
