@@ -31,18 +31,25 @@ jobs:
       - bash: |
           set -euo pipefail
           api="$(System.CollectionUri)$(System.TeamProject)/_apis/git/repositories/$(Build.Repository.ID)"
-          auth="Authorization: Bearer $SYSTEM_ACCESSTOKEN"
+          # chamar MÉTODO URL [corpo via stdin]: imprime a resposta; em erro HTTP mostra status e corpo
+          chamar() {
+            local saida; saida=$(curl -s -w '\n%{http_code}' -X "$1" -H "Authorization: Bearer $SYSTEM_ACCESSTOKEN" \
+              -H "Content-Type: application/json" ${3:+--data @-} "$2")
+            local status=${saida##*$'\n'}; local corpo=${saida%$'\n'*}
+            if [ "$status" -ge 300 ]; then echo "##[error]$1 $2 → HTTP $status: $corpo" >&2; return 1; fi
+            printf '%s' "$corpo"
+          }
           src="$(Build.SourceBranch)"
-          existe=$(curl -sf -H "$auth" "$api/pullrequests?searchCriteria.status=active&searchCriteria.sourceRefName=$src&searchCriteria.targetRefName=refs/heads/main&api-version=7.1" | jq '.count')
+          existe=$(chamar GET "$api/pullrequests?searchCriteria.status=active&searchCriteria.sourceRefName=$src&searchCriteria.targetRefName=refs/heads/main&api-version=7.1" | jq '.count')
           if [ "$existe" != "0" ]; then echo "Pull request já aberto; o push atualiza a prévia."; exit 0; fi
           titulo=$(printf '%s' "$BUILD_SOURCEVERSIONMESSAGE" | head -n1 | cut -c1-200)
           pr=$(jq -n --arg s "$src" --arg t "$titulo" \
             '{sourceRefName:$s, targetRefName:"refs/heads/main", title:$t, description:"Aberto pelo pipeline. Conclui sozinho quando o build passar; a prévia aparece nos comentários."}' \
-            | curl -sf -X POST -H "$auth" -H "Content-Type: application/json" --data @- "$api/pullrequests?api-version=7.1")
+            | chamar POST "$api/pullrequests?api-version=7.1" corpo)
           id=$(jq -r '.pullRequestId' <<<"$pr"); quem=$(jq -r '.createdBy.id' <<<"$pr")
           jq -n --arg q "$quem" \
             '{autoCompleteSetBy:{id:$q}, completionOptions:{mergeStrategy:"squash", deleteSourceBranch:true, transitionWorkItems:false}}' \
-            | curl -sf -X PATCH -H "$auth" -H "Content-Type: application/json" --data @- "$api/pullrequests/$id?api-version=7.1" >/dev/null
+            | chamar PATCH "$api/pullrequests/$id?api-version=7.1" corpo >/dev/null
           echo "Pull request $id aberto com conclusão automática."
         displayName: Abrir pull request com conclusão automática
         env:
