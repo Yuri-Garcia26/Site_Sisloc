@@ -13,6 +13,8 @@
   "compatibility_date": "2026-11-01",
   "main": "./infra/cloudflare-worker.js",
   "workers_dev": true,
+  // sem endereços de prévia por versão: nada além do site publicado fica acessível
+  "preview_urls": false,
   "assets": {
     "directory": "./reports/cloudflare-producao",
     "binding": "ASSETS",

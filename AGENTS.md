@@ -10,12 +10,12 @@ alterações é a equipe de marketing. Responda em português do Brasil.
 2. Faça as alterações, rode `npm ci` (uma vez), `npm run typecheck` e `npm run lint`, e corrija o que falhar.
 3. Faça o commit com uma mensagem que diga o que mudou para quem lê o site (ela vira o título do pull
    request) e dê `git push -u origin <branch>`.
-4. O pipeline abre sozinho o pull request para a `main`, gera uma **prévia** e comenta o endereço
-   dela no pull request (`https://pr-<número>-sisloc-site.devops-9ce.workers.dev`).
+4. O pipeline abre sozinho o pull request para a `main` e valida (typecheck, lint e build).
 5. Se o build passar, o pull request é concluído automaticamente e o site é publicado em cerca de
    2 minutos. Se falhar, nada vai ao ar: leia o log do pipeline, corrija na mesma branch e dê push de novo.
 
-Para conferir antes do push: `npm run dev` e abrir http://localhost:3000.
+Não há prévia online antes de publicar: confira localmente antes do push com `npm run dev`
+(http://localhost:3000) e, depois de publicado, no próprio site.
 
 ## Onde está cada texto
 
@@ -52,6 +52,9 @@ uma imagem, mantenha o nome do arquivo ou atualize a referência no componente; 
 - Depoimentos citam clientes reais: só altere com o texto aprovado pelo marketing.
 
 ## Não alterar sem pedido explícito de um desenvolvedor
+
+Pull requests que tocam `azure-pipelines.yml`, `infra/`, `wrangler*`, `scripts/`, `package*.json`,
+`next.config.ts`, `content/seo.ts`, `AGENTS.md` ou `CLAUDE.md` ficam parados até um revisor de TI aprovar.
 
 - `infra/` (Worker do Cloudflare, redirecionamentos, Apache/nginx), `wrangler*.jsonc`,
   `azure-pipelines.yml`, `scripts/`, `next.config.ts`, `package.json` e `package-lock.json`.
